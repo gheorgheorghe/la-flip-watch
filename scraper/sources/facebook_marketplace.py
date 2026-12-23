@@ -44,7 +44,11 @@ def parse_fb_card_text(text: str, href: str, vertical: str, image_url: str = "")
     if price is None:
         return None
 
-    remaining = [line for i, line in enumerate(lines) if i != price_idx]
+    remaining = [
+        line
+        for i, line in enumerate(lines)
+        if i != price_idx and line.lower() not in {"just listed", "pending", "sold", "new"}
+    ]
     if not remaining:
         return None
     title = remaining[0]
