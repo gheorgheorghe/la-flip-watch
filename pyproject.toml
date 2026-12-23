@@ -1,0 +1,19 @@
+[project]
+name = "la-flip-watch"
+version = "0.2.0"
+description = "LA Flip Watch v2 — deterministic resell scraper, Helium/Neon scorer, and GitHub Pages report generator"
+requires-python = ">=3.11"
+dependencies = [
+    "beautifulsoup4>=4.12.3",
+    "google-genai>=3.8.0",
+    "httpx>=0.28.0",
+    "python-dotenv>=1.0.1",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]

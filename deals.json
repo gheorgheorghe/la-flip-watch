@@ -1,0 +1,205 @@
+{
+  "meta": {
+    "title": "LA Flip Watch",
+    "subtitle": "Resell Endgame · Updated Dec 22, 2026 · Gheorghe & Erick",
+    "updated_at": "2026-12-22T19:35:00-08:00",
+    "budget_max": 1000,
+    "listings_scanned": 13902
+  },
+  "actionable_deals": [
+    {
+      "id": "cl-moog-sub-phatty-noho",
+      "title": "Moog Sub Phatty Analog Synth",
+      "badge": "Top pick",
+      "badge_style": "pick",
+      "ask": 400,
+      "est_net": 225,
+      "margin_pct": 56,
+      "risk_label": "",
+      "source": "Craigslist Central LA",
+      "location": "Near North Hollywood",
+      "category": "Music and audio",
+      "sold_comps": "$775 median ($687–$813 across 8 eBay sales)",
+      "net_breakdown": "~$225 after ~$105 fees and $45 shipping",
+      "condition": "Studio-kept, never gigged, sticky side coating removed, transferable registration",
+      "safety": "Test in person, never prepay",
+      "url": "",
+      "draft_message": "Hey! Is the Moog Sub Phatty still available? Appreciate that you cleaned off the sticky side coating and have the registration transferable. I'm local and can bring $400 cash — would you be open to letting me plug it in for a quick 2-minute check at pickup?"
+    },
+    {
+      "id": "ou-fujifilm-x100vi-lacanada",
+      "title": "Fujifilm X100VI",
+      "badge": "Actionable",
+      "badge_style": "green",
+      "ask": 950,
+      "est_net": 642,
+      "margin_pct": 68,
+      "risk_label": "",
+      "source": "OfferUp LA",
+      "location": "La Cañada Flintridge",
+      "category": "Camera gear",
+      "sold_comps": "Strong ~$1,750–$1,850 resale market",
+      "net_breakdown": "Around $642 estimated net profit if verified in person",
+      "condition": "Verify serial number, shutter count, and autofocus in person",
+      "safety": "High-demand camera — meet in person, never prepay",
+      "url": "",
+      "draft_message": "Hi! Is the Fujifilm X100VI still available? I'm local to the area and can meet today with $950 cash if we can do a quick in-person test of the shutter and sensor. What time works best?"
+    },
+    {
+      "id": "cl-canon-r6-mk2-calabasas",
+      "title": "Canon EOS R6 Mark II",
+      "badge": "High scam risk",
+      "badge_style": "warn",
+      "ask": 750,
+      "est_net": 531,
+      "margin_pct": 71,
+      "risk_label": "Verify carefully",
+      "source": "Craigslist Calabasas",
+      "location": "Calabasas",
+      "category": "Camera gear",
+      "sold_comps": "$1,510 median ($1,410–$1,625 across 21 sales)",
+      "net_breakdown": "~$531 (~71% margin) if legitimate",
+      "condition": "Includes battery and charger; generic description, no shutter count",
+      "safety": "Priced at half of market — meet only in a safe public spot and test thoroughly",
+      "url": "",
+      "draft_message": "Hi! Is the Canon EOS R6 Mark II still available? Could you share the shutter count and confirm if you're open to meeting in person in Calabasas so I can test it with a lens before paying cash?"
+    }
+  ],
+  "watchlist": [
+    {
+      "title": "Herman Miller Aeron Size B",
+      "meta": "$250 · Target $220 · Est. $125–$175 local profit",
+      "source": "Craigslist Beverly Hills",
+      "badge": "",
+      "badge_style": "",
+      "draft_message": "Hi! Is the Aeron Size B still available? If the mesh, cylinder, and tilt lock are all solid, I can come pick it up today with $220 cash. Let me know what time works."
+    },
+    {
+      "title": "Herman Miller Aeron Size B",
+      "meta": "$250 · Firm · Est. $100–$150 local profit",
+      "source": "Craigslist Culver City",
+      "badge": "",
+      "badge_style": "",
+      "draft_message": "Hey! Still have the Aeron Size B? If there are no tears in the mesh and the pneumatic lift holds steady, I'm good with $250 cash and can pick up today."
+    },
+    {
+      "title": "Carhartt Detroit Jacket XL",
+      "meta": "$145 · Target $120 · ~$61 net at ask",
+      "source": "Craigslist Santa Clarita",
+      "badge": "Negotiate",
+      "badge_style": "gold",
+      "draft_message": ""
+    },
+    {
+      "title": "1974 Fender Telecaster / Gibson Flying V / 1953 L7-C",
+      "meta": "$140 / $130 / $80 · Same Atwater seller · Major red flag",
+      "source": "Craigslist Atwater Village — verify authenticity in person",
+      "badge": "Red flag",
+      "badge_style": "warn",
+      "draft_message": ""
+    },
+    {
+      "title": "Canon 5D Mark II",
+      "meta": "$125 · Target $100 · ~$39 net at ask",
+      "source": "Craigslist LA",
+      "badge": "",
+      "badge_style": "",
+      "draft_message": ""
+    },
+    {
+      "title": "Fujifilm XF 23mm f/1.4 R",
+      "meta": "$250 · Target $210 · ~$36 net at ask",
+      "source": "Craigslist Diamond Bar",
+      "badge": "",
+      "badge_style": "",
+      "draft_message": ""
+    },
+    {
+      "title": "Yashica Mat-124G + extras",
+      "meta": "$300 · Target $240 · ~$26 net at ask",
+      "source": "Craigslist Glendale",
+      "badge": "",
+      "badge_style": "",
+      "draft_message": ""
+    },
+    {
+      "title": "Vintage Eames DKR-2 Wire Chair",
+      "meta": "$250 OBO · Target $200 · Needs weld repair",
+      "source": "Craigslist Monrovia",
+      "badge": "",
+      "badge_style": "",
+      "draft_message": ""
+    },
+    {
+      "title": "OfferUp tech, camera & furniture batch",
+      "meta": "$590 Sony a7 III · $400 Steam Deck OLED · $250 PS5 · 2× iPhone 15 Pro · $225 Santa Monica Aeron",
+      "source": "OfferUp LA",
+      "badge": "",
+      "badge_style": "",
+      "draft_message": ""
+    },
+    {
+      "title": "Designer fashion watchlist",
+      "meta": "$86 vintage Carhartt Detroit jacket (Depop) · 2× Dior Homme denim (Depop & Grailed)",
+      "source": "Grailed & Depop — screen closely for replicas",
+      "badge": "",
+      "badge_style": "",
+      "draft_message": ""
+    }
+  ],
+  "trading_cards": [
+    {
+      "title": "Charizard ex SIR #199 (Pokémon 151)",
+      "badge": "~4× Raw → PSA 10",
+      "badge_style": "green",
+      "notes": "Hunt clean, well-centered raw copies under $275 — PSA 9 roughly breaks even after grading fees.",
+      "tiers": [
+        {"label": "Raw NM", "value": "$280–$295", "highlight": false},
+        {"label": "PSA 9", "value": "$315–$350", "highlight": false},
+        {"label": "PSA 10", "value": "$1,100–$1,250", "highlight": true}
+      ]
+    },
+    {
+      "title": "Pikachu Grey Felt Hat #085 (Van Gogh Promo)",
+      "badge": "~3×+ Multiplier",
+      "badge_style": "gold",
+      "notes": "Fits under $1,000 raw or sealed. High counterfeit risk — inspect texture, font, and centering carefully.",
+      "tiers": [
+        {"label": "Raw / Sealed", "value": "$550–$900", "highlight": false},
+        {"label": "Target Buy", "value": "< $650 clean", "highlight": false},
+        {"label": "PSA 10", "value": "$2,000–$2,400+", "highlight": true}
+      ]
+    },
+    {
+      "title": "2018 Topps Chrome Shohei Ohtani #150",
+      "badge": "Liquid Sports Anchor",
+      "badge_style": "pick",
+      "notes": "Already fits under $1,000 graded — snipe mispriced PSA 10s under ~$650 or clean raw under $360.",
+      "tiers": [
+        {"label": "Raw", "value": "$410–$435", "highlight": false},
+        {"label": "Target Slab", "value": "< $650 PSA 10", "highlight": false},
+        {"label": "PSA 10", "value": "$810–$900", "highlight": true}
+      ]
+    }
+  ],
+  "sources": [
+    {"name": "Craigslist LA", "meta": "~4,900 listings scanned · 2 actionable deals, 10 watchlist", "status": "Active", "style": "green"},
+    {"name": "OfferUp LA", "meta": "4,934 listings scanned · 1 top actionable deal, 6 watchlist", "status": "Active", "style": "green"},
+    {"name": "Grailed & Depop", "meta": "4,068 fashion listings scanned · 6 watchlist (replica screening required)", "status": "Active", "style": "green"},
+    {"name": "eBay & SoldComps.io", "meta": "90-day sold comps benchmark (SoldComps.io fallback when eBay 403s)", "status": "Active", "style": "green"},
+    {"name": "Facebook Marketplace & Nextdoor LA", "meta": "Blocked by login wall — requires browser sign-in to unlock", "status": "Needs sign-in", "style": "warn"},
+    {"name": "Phase 2 candidates", "meta": "Reverb, EstateSales.net, Mercari, ShopGoodwill, AptDeco", "status": "Planned", "style": "gold"}
+  ],
+  "run_log": [
+    {
+      "timestamp": "Dec 22, 6:00 PM PST",
+      "summary": "Deep scan · 4,900 LA Craigslist listings · 2 deals",
+      "detail": "140 brand and model searches ($20–$1,000) verified against 90-day eBay sold comps via SoldComps.io."
+    },
+    {
+      "timestamp": "Dec 22, 4:30 PM PST",
+      "summary": "Scheduled scan · LA Craigslist and eBay · 0 deals",
+      "detail": "Checked top candidates across all 4 categories; none cleared 30% net margin or $75 net profit."
+    }
+  ]
+}
