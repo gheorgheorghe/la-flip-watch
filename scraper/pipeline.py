@@ -14,6 +14,7 @@ import httpx
 from dotenv import load_dotenv
 from google import genai
 
+from approval_queue import enqueue_deal
 from render import DEALS_PATH, build_site
 from scraper.config import (
     CRAIGSLIST_LA_QUERIES,
@@ -61,14 +62,16 @@ def send_telegram_alert(
     scanned_count: int,
     sources_label: str,
     notify_if_empty: bool = False,
+    price_drops: dict[str, tuple[float, float]] | None = None,
 ) -> bool:
-    """Push new actionable deals straight to Resell Endgame Telegram."""
+    """Push new actionable deals (with approval buttons) straight to Resell Endgame Telegram."""
     token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
     chat_id_raw = os.environ.get("TELEGRAM_ALERT_CHAT_ID", str(DEFAULT_TELEGRAM_CHAT_ID)).strip()
     if not token:
         logger.warning("TELEGRAM_BOT_TOKEN not set; skipping Telegram notification.")
         return False
 
+    price_drops = price_drops or {}
     actionable = [(l, v) for l, v in verdicts if v.decision == "actionable"]
     watchlist = [(l, v) for l, v in verdicts if v.decision == "watchlist"]
 
@@ -76,30 +79,80 @@ def send_telegram_alert(
         logger.info("No new actionable deals; staying quiet in Telegram.")
         return False
 
-    lines = [f"🔥 LA Flip Watch Scan ({sources_label}) — {scanned_count} listings checked"]
-    if actionable:
-        lines.append(f"\n✅ {len(actionable)} New Actionable Deal(s):")
-        for listing, v in actionable[:5]:
-            lines.append(
-                f"• {v.title} — ${v.ask:,} (est. +${v.est_net:,} net / {v.margin_pct}%)\n"
-                f"  {listing.source} · {listing.location}"
-                + (f"\n  {listing.url}" if listing.url else "")
-            )
-    else:
-        lines.append(f"\nNo new actionable deals cleared the bar (+{len(watchlist)} watchlist).")
-
-    lines.append(f"\n📱 Full report: {LIVE_URL}")
-    msg = "\n".join(lines)
-
+    sent_any = False
     try:
-        r = httpx.post(
-            f"https://api.telegram.org/bot{token}/sendMessage",
-            json={"chat_id": int(chat_id_raw), "text": msg, "disable_web_page_preview": False},
-            timeout=15.0,
-        )
-        r.raise_for_status()
-        logger.info("Sent Telegram alert to chat %s.", chat_id_raw)
-        return True
+        # Send interactive approval card for each new actionable deal
+        for listing, v in actionable[:5]:
+            is_drop = listing.listing_id in price_drops
+            enqueue_deal(
+                deal_id=listing.listing_id,
+                title=v.title,
+                source=listing.source,
+                location=listing.location,
+                ask=v.ask,
+                est_net=v.est_net,
+                url=listing.url,
+                draft_message=v.draft_message,
+                is_price_drop=is_drop,
+            )
+            header = "📉 PRICE DROP DEAL" if is_drop else "🔥 NEW ACTIONABLE DEAL"
+            drop_line = ""
+            if is_drop:
+                old_p, new_p = price_drops[listing.listing_id]
+                drop_line = f"Was ${old_p:,.0f} → Now ${new_p:,.0f}\n"
+            is_fb = listing.url.startswith("https://www.facebook.com/marketplace/item/")
+            approve_lbl = "✅ Approve & Send (FB)" if is_fb else "✅ Approve"
+            card_text = (
+                f"{header}: {v.title}\n"
+                f"{drop_line}"
+                f"💵 Ask: ${v.ask:,} | Est. Net: +${v.est_net:,} ({v.margin_pct}%)\n"
+                f"📍 {listing.source} · {listing.location}\n"
+                f"📊 Comps: {v.sold_comps}\n"
+                f"🔍 {v.condition}\n"
+                + (f"🔗 {listing.url}\n" if listing.url else "")
+                + f"\n✉️ Draft seller message:\n\"{v.draft_message}\""
+            )
+            keyboard = {
+                "inline_keyboard": [
+                    [
+                        {"text": approve_lbl, "callback_data": f"approve:{listing.listing_id}"},
+                        {"text": "✏️ Edit Draft", "callback_data": f"edit:{listing.listing_id}"},
+                    ],
+                    [
+                        {"text": "📋 Copy Text", "callback_data": f"copy:{listing.listing_id}"},
+                        {"text": "❌ Pass", "callback_data": f"pass:{listing.listing_id}"},
+                    ],
+                ]
+            }
+            r = httpx.post(
+                f"https://api.telegram.org/bot{token}/sendMessage",
+                json={
+                    "chat_id": int(chat_id_raw),
+                    "text": card_text,
+                    "reply_markup": keyboard,
+                    "disable_web_page_preview": False,
+                },
+                timeout=15.0,
+            )
+            r.raise_for_status()
+            sent_any = True
+
+        if not actionable and notify_if_empty:
+            msg = (
+                f"🔎 LA Flip Watch Scan ({sources_label}) — {scanned_count} listings checked\n"
+                f"No new actionable deals cleared the bar (+{len(watchlist)} watchlist).\n"
+                f"📱 Full report: {LIVE_URL}"
+            )
+            r = httpx.post(
+                f"https://api.telegram.org/bot{token}/sendMessage",
+                json={"chat_id": int(chat_id_raw), "text": msg},
+                timeout=15.0,
+            )
+            r.raise_for_status()
+            sent_any = True
+        elif actionable:
+            logger.info("Sent %d interactive deal approval card(s) to chat %s.", len(actionable[:5]), chat_id_raw)
+        return sent_any
     except Exception as exc:
         logger.warning("Failed to send Telegram alert: %s", exc)
         return False
@@ -233,8 +286,12 @@ def main() -> None:
 
     filtered = [item for item in raw_listings if passes_hard_filters(item.title, item.ask)[0]]
     store = ListingStore()
-    unseen = store.filter_unseen(filtered)
-    logger.info("After hard filters & SQLite dedupe: %d unseen candidates.", len(unseen))
+    unseen, price_drops = store.filter_unseen_or_price_drop(filtered)
+    logger.info(
+        "After hard filters & SQLite dedupe: %d candidates (%d price drops).",
+        len(unseen),
+        len(price_drops),
+    )
 
     if args.dry_run or not unseen:
         logger.info("Dry-run or no unseen listings; done.")
@@ -291,6 +348,7 @@ def main() -> None:
             scanned_count=len(raw_listings),
             sources_label=", ".join(sources),
             notify_if_empty=args.notify_always,
+            price_drops=price_drops,
         )
 
 

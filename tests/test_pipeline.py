@@ -4,6 +4,7 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import MagicMock
 
+from approval_queue import enqueue_deal, get_draft, mark_status, update_draft_text
 from portfolio import parse_item_and_amount, record_buy, record_sell, summarize_portfolio
 from render import build_site
 from scraper.config import estimate_net_profit, passes_hard_filters
@@ -217,4 +218,30 @@ def test_portfolio_buy_sell_and_summary(tmp_path: Path):
     assert s["net_profit"] == 360.0 and s["roi_pct"] == 90.0
     stats = summarize_portfolio([s])
     assert stats["realized_profit"] == 360.0 and stats["sold_count"] == 1
+
+
+def test_sqlite_price_drop_and_approval_queue(tmp_path: Path):
+    store = ListingStore(db_path=tmp_path / "drops.db")
+    item = RawListing("cl-drop", "gear", "Craigslist LA", "Aeron Size B", 350, "LA", "https://example.com/aeron")
+    store.mark_seen(item, "pass_helium")
+
+    # Same price -> filtered out
+    cands, drops = store.filter_unseen_or_price_drop([item])
+    assert cands == [] and drops == {}
+
+    # Dropped from $350 -> $220 (-37%) -> re-admitted as price drop!
+    dropped = RawListing("cl-drop", "gear", "Craigslist LA", "Aeron Size B", 220, "LA", "https://example.com/aeron")
+    cands, drops = store.filter_unseen_or_price_drop([dropped])
+    assert len(cands) == 1 and "cl-drop" in drops
+    assert "PRICE DROP" in cands[0].description
+
+    # Approval queue round-trip
+    qpath = tmp_path / "queue.json"
+    enqueue_deal("cl-drop", "Aeron Size B", "Craigslist LA", "LA", 220, 140, "https://example.com/aeron", "Hi $200 cash?", True, path=qpath)
+    assert get_draft("cl-drop", path=qpath)["status"] == "pending"
+    update_draft_text("cl-drop", "Hi, can pick up today for $210 cash?", path=qpath)
+    assert get_draft("cl-drop", path=qpath)["draft_message"] == "Hi, can pick up today for $210 cash?"
+    mark_status("cl-drop", "approved_manual", by="Gheorghe", path=qpath)
+    assert get_draft("cl-drop", path=qpath)["status"] == "approved_manual"
+
 

@@ -173,6 +173,66 @@ def fetch_facebook_marketplace(
     return all_listings
 
 
+def send_fb_marketplace_message(
+    listing_url: str,
+    message_text: str,
+    profile_dir: Path = DEFAULT_PROFILE_DIR,
+    headless: bool = True,
+) -> tuple[bool, str]:
+    """Send an explicitly user-approved message to a Facebook Marketplace seller.
+
+    Never bypasses login/CAPTCHA/checkpoints; aborts cleanly if Facebook asks for verification.
+    """
+    if not listing_url.startswith("https://www.facebook.com/marketplace/item/"):
+        return False, "Not a Facebook Marketplace item URL."
+    if not profile_dir.exists():
+        return False, "No saved Facebook profile found. Run --login first."
+
+    from playwright.sync_api import sync_playwright
+
+    with sync_playwright() as p:
+        ctx = p.chromium.launch_persistent_context(
+            user_data_dir=str(profile_dir),
+            headless=headless,
+            viewport={"width": 1280, "height": 900},
+        )
+        page = ctx.pages[0] if ctx.pages else ctx.new_page()
+        try:
+            page.goto(listing_url, wait_until="domcontentloaded", timeout=25000)
+            page.wait_for_timeout(2500)
+            cur = page.url.lower()
+            if "login" in cur or "checkpoint" in cur:
+                return False, "Facebook requires re-login or checkpoint — message NOT sent."
+
+            # Locate the seller message textarea or Message button
+            box = page.locator('textarea[placeholder*="message" i], textarea').first
+            if box.count() == 0:
+                msg_btn = page.get_by_role("button", name=re.compile(r"message", re.I)).first
+                if msg_btn.count() > 0:
+                    msg_btn.click()
+                    page.wait_for_timeout(1500)
+                    box = page.locator('textarea, div[contenteditable="true"][role="textbox"]').first
+
+            if box.count() == 0:
+                return False, "Could not locate Facebook message box on this listing."
+
+            box.click()
+            box.fill(message_text)
+            page.wait_for_timeout(600)
+
+            send_btn = page.get_by_role("button", name=re.compile(r"^send", re.I)).first
+            if send_btn.count() == 0:
+                return False, "Filled message, but could not find Send button."
+
+            send_btn.click()
+            page.wait_for_timeout(1500)
+            return True, "Message sent via Facebook Marketplace."
+        except Exception as exc:
+            return False, f"Facebook send error: {type(exc).__name__}: {exc}"
+        finally:
+            ctx.close()
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Facebook Marketplace persistent-profile helper.")
     parser.add_argument("--login", action="store_true", help="Open a visible browser to sign in once.")

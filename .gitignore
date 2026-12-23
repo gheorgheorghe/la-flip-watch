@@ -6,3 +6,4 @@ __pycache__/
 la_flip_watch.db
 .fb_profile/
 logs/
+approval_queue.json
