@@ -1,4 +1,4 @@
-"""End-to-end LA Flip Watch v2 pipeline CLI: multi-source ingest -> dedupe -> Helium -> Neon -> deals.json -> render."""
+"""End-to-end LA Flip Watch v2 pipeline CLI: multi-source ingest -> dedupe -> Helium -> Neon -> deals.json -> render -> notify."""
 
 from __future__ import annotations
 
@@ -10,6 +10,7 @@ import subprocess
 from datetime import datetime
 from pathlib import Path
 
+import httpx
 from dotenv import load_dotenv
 from google import genai
 
@@ -29,13 +30,76 @@ from scraper.sources.facebook_marketplace import fetch_facebook_marketplace
 from scraper.sources.offerup import fetch_offerup_la
 from scraper.storage import ListingStore
 
-logging.basicConfig(
-    format="%(asctime)s [%(levelname)s] %(name)s: %(message)s",
-    level=logging.INFO,
-)
+BASE_DIR = Path(__file__).resolve().parent.parent
+LOGS_DIR = BASE_DIR / "logs"
+LIVE_URL = "https://gheorgheorghe.github.io/la-flip-watch/"
+DEFAULT_TELEGRAM_CHAT_ID = -5587805512
+
 logger = logging.getLogger("la-flip-watch.pipeline")
 
-BASE_DIR = Path(__file__).resolve().parent.parent
+
+def configure_logging() -> Path:
+    LOGS_DIR.mkdir(parents=True, exist_ok=True)
+    log_file = LOGS_DIR / "last_scan.log"
+    logging.basicConfig(
+        format="%(asctime)s [%(levelname)s] %(name)s: %(message)s",
+        level=logging.INFO,
+        handlers=[
+            logging.StreamHandler(),
+            logging.FileHandler(log_file, mode="w", encoding="utf-8"),
+        ],
+        force=True,
+    )
+    return log_file
+
+
+def send_telegram_alert(
+    verdicts: list[tuple[RawListing, NeonVerdict]],
+    scanned_count: int,
+    sources_label: str,
+    notify_if_empty: bool = False,
+) -> bool:
+    """Push new actionable deals straight to Resell Endgame Telegram."""
+    token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+    chat_id_raw = os.environ.get("TELEGRAM_ALERT_CHAT_ID", str(DEFAULT_TELEGRAM_CHAT_ID)).strip()
+    if not token:
+        logger.warning("TELEGRAM_BOT_TOKEN not set; skipping Telegram notification.")
+        return False
+
+    actionable = [(l, v) for l, v in verdicts if v.decision == "actionable"]
+    watchlist = [(l, v) for l, v in verdicts if v.decision == "watchlist"]
+
+    if not actionable and not notify_if_empty:
+        logger.info("No new actionable deals; staying quiet in Telegram.")
+        return False
+
+    lines = [f"🔥 LA Flip Watch Scan ({sources_label}) — {scanned_count} listings checked"]
+    if actionable:
+        lines.append(f"\n✅ {len(actionable)} New Actionable Deal(s):")
+        for listing, v in actionable[:5]:
+            lines.append(
+                f"• {v.title} — ${v.ask:,} (est. +${v.est_net:,} net / {v.margin_pct}%)\n"
+                f"  {listing.source} · {listing.location}"
+                + (f"\n  {listing.url}" if listing.url else "")
+            )
+    else:
+        lines.append(f"\nNo new actionable deals cleared the bar (+{len(watchlist)} watchlist).")
+
+    lines.append(f"\n📱 Full report: {LIVE_URL}")
+    msg = "\n".join(lines)
+
+    try:
+        r = httpx.post(
+            f"https://api.telegram.org/bot{token}/sendMessage",
+            json={"chat_id": int(chat_id_raw), "text": msg, "disable_web_page_preview": False},
+            timeout=15.0,
+        )
+        r.raise_for_status()
+        logger.info("Sent Telegram alert to chat %s.", chat_id_raw)
+        return True
+    except Exception as exc:
+        logger.warning("Failed to send Telegram alert: %s", exc)
+        return False
 
 
 def merge_verdicts_into_deals(
@@ -129,6 +193,7 @@ def collect_listings(sources: list[str], max_per_query: int, deep: bool) -> list
 
 
 def main() -> None:
+    configure_logging()
     parser = argparse.ArgumentParser(description="Run LA Flip Watch v2 scan pipeline.")
     parser.add_argument(
         "--sources",
@@ -137,13 +202,16 @@ def main() -> None:
     )
     parser.add_argument("--deep", action="store_true", help="Deep multi-subarea Craigslist LA sweep.")
     parser.add_argument("--max-per-query", type=int, default=10)
+    parser.add_argument("--max-score", type=int, default=60, help="Max unseen listings to send to Helium per run.")
     parser.add_argument("--dry-run", action="store_true", help="Scrape + hard filter only (no LLM calls).")
     parser.add_argument("--publish", action="store_true", help="Run publish.sh to push to GitHub Pages.")
+    parser.add_argument("--notify", action="store_true", help="Push new actionable deals to Telegram.")
+    parser.add_argument("--notify-always", action="store_true", help="Always post scan summary to Telegram.")
     args = parser.parse_args()
 
     load_dotenv(BASE_DIR / ".env", override=True)
-    if not os.environ.get("GEMINI_API_KEY"):
-        load_dotenv(BASE_DIR.parent / "telegram-gemini-bot" / ".env", override=True)
+    if not os.environ.get("GEMINI_API_KEY") or not os.environ.get("TELEGRAM_BOT_TOKEN"):
+        load_dotenv(BASE_DIR.parent / "telegram-gemini-bot" / ".env", override=False)
 
     sources = [s.strip().lower() for s in args.sources.split(",") if s.strip()]
     raw_listings = collect_listings(sources, max_per_query=args.max_per_query, deep=args.deep)
@@ -156,7 +224,13 @@ def main() -> None:
 
     if args.dry_run or not unseen:
         logger.info("Dry-run or no unseen listings; done.")
+        if args.notify_always:
+            send_telegram_alert([], len(raw_listings), ", ".join(sources), notify_if_empty=True)
         return
+
+    batch = unseen[: args.max_score]
+    if len(unseen) > len(batch):
+        logger.info("Capping this run to %d/%d unseen listings (--max-score).", len(batch), len(unseen))
 
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
     if not api_key:
@@ -165,8 +239,8 @@ def main() -> None:
     client = genai.Client(api_key=api_key)
     scorer = TieredDealScorer(client=client)
 
-    logger.info("Stage 1: Running parallel Gemini Helium triage on %d candidates...", len(unseen))
-    triaged = scorer.triage_batch(unseen)
+    logger.info("Stage 1: Running parallel Gemini Helium triage on %d candidates...", len(batch))
+    triaged = scorer.triage_batch(batch)
     promoted = [(item, t) for item, t in triaged if t.pass_to_neon]
     logger.info("Stage 1 complete: %d/%d promoted to Gemini 4 Neon.", len(promoted), len(triaged))
 
@@ -196,6 +270,14 @@ def main() -> None:
 
     if args.publish:
         subprocess.run([str(BASE_DIR / "publish.sh")], check=True)
+
+    if args.notify or args.notify_always:
+        send_telegram_alert(
+            verdicts,
+            scanned_count=len(raw_listings),
+            sources_label=", ".join(sources),
+            notify_if_empty=args.notify_always,
+        )
 
 
 if __name__ == "__main__":

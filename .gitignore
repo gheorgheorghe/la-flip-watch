@@ -5,3 +5,4 @@ __pycache__/
 .pytest_cache/
 la_flip_watch.db
 .fb_profile/
+logs/
