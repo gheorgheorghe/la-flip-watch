@@ -2,7 +2,7 @@
   "meta": {
     "title": "LA Flip Watch",
     "subtitle": "Resell Endgame · Updated Dec 22, 2026 · Gheorghe & Erick",
-    "updated_at": "2026-12-22T19:35:00-08:00",
+    "updated_at": "2026-12-22T19:47:00-08:00",
     "budget_max": 1000,
     "listings_scanned": 13902
   },
@@ -180,6 +180,105 @@
         {"label": "Target Slab", "value": "< $650 PSA 10", "highlight": false},
         {"label": "PSA 10", "value": "$810–$900", "highlight": true}
       ]
+    },
+    {
+      "title": "Disney Lorcana — Enchanted Rares",
+      "badge": "Tier 1 · Fast Mover",
+      "badge_style": "green",
+      "notes": "Broad Disney collector pool with strong raw and PSA 10 velocity. Prioritize The First Chapter and A-list characters (Elsa, Stitch, Mickey).",
+      "tiers": [
+        {"label": "Liquidity", "value": "High (Tier 1)", "highlight": false},
+        {"label": "Target Rarity", "value": "Enchanted Only", "highlight": false},
+        {"label": "Play", "value": "Raw→PSA 10 / Slabs", "highlight": true}
+      ]
+    },
+    {
+      "title": "Gundam Card Game (Bandai) — LR+ / LR++ & Promos",
+      "badge": "Bandai · Qualified",
+      "badge_style": "pick",
+      "notes": "Skip standard rares. Target flagship suits (Wing Gundam Zero EW, Barbatos, Strike Freedom, GD01 Gundam #001) and Store Tournament Winner promos.",
+      "tiers": [
+        {"label": "LR+ / Promos (PSA 10)", "value": "$150–$450", "highlight": false},
+        {"label": "Top LR++ (PSA 10)", "value": "$950–$1,350", "highlight": false},
+        {"label": "Beta / Serialized", "value": "$2.5k–$10k+", "highlight": true}
+      ]
+    },
+    {
+      "title": "Dragon Ball Super — Fusion World SCR** & Masters GDR",
+      "badge": "Binary · Big Spreads",
+      "badge_style": "gold",
+      "notes": "Normal SRs/SCRs sit. Focus strictly on Fusion World Manga Alt Art SCR** and Masters God Rares (GDR); always comp against eBay Sold, never asking prices.",
+      "tiers": [
+        {"label": "Alt Art SCR (PSA 10)", "value": "$300–$600", "highlight": false},
+        {"label": "Raw GDR / Top SCR**", "value": "$1k–$2k", "highlight": false},
+        {"label": "PSA 10 GDR / Mega", "value": "$2.5k–$4.5k+", "highlight": true}
+      ]
+    },
+    {
+      "title": "One Piece TCG — Manga Rares & Alt Art Leaders",
+      "badge": "Tier 1 · Bandai",
+      "badge_style": "green",
+      "notes": "Shanks (OP01), Ace (OP02), Luffy Gear 5 (OP05), and Roger (OP09) anchor modern TCG liquidity. Watch for mispriced Alt Art Leaders and PSA 9/10 spreads under $1,000.",
+      "tiers": [
+        {"label": "Alt Art Leaders", "value": "$150–$600", "highlight": false},
+        {"label": "Manga Staples", "value": "High weekly volume", "highlight": false},
+        {"label": "Top Grails", "value": "$4.7k–$6.5k+", "highlight": true}
+      ]
+    },
+    {
+      "title": "Magic: The Gathering — Reserved List & Crossovers",
+      "badge": "Deepest Legacy Pool",
+      "badge_style": "pick",
+      "notes": "Deepest secondary market outside Pokémon. Target Revised/Unlimited Dual Lands, Reserved List staples, and Universes Beyond (LOTR serialized & showcase foils).",
+      "tiers": [
+        {"label": "Vintage Staples", "value": "Dual Lands / RL", "highlight": false},
+        {"label": "Modern Chases", "value": "LOTR / Serialized", "highlight": false},
+        {"label": "Liquidity", "value": "Tier 1 Global", "highlight": true}
+      ]
+    },
+    {
+      "title": "Star Wars Collectibles — Chrome Autos, LEGO UCS & Kenner",
+      "badge": "3 Flip Pockets",
+      "badge_style": "gold",
+      "notes": "Topps Chrome /99 or lower autos ($200–$800 sweet spot), retired LEGO UCS sets (Slave I 75060, Gunship 75309, Venator 75367), vintage Kenner 1977–1985 complete/AFA figures, plus SWU Showcase Leaders.",
+      "tiers": [
+        {"label": "Topps Chrome Autos", "value": "$200–$800 (High)", "highlight": false},
+        {"label": "Retired LEGO UCS", "value": "$300–$900 (Local→eBay)", "highlight": false},
+        {"label": "Vintage Kenner", "value": "$150–$700 (No repros)", "highlight": true}
+      ]
+    },
+    {
+      "title": "Yu-Gi-Oh! — 1st Ed Classics & Starlight / QCSR",
+      "badge": "Legacy + Modern",
+      "badge_style": "pick",
+      "notes": "Vintage 1st Edition holos (LOB/MRD Blue-Eyes, Dark Magician) and modern Ghost Rares, Starlight Rares, and Quarter Century Secret Rares.",
+      "tiers": [
+        {"label": "Vintage", "value": "1st Ed LOB / MRD", "highlight": false},
+        {"label": "Modern", "value": "Ghost / Starlight", "highlight": false},
+        {"label": "High Velocity", "value": "QCSR Chases", "highlight": true}
+      ]
+    },
+    {
+      "title": "Tier 2 Niche Watch — Weiss Schwarz & Flesh and Blood",
+      "badge": "40%+ Margin Gate",
+      "badge_style": "warn",
+      "notes": "Selective collector pools require steeper discounts. Weiss Schwarz: A-tier IP SSP/SECs (Hololive, Lycoris Recoil); FaB: 1st Ed Cold Foils & Fabled.",
+      "tiers": [
+        {"label": "Weiss Schwarz", "value": "A-Tier SSP / SEC", "highlight": false},
+        {"label": "Flesh & Blood", "value": "1st Ed Cold Foils", "highlight": false},
+        {"label": "Margin Rule", "value": "40%+ vs eBay Sold", "highlight": true}
+      ]
+    },
+    {
+      "title": "Sports & Global Parallels — NBA, NFL, MLB, Soccer & F1",
+      "badge": "Parallels Only",
+      "badge_style": "gold",
+      "notes": "Skip mass-printed base cards. Target Prizm Silvers, Refractors, and numbered parallels across Cooper Flagg, Wembanyama, Jayden Daniels, Caleb Williams, Paul Skenes, Lamine Yamal, and Verstappen.",
+      "tiers": [
+        {"label": "NBA / NFL", "value": "Flagg, Wemby, Daniels", "highlight": false},
+        {"label": "MLB", "value": "Ohtani, Skenes, Bowman 1st", "highlight": false},
+        {"label": "Global", "value": "Soccer & F1 Chrome", "highlight": true}
+      ]
     }
   ],
   "sources": [
@@ -191,6 +290,11 @@
     {"name": "Phase 2 candidates", "meta": "Reverb, EstateSales.net, Mercari, ShopGoodwill, AptDeco", "status": "Planned", "style": "gold"}
   ],
   "run_log": [
+    {
+      "timestamp": "Dec 22, 7:47 PM PST",
+      "summary": "Expanded Trading Cards & Collectibles roster · 12 plays active",
+      "detail": "Added Disney Lorcana Enchanteds, Bandai Gundam Card Game (LR+/LR++/Promos), Dragon Ball Super (GDR/SCR**), One Piece Manga/Leaders, Magic: The Gathering, Star Wars Collectibles (Topps Chrome Autos, LEGO UCS, Vintage Kenner), Yu-Gi-Oh!, Tier 2 niche watch (Weiss Schwarz, FaB), and Sports/Global parallels."
+    },
     {
       "timestamp": "Dec 22, 6:00 PM PST",
       "summary": "Deep scan · 4,900 LA Craigslist listings · 2 deals",
