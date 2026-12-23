@@ -20,7 +20,8 @@ from scraper.models import HeliumTriage, NeonVerdict, RawListing
 logger = logging.getLogger("la-flip-watch.scorer")
 
 HELIUM_MODEL = "gemini-3.5-flash-lite"
-NEON_MODEL = "gemini-4-neon"
+NEON_MODEL = "gemini-helium"
+FALLBACK_ANALYST_MODEL = "gemini-3.5-flash-lite"
 MAX_IMAGE_BYTES = 8 * 1024 * 1024
 
 HELIUM_SYSTEM = (
@@ -115,7 +116,7 @@ class TieredDealScorer:
         helium_model: str = HELIUM_MODEL,
         neon_model: str = NEON_MODEL,
         max_workers: int = 4,
-        batch_size: int = 10,
+        batch_size: int = 25,
         inspect_photos: bool = True,
     ) -> None:
         self.client = client
@@ -185,22 +186,28 @@ class TieredDealScorer:
                 }
                 for item in chunk
             ]
-            try:
-                interaction = self.client.interactions.create(
-                    model=self.helium_model,
-                    input=json.dumps(payload),
-                    system_instruction=BATCH_TRIAGE_SYSTEM,
-                    store=False,
-                )
-                rows = _extract_json_list(interaction.output_text or "[]")
-                for row in rows:
-                    lid = str(row.get("listing_id", ""))
-                    if lid in by_id:
-                        results.append((by_id[lid], self._build_triage(by_id[lid], row)))
-            except Exception as exc:
-                logger.warning("Batch triage chunk %d failed: %s", idx // self.batch_size, exc)
+            for attempt in range(2):
+                try:
+                    interaction = self.client.interactions.create(
+                        model=self.helium_model,
+                        input=json.dumps(payload),
+                        system_instruction=BATCH_TRIAGE_SYSTEM,
+                        store=False,
+                    )
+                    rows = _extract_json_list(interaction.output_text or "[]")
+                    for row in rows:
+                        lid = str(row.get("listing_id", ""))
+                        if lid in by_id:
+                            results.append((by_id[lid], self._build_triage(by_id[lid], row)))
+                    break
+                except Exception as exc:
+                    if attempt == 0 and any(code in str(exc) for code in ("429", "503")):
+                        logger.warning("Batch triage chunk %d rate-limited (%s); retrying in 4s...", idx // self.batch_size, exc)
+                        time.sleep(4.0)
+                    else:
+                        logger.warning("Batch triage chunk %d failed: %s", idx // self.batch_size, exc)
             if idx + self.batch_size < len(listings):
-                time.sleep(0.5)
+                time.sleep(1.0)
         return results
 
     def analyze_with_neon(
@@ -240,12 +247,26 @@ class TieredDealScorer:
         else:
             payload = prompt
 
-        interaction = self.client.interactions.create(
-            model=self.neon_model,
-            input=payload,
-            system_instruction=NEON_SYSTEM,
-            store=False,
-        )
+        try:
+            interaction = self.client.interactions.create(
+                model=self.neon_model,
+                input=payload,
+                system_instruction=NEON_SYSTEM,
+                store=False,
+            )
+        except Exception as exc:
+            logger.warning(
+                "Stage-2 model %s failed (%s); falling back to %s.",
+                self.neon_model,
+                type(exc).__name__,
+                FALLBACK_ANALYST_MODEL,
+            )
+            interaction = self.client.interactions.create(
+                model=FALLBACK_ANALYST_MODEL,
+                input=payload,
+                system_instruction=NEON_SYSTEM,
+                store=False,
+            )
         data = _extract_json(interaction.output_text or "{}")
         return NeonVerdict(
             listing_id=listing.listing_id,
