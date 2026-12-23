@@ -79,3 +79,29 @@ def mark_status(deal_id: str, status: str, by: str = "", path: Path = QUEUE_PATH
     queue[deal_id]["updated_at"] = datetime.now().isoformat(timespec="seconds")
     save_queue(queue, path)
     return queue[deal_id]
+
+
+def approve_and_execute(deal_id: str, who: str, path: Path = QUEUE_PATH) -> dict:
+    """Approve a queued deal: auto-send if Facebook Marketplace, else return 1-tap copy info."""
+    d = get_draft(deal_id, path=path)
+    if not d:
+        raise LookupError(f"Draft '{deal_id}' not found.")
+    url = str(d.get("url", ""))
+    msg = str(d.get("draft_message", ""))
+    if url.startswith("https://www.facebook.com/marketplace/item/"):
+        from scraper.sources.facebook_marketplace import send_fb_marketplace_message
+
+        ok, info = send_fb_marketplace_message(url, msg)
+        mark_status(deal_id, "sent" if ok else "approved_manual", by=who, path=path)
+        return {"mode": "fb", "ok": ok, "info": info, "msg": msg, "url": url}
+
+    mark_status(deal_id, "approved_manual", by=who, path=path)
+    return {"mode": "manual", "ok": True, "info": "Approved for 1-tap send", "msg": msg, "url": url}
+
+
+if __name__ == "__main__":
+    import sys
+
+    if len(sys.argv) >= 4 and sys.argv[1] == "approve":
+        print(json.dumps(approve_and_execute(sys.argv[2], sys.argv[3])))
+

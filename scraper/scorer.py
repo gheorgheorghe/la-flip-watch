@@ -34,10 +34,13 @@ HELIUM_SYSTEM = (
 
 BATCH_TRIAGE_SYSTEM = (
     "You are a fast resell triage analyst for LA Flip Watch (max budget $1,000, "
-    "min $75 net profit or 30% margin after 13.25% eBay fees + $25 shipping, NO used shoes). "
+    "min $75 net profit or 30% margin, NO used shoes). "
+    "For shippable items (cameras, synths, fashion, cards), assume ~13.25% eBay fees + $25 shipping. "
+    "For bulky LA local furniture (Herman Miller Aeron/Embody, Eames, designer chairs), assume LOCAL CASH RESALE (0% fees, $0 shipping): "
+    "note that Aeron Remastered sells for ~$650-$725 locally in LA, Classic Aeron ~$380-$475, and Logitech Embody ~$850-$1,000. "
     "You will receive a JSON array of listings. Return ONLY a JSON array of objects, one per input listing, "
     "each with keys: listing_id (str), brand_model (str), category (str), est_resale_usd (number), "
-    "scam_risk ('low'|'medium'|'high'), is_used_shoes (bool), pass_to_neon (bool), reason (short str). "
+    "local_cash_flip (bool), scam_risk ('low'|'medium'|'high'), is_used_shoes (bool), pass_to_neon (bool), reason (short str). "
     "Be strict and conservative: only set pass_to_neon=true for genuine underpriced resell deals."
 )
 
@@ -124,7 +127,14 @@ class TieredDealScorer:
 
     def _build_triage(self, listing: RawListing, data: dict) -> HeliumTriage:
         est_resale = float(data.get("est_resale_usd", 0) or 0)
-        net, margin = estimate_net_profit(listing.ask, est_resale)
+        is_local = bool(data.get("local_cash_flip", False)) or any(
+            k in listing.title.lower() for k in ("aeron", "embody", "eames", "herman miller", "chair")
+        )
+        net, margin = (
+            estimate_net_profit(listing.ask, est_resale, fee_rate=0.0, shipping=0.0)
+            if is_local
+            else estimate_net_profit(listing.ask, est_resale)
+        )
         is_used = bool(data.get("is_used_shoes", False))
         meets_bar = (net >= MIN_NET_PROFIT_USD or margin >= MIN_MARGIN_PCT) and not is_used
         pass_to_neon = bool(data.get("pass_to_neon", False)) and meets_bar
@@ -200,7 +210,14 @@ class TieredDealScorer:
         photo_override: tuple[str, str] | None = None,
     ) -> NeonVerdict:
         """Stage-2 multimodal senior deal analysis (inspects listing photo when available)."""
-        net, margin = estimate_net_profit(listing.ask, triage.est_resale_usd)
+        is_local = any(
+            k in listing.title.lower() for k in ("aeron", "embody", "eames", "herman miller", "chair")
+        )
+        net, margin = (
+            estimate_net_profit(listing.ask, triage.est_resale_usd, fee_rate=0.0, shipping=0.0)
+            if is_local
+            else estimate_net_profit(listing.ask, triage.est_resale_usd)
+        )
         prompt = (
             f"Listing: {listing.title}\n"
             f"Vertical: {listing.vertical} | Source: {listing.source} ({listing.location})\n"
