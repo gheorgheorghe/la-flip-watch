@@ -1,4 +1,4 @@
-"""End-to-end LA Flip Watch v2 pipeline CLI: ingest -> dedupe -> Helium -> Neon -> deals.json -> render."""
+"""End-to-end LA Flip Watch v2 pipeline CLI: multi-source ingest -> dedupe -> Helium -> Neon -> deals.json -> render."""
 
 from __future__ import annotations
 
@@ -14,10 +14,19 @@ from dotenv import load_dotenv
 from google import genai
 
 from render import DEALS_PATH, build_site
-from scraper.config import CRAIGSLIST_LA_QUERIES, passes_hard_filters
+from scraper.config import (
+    CRAIGSLIST_LA_QUERIES,
+    FB_MARKETPLACE_QUERIES,
+    OFFERUP_LA_QUERIES,
+    TRADING_CARD_QUERIES,
+    passes_hard_filters,
+)
 from scraper.models import NeonVerdict, RawListing
 from scraper.scorer import TieredDealScorer
-from scraper.sources.craigslist import fetch_craigslist_la
+from scraper.sources.craigslist import fetch_craigslist_la, fetch_craigslist_la_deep
+from scraper.sources.ebay_cards import fetch_ebay_trading_cards
+from scraper.sources.facebook_marketplace import fetch_facebook_marketplace
+from scraper.sources.offerup import fetch_offerup_la
 from scraper.storage import ListingStore
 
 logging.basicConfig(
@@ -33,6 +42,7 @@ def merge_verdicts_into_deals(
     deals_data: dict,
     verdicts: list[tuple[RawListing, NeonVerdict]],
     scanned_count: int,
+    sources_label: str = "Craigslist LA",
 ) -> tuple[dict, int, int]:
     """Merge new actionable deals and watchlist items into deals.json without duplicates."""
     existing_ids = {d.get("id") for d in deals_data.get("actionable_deals", [])}
@@ -90,29 +100,54 @@ def merge_verdicts_into_deals(
         0,
         {
             "timestamp": now_label,
-            "summary": f"Phase 1 scan · {scanned_count} listings · +{added_deals} deals, +{added_watch} watchlist",
-            "detail": "Deterministic Craigslist LA ingest -> parallel Gemini Helium triage -> Gemini 4 Neon analyst.",
+            "summary": f"Scan ({sources_label}) · {scanned_count} listings · +{added_deals} deals, +{added_watch} watchlist",
+            "detail": "Deterministic multi-source ingest -> parallel Gemini Helium triage -> Gemini 4 Neon analyst.",
         },
     )
     deals_data["run_log"] = deals_data["run_log"][:15]
     return deals_data, added_deals, added_watch
 
 
+def collect_listings(sources: list[str], max_per_query: int, deep: bool) -> list[RawListing]:
+    all_items: list[RawListing] = []
+    if "craigslist" in sources:
+        logger.info("Ingesting Craigslist LA (deep=%s)...", deep)
+        if deep:
+            all_items.extend(fetch_craigslist_la_deep(CRAIGSLIST_LA_QUERIES, max_per_query=max_per_query))
+        else:
+            all_items.extend(fetch_craigslist_la(CRAIGSLIST_LA_QUERIES, max_per_query=max_per_query))
+    if "offerup" in sources:
+        logger.info("Ingesting OfferUp LA...")
+        all_items.extend(fetch_offerup_la(OFFERUP_LA_QUERIES, max_per_query=max_per_query))
+    if "ebay-cards" in sources:
+        logger.info("Ingesting Erick's eBay Trading Card BIN + sold comps...")
+        all_items.extend(fetch_ebay_trading_cards(TRADING_CARD_QUERIES, max_per_query=max_per_query))
+    if "facebook" in sources:
+        logger.info("Ingesting Facebook Marketplace LA (persistent Playwright profile)...")
+        all_items.extend(fetch_facebook_marketplace(FB_MARKETPLACE_QUERIES, max_per_query=max_per_query))
+    return all_items
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Run LA Flip Watch v2 scan pipeline.")
+    parser.add_argument(
+        "--sources",
+        default="craigslist,offerup,ebay-cards",
+        help="Comma-separated sources: craigslist,offerup,ebay-cards,facebook",
+    )
+    parser.add_argument("--deep", action="store_true", help="Deep multi-subarea Craigslist LA sweep.")
     parser.add_argument("--max-per-query", type=int, default=10)
     parser.add_argument("--dry-run", action="store_true", help="Scrape + hard filter only (no LLM calls).")
     parser.add_argument("--publish", action="store_true", help="Run publish.sh to push to GitHub Pages.")
     args = parser.parse_args()
 
-    # Load .env from repo or fallback to sibling telegram-gemini-bot/.env
     load_dotenv(BASE_DIR / ".env", override=True)
     if not os.environ.get("GEMINI_API_KEY"):
         load_dotenv(BASE_DIR.parent / "telegram-gemini-bot" / ".env", override=True)
 
-    logger.info("Starting Craigslist LA deterministic ingest...")
-    raw_listings = fetch_craigslist_la(CRAIGSLIST_LA_QUERIES, max_per_query=args.max_per_query)
-    logger.info("Fetched %d raw listings.", len(raw_listings))
+    sources = [s.strip().lower() for s in args.sources.split(",") if s.strip()]
+    raw_listings = collect_listings(sources, max_per_query=args.max_per_query, deep=args.deep)
+    logger.info("Fetched %d raw listings across %s.", len(raw_listings), sources)
 
     filtered = [item for item in raw_listings if passes_hard_filters(item.title, item.ask)[0]]
     store = ListingStore()
@@ -150,7 +185,10 @@ def main() -> None:
 
     deals_data = json.loads(DEALS_PATH.read_text(encoding="utf-8"))
     deals_data, added_deals, added_watch = merge_verdicts_into_deals(
-        deals_data, verdicts, scanned_count=len(raw_listings)
+        deals_data,
+        verdicts,
+        scanned_count=len(raw_listings),
+        sources_label=", ".join(sources),
     )
     DEALS_PATH.write_text(json.dumps(deals_data, indent=2), encoding="utf-8")
     build_site()

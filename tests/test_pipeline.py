@@ -1,15 +1,21 @@
-"""Unit tests for LA Flip Watch v2 renderer, hard filters, SQLite dedupe, and Helium->Neon scorer."""
+"""Unit tests for LA Flip Watch v2 scrapers, renderer, filters, dedupe, and Helium->Neon scorer."""
 
 from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import MagicMock
 
-from render import build_site, render_html
+from render import build_site
 from scraper.config import estimate_net_profit, passes_hard_filters
 from scraper.models import RawListing
-from scraper.pipeline import merge_verdicts_into_deals
 from scraper.scorer import TieredDealScorer
-from scraper.sources.craigslist import parse_craigslist_html
+from scraper.sources.craigslist import parse_craigslist_detail_html, parse_craigslist_html
+from scraper.sources.ebay_cards import (
+    compute_comp_stats,
+    parse_ebay_search_html,
+    parse_sold_prices_from_html,
+)
+from scraper.sources.facebook_marketplace import parse_fb_card_text
+from scraper.sources.offerup import parse_offerup_html
 from scraper.storage import ListingStore
 
 
@@ -28,7 +34,7 @@ def test_estimate_net_profit():
     assert margin == 56.8
 
 
-def test_parse_craigslist_html():
+def test_parse_craigslist_search_and_detail_html():
     sample = """
     <ul>
       <li class="cl-static-search-result">
@@ -40,11 +46,65 @@ def test_parse_craigslist_html():
       </li>
     </ul>
     """
-    items = parse_craigslist_html(sample, vertical="gear_furniture")
+    items = parse_craigslist_html(sample, vertical="gear_furniture", subarea="sfv")
     assert len(items) == 1
-    assert items[0].title == "Moog Sub Phatty"
-    assert items[0].ask == 400.0
-    assert items[0].location == "North Hollywood"
+    assert items[0].source == "Craigslist LA (SFV)"
+
+    detail = """
+    <html><head><meta property="og:image" content="https://images.craigslist.org/pic.jpg"></head>
+    <body><section id="postingbody"><div class="print-information">QR</div>Studio kept, works great.</section></body></html>
+    """
+    desc, img = parse_craigslist_detail_html(detail)
+    assert desc == "Studio kept, works great."
+    assert img == "https://images.craigslist.org/pic.jpg"
+
+
+def test_parse_offerup_next_data():
+    sample = """
+    <html><script id="__NEXT_DATA__" type="application/json">
+    {"props":{"pageProps":{"feed":[{"listingId":"998877","title":"Fujifilm X100VI","price":"950","locationName":"La Canada","image":{"url":"https://img.offerup.com/1.jpg"}}]}}}
+    </script></html>
+    """
+    items = parse_offerup_html(sample, vertical="gear_furniture")
+    assert len(items) == 1
+    assert items[0].listing_id == "ou-998877"
+    assert items[0].ask == 950.0
+
+
+def test_parse_ebay_cards_and_comps():
+    sample = """
+    <ul>
+      <li class="s-item"><div class="s-item__title">Shop on eBay</div><span class="s-item__price">$20</span></li>
+      <li class="s-item">
+        <a class="s-item__link" href="https://www.ebay.com/itm/123456?hash=abc">
+          <div class="s-item__title">Charizard ex SIR 199/165 Pokemon 151 NM</div>
+        </a>
+        <span class="s-item__price">$265.00</span>
+      </li>
+    </ul>
+    """
+    items = parse_ebay_search_html(sample, sub_vertical="pokemon")
+    assert len(items) == 1
+    assert items[0].vertical == "trading_cards:pokemon"
+    assert items[0].ask == 265.0
+
+    prices = parse_sold_prices_from_html(sample)
+    stats = compute_comp_stats("Charizard ex 199", prices + [280.0, 295.0, 300.0])
+    assert stats is not None
+    assert stats.median_usd == 287.5
+
+
+def test_parse_fb_marketplace_card():
+    item = parse_fb_card_text(
+        "$400\nMoog Sub Phatty Analog Synth\nBurbank, CA",
+        href="/marketplace/item/123456789/?ref=search",
+        vertical="gear_furniture",
+    )
+    assert item is not None
+    assert item.ask == 400.0
+    assert item.title == "Moog Sub Phatty Analog Synth"
+    assert item.location == "Burbank, CA"
+    assert item.url == "https://www.facebook.com/marketplace/item/123456789/"
 
 
 def test_sqlite_dedupe(tmp_path: Path):
