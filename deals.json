@@ -1,10 +1,10 @@
 {
   "meta": {
     "title": "LA Flip Watch",
-    "subtitle": "Resell Endgame · Updated Dec 22, 2026 · Gheorghe & Erick",
+    "subtitle": "Resell Endgame \u00b7 Updated Dec 22, 07:53 PM \u00b7 Gheorghe & Erick",
     "updated_at": "2026-12-22T19:47:00-08:00",
     "budget_max": 1000,
-    "listings_scanned": 13902
+    "listings_scanned": 14349
   },
   "actionable_deals": [
     {
@@ -19,12 +19,12 @@
       "source": "Craigslist Central LA",
       "location": "Near North Hollywood",
       "category": "Music and audio",
-      "sold_comps": "$775 median ($687–$813 across 8 eBay sales)",
+      "sold_comps": "$775 median ($687\u2013$813 across 8 eBay sales)",
       "net_breakdown": "~$225 after ~$105 fees and $45 shipping",
       "condition": "Studio-kept, never gigged, sticky side coating removed, transferable registration",
       "safety": "Test in person, never prepay",
       "url": "",
-      "draft_message": "Hey! Is the Moog Sub Phatty still available? Appreciate that you cleaned off the sticky side coating and have the registration transferable. I'm local and can bring $400 cash — would you be open to letting me plug it in for a quick 2-minute check at pickup?"
+      "draft_message": "Hey! Is the Moog Sub Phatty still available? Appreciate that you cleaned off the sticky side coating and have the registration transferable. I'm local and can bring $400 cash \u2014 would you be open to letting me plug it in for a quick 2-minute check at pickup?"
     },
     {
       "id": "ou-fujifilm-x100vi-lacanada",
@@ -36,12 +36,12 @@
       "margin_pct": 68,
       "risk_label": "",
       "source": "OfferUp LA",
-      "location": "La Cañada Flintridge",
+      "location": "La Ca\u00f1ada Flintridge",
       "category": "Camera gear",
-      "sold_comps": "Strong ~$1,750–$1,850 resale market",
+      "sold_comps": "Strong ~$1,750\u2013$1,850 resale market",
       "net_breakdown": "Around $642 estimated net profit if verified in person",
       "condition": "Verify serial number, shutter count, and autofocus in person",
-      "safety": "High-demand camera — meet in person, never prepay",
+      "safety": "High-demand camera \u2014 meet in person, never prepay",
       "url": "",
       "draft_message": "Hi! Is the Fujifilm X100VI still available? I'm local to the area and can meet today with $950 cash if we can do a quick in-person test of the shutter and sensor. What time works best?"
     },
@@ -57,10 +57,10 @@
       "source": "Craigslist Calabasas",
       "location": "Calabasas",
       "category": "Camera gear",
-      "sold_comps": "$1,510 median ($1,410–$1,625 across 21 sales)",
+      "sold_comps": "$1,510 median ($1,410\u2013$1,625 across 21 sales)",
       "net_breakdown": "~$531 (~71% margin) if legitimate",
       "condition": "Includes battery and charger; generic description, no shutter count",
-      "safety": "Priced at half of market — meet only in a safe public spot and test thoroughly",
+      "safety": "Priced at half of market \u2014 meet only in a safe public spot and test thoroughly",
       "url": "",
       "draft_message": "Hi! Is the Canon EOS R6 Mark II still available? Could you share the shutter count and confirm if you're open to meeting in person in Calabasas so I can test it with a lens before paying cash?"
     }
@@ -68,7 +68,7 @@
   "watchlist": [
     {
       "title": "Herman Miller Aeron Size B",
-      "meta": "$250 · Target $220 · Est. $125–$175 local profit",
+      "meta": "$250 \u00b7 Target $220 \u00b7 Est. $125\u2013$175 local profit",
       "source": "Craigslist Beverly Hills",
       "badge": "",
       "badge_style": "",
@@ -76,7 +76,7 @@
     },
     {
       "title": "Herman Miller Aeron Size B",
-      "meta": "$250 · Firm · Est. $100–$150 local profit",
+      "meta": "$250 \u00b7 Firm \u00b7 Est. $100\u2013$150 local profit",
       "source": "Craigslist Culver City",
       "badge": "",
       "badge_style": "",
@@ -84,7 +84,7 @@
     },
     {
       "title": "Carhartt Detroit Jacket XL",
-      "meta": "$145 · Target $120 · ~$61 net at ask",
+      "meta": "$145 \u00b7 Target $120 \u00b7 ~$61 net at ask",
       "source": "Craigslist Santa Clarita",
       "badge": "Negotiate",
       "badge_style": "gold",
@@ -92,15 +92,15 @@
     },
     {
       "title": "1974 Fender Telecaster / Gibson Flying V / 1953 L7-C",
-      "meta": "$140 / $130 / $80 · Same Atwater seller · Major red flag",
-      "source": "Craigslist Atwater Village — verify authenticity in person",
+      "meta": "$140 / $130 / $80 \u00b7 Same Atwater seller \u00b7 Major red flag",
+      "source": "Craigslist Atwater Village \u2014 verify authenticity in person",
       "badge": "Red flag",
       "badge_style": "warn",
       "draft_message": ""
     },
     {
       "title": "Canon 5D Mark II",
-      "meta": "$125 · Target $100 · ~$39 net at ask",
+      "meta": "$125 \u00b7 Target $100 \u00b7 ~$39 net at ask",
       "source": "Craigslist LA",
       "badge": "",
       "badge_style": "",
@@ -108,7 +108,7 @@
     },
     {
       "title": "Fujifilm XF 23mm f/1.4 R",
-      "meta": "$250 · Target $210 · ~$36 net at ask",
+      "meta": "$250 \u00b7 Target $210 \u00b7 ~$36 net at ask",
       "source": "Craigslist Diamond Bar",
       "badge": "",
       "badge_style": "",
@@ -116,7 +116,7 @@
     },
     {
       "title": "Yashica Mat-124G + extras",
-      "meta": "$300 · Target $240 · ~$26 net at ask",
+      "meta": "$300 \u00b7 Target $240 \u00b7 ~$26 net at ask",
       "source": "Craigslist Glendale",
       "badge": "",
       "badge_style": "",
@@ -124,7 +124,7 @@
     },
     {
       "title": "Vintage Eames DKR-2 Wire Chair",
-      "meta": "$250 OBO · Target $200 · Needs weld repair",
+      "meta": "$250 OBO \u00b7 Target $200 \u00b7 Needs weld repair",
       "source": "Craigslist Monrovia",
       "badge": "",
       "badge_style": "",
@@ -132,7 +132,7 @@
     },
     {
       "title": "OfferUp tech, camera & furniture batch",
-      "meta": "$590 Sony a7 III · $400 Steam Deck OLED · $250 PS5 · 2× iPhone 15 Pro · $225 Santa Monica Aeron",
+      "meta": "$590 Sony a7 III \u00b7 $400 Steam Deck OLED \u00b7 $250 PS5 \u00b7 2\u00d7 iPhone 15 Pro \u00b7 $225 Santa Monica Aeron",
       "source": "OfferUp LA",
       "badge": "",
       "badge_style": "",
@@ -140,8 +140,8 @@
     },
     {
       "title": "Designer fashion watchlist",
-      "meta": "$86 vintage Carhartt Detroit jacket (Depop) · 2× Dior Homme denim (Depop & Grailed)",
-      "source": "Grailed & Depop — screen closely for replicas",
+      "meta": "$86 vintage Carhartt Detroit jacket (Depop) \u00b7 2\u00d7 Dior Homme denim (Depop & Grailed)",
+      "source": "Grailed & Depop \u2014 screen closely for replicas",
       "badge": "",
       "badge_style": "",
       "draft_message": ""
@@ -149,160 +149,339 @@
   ],
   "trading_cards": [
     {
-      "title": "Charizard ex SIR #199 (Pokémon 151)",
-      "badge": "~4× Raw → PSA 10",
+      "title": "Charizard ex SIR #199 (Pok\u00e9mon 151)",
+      "badge": "~4\u00d7 Raw \u2192 PSA 10",
       "badge_style": "green",
-      "notes": "Hunt clean, well-centered raw copies under $275 — PSA 9 roughly breaks even after grading fees.",
+      "notes": "Hunt clean, well-centered raw copies under $275 \u2014 PSA 9 roughly breaks even after grading fees.",
       "tiers": [
-        {"label": "Raw NM", "value": "$280–$295", "highlight": false},
-        {"label": "PSA 9", "value": "$315–$350", "highlight": false},
-        {"label": "PSA 10", "value": "$1,100–$1,250", "highlight": true}
+        {
+          "label": "Raw NM",
+          "value": "$280\u2013$295",
+          "highlight": false
+        },
+        {
+          "label": "PSA 9",
+          "value": "$315\u2013$350",
+          "highlight": false
+        },
+        {
+          "label": "PSA 10",
+          "value": "$1,100\u2013$1,250",
+          "highlight": true
+        }
       ]
     },
     {
       "title": "Pikachu Grey Felt Hat #085 (Van Gogh Promo)",
-      "badge": "~3×+ Multiplier",
+      "badge": "~3\u00d7+ Multiplier",
       "badge_style": "gold",
-      "notes": "Fits under $1,000 raw or sealed. High counterfeit risk — inspect texture, font, and centering carefully.",
+      "notes": "Fits under $1,000 raw or sealed. High counterfeit risk \u2014 inspect texture, font, and centering carefully.",
       "tiers": [
-        {"label": "Raw / Sealed", "value": "$550–$900", "highlight": false},
-        {"label": "Target Buy", "value": "< $650 clean", "highlight": false},
-        {"label": "PSA 10", "value": "$2,000–$2,400+", "highlight": true}
+        {
+          "label": "Raw / Sealed",
+          "value": "$550\u2013$900",
+          "highlight": false
+        },
+        {
+          "label": "Target Buy",
+          "value": "< $650 clean",
+          "highlight": false
+        },
+        {
+          "label": "PSA 10",
+          "value": "$2,000\u2013$2,400+",
+          "highlight": true
+        }
       ]
     },
     {
       "title": "2018 Topps Chrome Shohei Ohtani #150",
       "badge": "Liquid Sports Anchor",
       "badge_style": "pick",
-      "notes": "Already fits under $1,000 graded — snipe mispriced PSA 10s under ~$650 or clean raw under $360.",
+      "notes": "Already fits under $1,000 graded \u2014 snipe mispriced PSA 10s under ~$650 or clean raw under $360.",
       "tiers": [
-        {"label": "Raw", "value": "$410–$435", "highlight": false},
-        {"label": "Target Slab", "value": "< $650 PSA 10", "highlight": false},
-        {"label": "PSA 10", "value": "$810–$900", "highlight": true}
+        {
+          "label": "Raw",
+          "value": "$410\u2013$435",
+          "highlight": false
+        },
+        {
+          "label": "Target Slab",
+          "value": "< $650 PSA 10",
+          "highlight": false
+        },
+        {
+          "label": "PSA 10",
+          "value": "$810\u2013$900",
+          "highlight": true
+        }
       ]
     },
     {
-      "title": "Disney Lorcana — Enchanted Rares",
-      "badge": "Tier 1 · Fast Mover",
+      "title": "Disney Lorcana \u2014 Enchanted Rares",
+      "badge": "Tier 1 \u00b7 Fast Mover",
       "badge_style": "green",
       "notes": "Broad Disney collector pool with strong raw and PSA 10 velocity. Prioritize The First Chapter and A-list characters (Elsa, Stitch, Mickey).",
       "tiers": [
-        {"label": "Liquidity", "value": "High (Tier 1)", "highlight": false},
-        {"label": "Target Rarity", "value": "Enchanted Only", "highlight": false},
-        {"label": "Play", "value": "Raw→PSA 10 / Slabs", "highlight": true}
+        {
+          "label": "Liquidity",
+          "value": "High (Tier 1)",
+          "highlight": false
+        },
+        {
+          "label": "Target Rarity",
+          "value": "Enchanted Only",
+          "highlight": false
+        },
+        {
+          "label": "Play",
+          "value": "Raw\u2192PSA 10 / Slabs",
+          "highlight": true
+        }
       ]
     },
     {
-      "title": "Gundam Card Game (Bandai) — LR+ / LR++ & Promos",
-      "badge": "Bandai · Qualified",
+      "title": "Gundam Card Game (Bandai) \u2014 LR+ / LR++ & Promos",
+      "badge": "Bandai \u00b7 Qualified",
       "badge_style": "pick",
       "notes": "Skip standard rares. Target flagship suits (Wing Gundam Zero EW, Barbatos, Strike Freedom, GD01 Gundam #001) and Store Tournament Winner promos.",
       "tiers": [
-        {"label": "LR+ / Promos (PSA 10)", "value": "$150–$450", "highlight": false},
-        {"label": "Top LR++ (PSA 10)", "value": "$950–$1,350", "highlight": false},
-        {"label": "Beta / Serialized", "value": "$2.5k–$10k+", "highlight": true}
+        {
+          "label": "LR+ / Promos (PSA 10)",
+          "value": "$150\u2013$450",
+          "highlight": false
+        },
+        {
+          "label": "Top LR++ (PSA 10)",
+          "value": "$950\u2013$1,350",
+          "highlight": false
+        },
+        {
+          "label": "Beta / Serialized",
+          "value": "$2.5k\u2013$10k+",
+          "highlight": true
+        }
       ]
     },
     {
-      "title": "Dragon Ball Super — Fusion World SCR** & Masters GDR",
-      "badge": "Binary · Big Spreads",
+      "title": "Dragon Ball Super \u2014 Fusion World SCR** & Masters GDR",
+      "badge": "Binary \u00b7 Big Spreads",
       "badge_style": "gold",
       "notes": "Normal SRs/SCRs sit. Focus strictly on Fusion World Manga Alt Art SCR** and Masters God Rares (GDR); always comp against eBay Sold, never asking prices.",
       "tiers": [
-        {"label": "Alt Art SCR (PSA 10)", "value": "$300–$600", "highlight": false},
-        {"label": "Raw GDR / Top SCR**", "value": "$1k–$2k", "highlight": false},
-        {"label": "PSA 10 GDR / Mega", "value": "$2.5k–$4.5k+", "highlight": true}
+        {
+          "label": "Alt Art SCR (PSA 10)",
+          "value": "$300\u2013$600",
+          "highlight": false
+        },
+        {
+          "label": "Raw GDR / Top SCR**",
+          "value": "$1k\u2013$2k",
+          "highlight": false
+        },
+        {
+          "label": "PSA 10 GDR / Mega",
+          "value": "$2.5k\u2013$4.5k+",
+          "highlight": true
+        }
       ]
     },
     {
-      "title": "One Piece TCG — Manga Rares & Alt Art Leaders",
-      "badge": "Tier 1 · Bandai",
+      "title": "One Piece TCG \u2014 Manga Rares & Alt Art Leaders",
+      "badge": "Tier 1 \u00b7 Bandai",
       "badge_style": "green",
       "notes": "Shanks (OP01), Ace (OP02), Luffy Gear 5 (OP05), and Roger (OP09) anchor modern TCG liquidity. Watch for mispriced Alt Art Leaders and PSA 9/10 spreads under $1,000.",
       "tiers": [
-        {"label": "Alt Art Leaders", "value": "$150–$600", "highlight": false},
-        {"label": "Manga Staples", "value": "High weekly volume", "highlight": false},
-        {"label": "Top Grails", "value": "$4.7k–$6.5k+", "highlight": true}
+        {
+          "label": "Alt Art Leaders",
+          "value": "$150\u2013$600",
+          "highlight": false
+        },
+        {
+          "label": "Manga Staples",
+          "value": "High weekly volume",
+          "highlight": false
+        },
+        {
+          "label": "Top Grails",
+          "value": "$4.7k\u2013$6.5k+",
+          "highlight": true
+        }
       ]
     },
     {
-      "title": "Magic: The Gathering — Reserved List & Crossovers",
+      "title": "Magic: The Gathering \u2014 Reserved List & Crossovers",
       "badge": "Deepest Legacy Pool",
       "badge_style": "pick",
-      "notes": "Deepest secondary market outside Pokémon. Target Revised/Unlimited Dual Lands, Reserved List staples, and Universes Beyond (LOTR serialized & showcase foils).",
+      "notes": "Deepest secondary market outside Pok\u00e9mon. Target Revised/Unlimited Dual Lands, Reserved List staples, and Universes Beyond (LOTR serialized & showcase foils).",
       "tiers": [
-        {"label": "Vintage Staples", "value": "Dual Lands / RL", "highlight": false},
-        {"label": "Modern Chases", "value": "LOTR / Serialized", "highlight": false},
-        {"label": "Liquidity", "value": "Tier 1 Global", "highlight": true}
+        {
+          "label": "Vintage Staples",
+          "value": "Dual Lands / RL",
+          "highlight": false
+        },
+        {
+          "label": "Modern Chases",
+          "value": "LOTR / Serialized",
+          "highlight": false
+        },
+        {
+          "label": "Liquidity",
+          "value": "Tier 1 Global",
+          "highlight": true
+        }
       ]
     },
     {
-      "title": "Star Wars Collectibles — Chrome Autos, LEGO UCS & Kenner",
+      "title": "Star Wars Collectibles \u2014 Chrome Autos, LEGO UCS & Kenner",
       "badge": "3 Flip Pockets",
       "badge_style": "gold",
-      "notes": "Topps Chrome /99 or lower autos ($200–$800 sweet spot), retired LEGO UCS sets (Slave I 75060, Gunship 75309, Venator 75367), vintage Kenner 1977–1985 complete/AFA figures, plus SWU Showcase Leaders.",
+      "notes": "Topps Chrome /99 or lower autos ($200\u2013$800 sweet spot), retired LEGO UCS sets (Slave I 75060, Gunship 75309, Venator 75367), vintage Kenner 1977\u20131985 complete/AFA figures, plus SWU Showcase Leaders.",
       "tiers": [
-        {"label": "Topps Chrome Autos", "value": "$200–$800 (High)", "highlight": false},
-        {"label": "Retired LEGO UCS", "value": "$300–$900 (Local→eBay)", "highlight": false},
-        {"label": "Vintage Kenner", "value": "$150–$700 (No repros)", "highlight": true}
+        {
+          "label": "Topps Chrome Autos",
+          "value": "$200\u2013$800 (High)",
+          "highlight": false
+        },
+        {
+          "label": "Retired LEGO UCS",
+          "value": "$300\u2013$900 (Local\u2192eBay)",
+          "highlight": false
+        },
+        {
+          "label": "Vintage Kenner",
+          "value": "$150\u2013$700 (No repros)",
+          "highlight": true
+        }
       ]
     },
     {
-      "title": "Yu-Gi-Oh! — 1st Ed Classics & Starlight / QCSR",
+      "title": "Yu-Gi-Oh! \u2014 1st Ed Classics & Starlight / QCSR",
       "badge": "Legacy + Modern",
       "badge_style": "pick",
       "notes": "Vintage 1st Edition holos (LOB/MRD Blue-Eyes, Dark Magician) and modern Ghost Rares, Starlight Rares, and Quarter Century Secret Rares.",
       "tiers": [
-        {"label": "Vintage", "value": "1st Ed LOB / MRD", "highlight": false},
-        {"label": "Modern", "value": "Ghost / Starlight", "highlight": false},
-        {"label": "High Velocity", "value": "QCSR Chases", "highlight": true}
+        {
+          "label": "Vintage",
+          "value": "1st Ed LOB / MRD",
+          "highlight": false
+        },
+        {
+          "label": "Modern",
+          "value": "Ghost / Starlight",
+          "highlight": false
+        },
+        {
+          "label": "High Velocity",
+          "value": "QCSR Chases",
+          "highlight": true
+        }
       ]
     },
     {
-      "title": "Tier 2 Niche Watch — Weiss Schwarz & Flesh and Blood",
+      "title": "Tier 2 Niche Watch \u2014 Weiss Schwarz & Flesh and Blood",
       "badge": "40%+ Margin Gate",
       "badge_style": "warn",
       "notes": "Selective collector pools require steeper discounts. Weiss Schwarz: A-tier IP SSP/SECs (Hololive, Lycoris Recoil); FaB: 1st Ed Cold Foils & Fabled.",
       "tiers": [
-        {"label": "Weiss Schwarz", "value": "A-Tier SSP / SEC", "highlight": false},
-        {"label": "Flesh & Blood", "value": "1st Ed Cold Foils", "highlight": false},
-        {"label": "Margin Rule", "value": "40%+ vs eBay Sold", "highlight": true}
+        {
+          "label": "Weiss Schwarz",
+          "value": "A-Tier SSP / SEC",
+          "highlight": false
+        },
+        {
+          "label": "Flesh & Blood",
+          "value": "1st Ed Cold Foils",
+          "highlight": false
+        },
+        {
+          "label": "Margin Rule",
+          "value": "40%+ vs eBay Sold",
+          "highlight": true
+        }
       ]
     },
     {
-      "title": "Sports & Global Parallels — NBA, NFL, MLB, Soccer & F1",
+      "title": "Sports & Global Parallels \u2014 NBA, NFL, MLB, Soccer & F1",
       "badge": "Parallels Only",
       "badge_style": "gold",
       "notes": "Skip mass-printed base cards. Target Prizm Silvers, Refractors, and numbered parallels across Cooper Flagg, Wembanyama, Jayden Daniels, Caleb Williams, Paul Skenes, Lamine Yamal, and Verstappen.",
       "tiers": [
-        {"label": "NBA / NFL", "value": "Flagg, Wemby, Daniels", "highlight": false},
-        {"label": "MLB", "value": "Ohtani, Skenes, Bowman 1st", "highlight": false},
-        {"label": "Global", "value": "Soccer & F1 Chrome", "highlight": true}
+        {
+          "label": "NBA / NFL",
+          "value": "Flagg, Wemby, Daniels",
+          "highlight": false
+        },
+        {
+          "label": "MLB",
+          "value": "Ohtani, Skenes, Bowman 1st",
+          "highlight": false
+        },
+        {
+          "label": "Global",
+          "value": "Soccer & F1 Chrome",
+          "highlight": true
+        }
       ]
     }
   ],
   "sources": [
-    {"name": "Craigslist LA", "meta": "~4,900 listings scanned · 2 actionable deals, 10 watchlist", "status": "Active", "style": "green"},
-    {"name": "OfferUp LA", "meta": "4,934 listings scanned · 1 top actionable deal, 6 watchlist", "status": "Active", "style": "green"},
-    {"name": "Grailed & Depop", "meta": "4,068 fashion listings scanned · 6 watchlist (replica screening required)", "status": "Active", "style": "green"},
-    {"name": "eBay & SoldComps.io", "meta": "90-day sold comps benchmark (SoldComps.io fallback when eBay 403s)", "status": "Active", "style": "green"},
-    {"name": "Facebook Marketplace & Nextdoor LA", "meta": "Blocked by login wall — requires browser sign-in to unlock", "status": "Needs sign-in", "style": "warn"},
-    {"name": "Phase 2 candidates", "meta": "Reverb, EstateSales.net, Mercari, ShopGoodwill, AptDeco", "status": "Planned", "style": "gold"}
+    {
+      "name": "Craigslist LA",
+      "meta": "~4,900 listings scanned \u00b7 2 actionable deals, 10 watchlist",
+      "status": "Active",
+      "style": "green"
+    },
+    {
+      "name": "OfferUp LA",
+      "meta": "4,934 listings scanned \u00b7 1 top actionable deal, 6 watchlist",
+      "status": "Active",
+      "style": "green"
+    },
+    {
+      "name": "Grailed & Depop",
+      "meta": "4,068 fashion listings scanned \u00b7 6 watchlist (replica screening required)",
+      "status": "Active",
+      "style": "green"
+    },
+    {
+      "name": "eBay & SoldComps.io",
+      "meta": "90-day sold comps benchmark (SoldComps.io fallback when eBay 403s)",
+      "status": "Active",
+      "style": "green"
+    },
+    {
+      "name": "Facebook Marketplace & Nextdoor LA",
+      "meta": "Blocked by login wall \u2014 requires browser sign-in to unlock",
+      "status": "Needs sign-in",
+      "style": "warn"
+    },
+    {
+      "name": "Phase 2 candidates",
+      "meta": "Reverb, EstateSales.net, Mercari, ShopGoodwill, AptDeco",
+      "status": "Planned",
+      "style": "gold"
+    }
   ],
   "run_log": [
     {
+      "timestamp": "Dec 22, 07:53 PM",
+      "summary": "Scan (craigslist, offerup, ebay-cards, facebook) \u00b7 447 listings \u00b7 +0 deals, +0 watchlist",
+      "detail": "Deterministic multi-source ingest -> parallel Gemini Helium triage -> Gemini 4 Neon analyst."
+    },
+    {
       "timestamp": "Dec 22, 7:47 PM PST",
-      "summary": "Expanded Trading Cards & Collectibles roster · 12 plays active",
+      "summary": "Expanded Trading Cards & Collectibles roster \u00b7 12 plays active",
       "detail": "Added Disney Lorcana Enchanteds, Bandai Gundam Card Game (LR+/LR++/Promos), Dragon Ball Super (GDR/SCR**), One Piece Manga/Leaders, Magic: The Gathering, Star Wars Collectibles (Topps Chrome Autos, LEGO UCS, Vintage Kenner), Yu-Gi-Oh!, Tier 2 niche watch (Weiss Schwarz, FaB), and Sports/Global parallels."
     },
     {
       "timestamp": "Dec 22, 6:00 PM PST",
-      "summary": "Deep scan · 4,900 LA Craigslist listings · 2 deals",
-      "detail": "140 brand and model searches ($20–$1,000) verified against 90-day eBay sold comps via SoldComps.io."
+      "summary": "Deep scan \u00b7 4,900 LA Craigslist listings \u00b7 2 deals",
+      "detail": "140 brand and model searches ($20\u2013$1,000) verified against 90-day eBay sold comps via SoldComps.io."
     },
     {
       "timestamp": "Dec 22, 4:30 PM PST",
-      "summary": "Scheduled scan · LA Craigslist and eBay · 0 deals",
+      "summary": "Scheduled scan \u00b7 LA Craigslist and eBay \u00b7 0 deals",
       "detail": "Checked top candidates across all 4 categories; none cleared 30% net margin or $75 net profit."
     }
   ]
