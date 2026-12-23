@@ -17,7 +17,7 @@ from scraper.models import HeliumTriage, NeonVerdict, RawListing
 
 logger = logging.getLogger("la-flip-watch.scorer")
 
-HELIUM_MODEL = "gemini-helium"
+HELIUM_MODEL = "gemini-3.5-flash-lite"
 NEON_MODEL = "gemini-4-neon"
 
 HELIUM_SYSTEM = (
@@ -61,7 +61,7 @@ class TieredDealScorer:
         client: genai.Client,
         helium_model: str = HELIUM_MODEL,
         neon_model: str = NEON_MODEL,
-        max_workers: int = 6,
+        max_workers: int = 8,
     ) -> None:
         self.client = client
         self.helium_model = helium_model
