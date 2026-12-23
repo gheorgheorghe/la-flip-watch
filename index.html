@@ -1,0 +1,685 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LA Flip Watch — Deal Log &amp; Card Benchmarks</title>
+<style>
+  :root {
+    --bg: #0D0E10;
+    --surface: #15171A;
+    --surface-alt: #1C1F24;
+    --border: #272B31;
+    --border-strong: #363C45;
+    --ink: #ECEEF2;
+    --ink-2: #BEC4CE;
+    --muted: #8F97A3;
+    --blue: #4DA3FF;
+    --mint: #2EC492;
+    --gold: #E8B339;
+    --coral: #F06A50;
+    --purple: #B084F5;
+    --btn-bg: #ECEEF2;
+    --btn-ink: #0D0E10;
+    --shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+  }
+  [data-theme="light"] {
+    --bg: #F5F6F8;
+    --surface: #FFFFFF;
+    --surface-alt: #F0F2F5;
+    --border: #E2E5EA;
+    --border-strong: #CFD5DE;
+    --ink: #111317;
+    --ink-2: #3A404B;
+    --muted: #68707E;
+    --blue: #1D6FE2;
+    --mint: #128A62;
+    --gold: #B0790B;
+    --coral: #D4462C;
+    --purple: #7848D6;
+    --btn-bg: #111317;
+    --btn-ink: #FFFFFF;
+    --shadow: 0 2px 12px rgba(17, 19, 23, 0.06);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 20px 16px 64px;
+  }
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  h1 {
+    font-size: 1.65rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+  .subtitle {
+    color: var(--muted);
+    font-size: 0.88rem;
+    margin-top: 4px;
+  }
+  .theme-btn {
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--ink);
+    padding: 7px 12px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .theme-btn:hover { border-color: var(--blue); }
+
+  .kpis {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  @media (max-width: 540px) {
+    .kpis { grid-template-columns: repeat(2, 1fr); }
+  }
+  .kpi {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 13px 14px;
+    box-shadow: var(--shadow);
+  }
+  .kpi-val {
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .kpi-lbl {
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  .tabs {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    margin-bottom: 18px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .tab {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink-2);
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .tab.active {
+    background: var(--btn-bg);
+    color: var(--btn-ink);
+    border-color: var(--btn-bg);
+  }
+
+  section { margin-bottom: 26px; }
+  section.hidden { display: none; }
+  .sec-title {
+    font-size: 1.08rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .count-pill {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--muted);
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 16px;
+    margin-bottom: 12px;
+    box-shadow: var(--shadow);
+  }
+  .card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 6px;
+  }
+  .card-title {
+    font-size: 1.02rem;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+  .badge {
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .badge-pick { background: rgba(77, 163, 255, 0.16); color: var(--blue); }
+  .badge-green { background: rgba(46, 196, 146, 0.16); color: var(--mint); }
+  .badge-warn { background: rgba(240, 106, 80, 0.16); color: var(--coral); }
+  .badge-gold { background: rgba(232, 179, 57, 0.16); color: var(--gold); }
+
+  .price-line {
+    font-size: 0.92rem;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .price-line .profit { color: var(--mint); }
+  .price-line .risk { color: var(--coral); }
+  .source-line {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+
+  .kv {
+    display: grid;
+    grid-template-columns: 105px 1fr;
+    gap: 6px 12px;
+    font-size: 0.86rem;
+    border-top: 1px solid var(--border);
+    padding-top: 10px;
+  }
+  .kv dt { color: var(--muted); font-weight: 500; }
+  .kv dd { color: var(--ink-2); }
+
+  .actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 14px;
+    flex-wrap: wrap;
+  }
+  .btn {
+    flex: 1;
+    min-width: 140px;
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+    text-decoration: none;
+    background: var(--surface-alt);
+    color: var(--ink);
+  }
+  .btn-primary {
+    background: var(--btn-bg);
+    color: var(--btn-ink);
+    border-color: var(--btn-bg);
+  }
+  .btn:active { transform: scale(0.99); }
+
+  .draft-box {
+    display: none;
+    margin-top: 10px;
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 0.84rem;
+    color: var(--ink-2);
+  }
+  .draft-box.open { display: block; }
+
+  .list-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  .list-row {
+    padding: 13px 16px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .list-row:last-child { border-bottom: none; }
+  .row-main { min-width: 0; }
+  .row-title { font-size: 0.93rem; font-weight: 650; }
+  .row-meta { font-size: 0.83rem; color: var(--ink-2); margin-top: 2px; }
+  .row-src { font-size: 0.77rem; color: var(--muted); margin-top: 2px; }
+  .mini-copy {
+    border: 1px solid var(--border-strong);
+    background: var(--surface-alt);
+    color: var(--ink);
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-size: 0.76rem;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 10px;
+  }
+  @media (max-width: 540px) {
+    .card-grid { grid-template-columns: 1fr; }
+  }
+  .tier-box {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 9px 11px;
+  }
+  .tier-lbl { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+  .tier-val { font-size: 0.94rem; font-weight: 700; margin-top: 2px; }
+
+  .note-box {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-size: 0.84rem;
+    color: var(--ink-2);
+    margin-top: 12px;
+  }
+  .note-box strong { color: var(--ink); }
+
+  footer {
+    margin-top: 28px;
+    text-align: center;
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>LA Flip Watch</h1>
+      <div class="subtitle">Resell Endgame · Updated Dec 22, 2026 · Gheorghe &amp; Erick</div>
+    </div>
+    <button class="theme-btn" id="themeToggle" type="button">Light mode</button>
+  </header>
+
+  <div class="kpis">
+    <div class="kpi">
+      <div class="kpi-val" style="color:var(--mint)">3</div>
+      <div class="kpi-lbl">Actionable deals</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-val">12+</div>
+      <div class="kpi-lbl">Watchlist picks</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-val">$1,000</div>
+      <div class="kpi-lbl">Max per item</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-val">13.9k</div>
+      <div class="kpi-lbl">Listings scanned</div>
+    </div>
+  </div>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-filter="all">All</button>
+    <button class="tab" data-filter="deals">Actionable Deals</button>
+    <button class="tab" data-filter="watchlist">Watchlist</button>
+    <button class="tab" data-filter="cards">Trading Cards</button>
+    <button class="tab" data-filter="ops">Rules &amp; Sources</button>
+  </nav>
+
+  <!-- ACTIONABLE DEALS -->
+  <section data-section="deals">
+    <h2 class="sec-title">Actionable deals <span class="count-pill">3</span></h2>
+
+    <article class="card">
+      <div class="card-head">
+        <div class="card-title">Moog Sub Phatty Analog Synth</div>
+        <span class="badge badge-pick">Top pick</span>
+      </div>
+      <div class="price-line">$400 · <span class="profit">Est. $225 net · 56% margin</span></div>
+      <div class="source-line">Craigslist Central LA · Near North Hollywood</div>
+      <dl class="kv">
+        <dt>Category</dt><dd>Music and audio</dd>
+        <dt>Sold comps</dt><dd>$775 median ($687–$813 across 8 eBay sales)</dd>
+        <dt>Est. net</dt><dd>~$225 after ~$105 fees and $45 shipping</dd>
+        <dt>Condition</dt><dd>Studio-kept, never gigged, sticky side coating removed, transferable registration</dd>
+        <dt>Safety</dt><dd>Test in person, never prepay</dd>
+      </dl>
+      <div class="actions">
+        <button class="btn btn-primary copy-msg" data-msg="Hey! Is the Moog Sub Phatty still available? Appreciate that you cleaned off the sticky side coating and have the registration transferable. I'm local and can bring $400 cash — would you be open to letting me plug it in for a quick 2-minute check at pickup?">Copy seller message</button>
+        <button class="btn toggle-draft">Preview draft</button>
+      </div>
+      <div class="draft-box">Hey! Is the Moog Sub Phatty still available? Appreciate that you cleaned off the sticky side coating and have the registration transferable. I'm local and can bring $400 cash — would you be open to letting me plug it in for a quick 2-minute check at pickup?</div>
+    </article>
+
+    <article class="card">
+      <div class="card-head">
+        <div class="card-title">Fujifilm X100VI</div>
+        <span class="badge badge-green">Actionable</span>
+      </div>
+      <div class="price-line">$950 · <span class="profit">Est. $642 net</span></div>
+      <div class="source-line">OfferUp LA · La Cañada Flintridge</div>
+      <dl class="kv">
+        <dt>Category</dt><dd>Camera gear</dd>
+        <dt>Est. net</dt><dd>Around $642 estimated net profit if verified in person</dd>
+        <dt>Safety</dt><dd>High-demand camera — meet in person, verify serial number, shutter count, and autofocus</dd>
+      </dl>
+      <div class="actions">
+        <button class="btn btn-primary copy-msg" data-msg="Hi! Is the Fujifilm X100VI still available? I'm local to the area and can meet today with $950 cash if we can do a quick in-person test of the shutter and sensor. What time works best?">Copy seller message</button>
+        <button class="btn toggle-draft">Preview draft</button>
+      </div>
+      <div class="draft-box">Hi! Is the Fujifilm X100VI still available? I'm local to the area and can meet today with $950 cash if we can do a quick in-person test of the shutter and sensor. What time works best?</div>
+    </article>
+
+    <article class="card">
+      <div class="card-head">
+        <div class="card-title">Canon EOS R6 Mark II</div>
+        <span class="badge badge-warn">High scam risk</span>
+      </div>
+      <div class="price-line">$750 · <span class="profit">Est. $531 net (~71% margin)</span> · <span class="risk">Verify carefully</span></div>
+      <div class="source-line">Craigslist Calabasas</div>
+      <dl class="kv">
+        <dt>Category</dt><dd>Camera gear</dd>
+        <dt>Sold comps</dt><dd>$1,510 median ($1,410–$1,625 across 21 sales)</dd>
+        <dt>Condition</dt><dd>Includes battery and charger; generic description, no shutter count</dd>
+        <dt>Risk note</dt><dd>Priced at half of market — meet only in a safe public spot and test thoroughly</dd>
+      </dl>
+      <div class="actions">
+        <button class="btn btn-primary copy-msg" data-msg="Hi! Is the Canon EOS R6 Mark II still available? Could you share the shutter count and confirm if you're open to meeting in person in Calabasas so I can test it with a lens before paying cash?">Copy seller message</button>
+        <button class="btn toggle-draft">Preview draft</button>
+      </div>
+      <div class="draft-box">Hi! Is the Canon EOS R6 Mark II still available? Could you share the shutter count and confirm if you're open to meeting in person in Calabasas so I can test it with a lens before paying cash?</div>
+    </article>
+  </section>
+
+  <!-- WATCHLIST -->
+  <section data-section="watchlist">
+    <h2 class="sec-title">Negotiate &amp; watchlist <span class="count-pill">12</span></h2>
+    <div class="list-card">
+      <div class="list-row">
+        <div class="row-main">
+          <div class="row-title">Herman Miller Aeron Size B</div>
+          <div class="row-meta">$250 · Target $220 · Est. $125–$175 local profit</div>
+          <div class="row-src">Craigslist Beverly Hills</div>
+        </div>
+        <button class="mini-copy copy-msg" data-msg="Hi! Is the Aeron Size B still available? If the mesh, cylinder, and tilt lock are all solid, I can come pick it up today with $220 cash. Let me know what time works.">Copy offer</button>
+      </div>
+
+      <div class="list-row">
+        <div class="row-main">
+          <div class="row-title">Herman Miller Aeron Size B</div>
+          <div class="row-meta">$250 · Firm · Est. $100–$150 local profit</div>
+          <div class="row-src">Craigslist Culver City</div>
+        </div>
+        <button class="mini-copy copy-msg" data-msg="Hey! Still have the Aeron Size B? If there are no tears in the mesh and the pneumatic lift holds steady, I'm good with $250 cash and can pick up today.">Copy offer</button>
+      </div>
+
+      <div class="list-row">
+        <div class="row-main">
+          <div class="row-title">Carhartt Detroit Jacket XL</div>
+          <div class="row-meta">$145 · Target $120 · ~$61 net at ask</div>
+          <div class="row-src">Craigslist Santa Clarita</div>
+        </div>
+        <span class="badge badge-gold">Negotiate</span>
+      </div>
+
+      <div class="list-row">
+        <div class="row-main">
+          <div class="row-title">1974 Fender Telecaster / Gibson Flying V / 1953 L7-C</div>
+          <div class="row-meta">$140 / $130 / $80 · Same Atwater seller · Major red flag</div>
+          <div class="row-src">Craigslist Atwater Village — verify authenticity in person</div>
+        </div>
+        <span class="badge badge-warn">Red flag</span>
+      </div>
+
+      <div class="list-row">
+        <div class="row-main">
+          <div class="row-title">Canon 5D Mark II</div>
+          <div class="row-meta">$125 · Target $100 · ~$39 net at ask</div>
+          <div class="row-src">Craigslist LA</div>
+        </div>
+      </div>
+
+      <div class="list-row">
+        <div class="row-main">
+          <div class="row-title">Fujifilm XF 23mm f/1.4 R</div>
+          <div class="row-meta">$250 · Target $210 · ~$36 net at ask</div>
+          <div class="row-src">Craigslist Diamond Bar</div>
+        </div>
+      </div>
+
+      <div class="list-row">
+        <div class="row-main">
+          <div class="row-title">Yashica Mat-124G + extras</div>
+          <div class="row-meta">$300 · Target $240 · ~$26 net at ask</div>
+          <div class="row-src">Craigslist Glendale</div>
+        </div>
+      </div>
+
+      <div class="list-row">
+        <div class="row-main">
+          <div class="row-title">Vintage Eames DKR-2 Wire Chair</div>
+          <div class="row-meta">$250 OBO · Target $200 · Needs weld repair</div>
+          <div class="row-src">Craigslist Monrovia</div>
+        </div>
+      </div>
+
+      <div class="list-row">
+        <div class="row-main">
+          <div class="row-title">OfferUp tech, camera &amp; furniture batch</div>
+          <div class="row-meta">$590 Sony a7 III · $400 Steam Deck OLED · $250 PS5 · 2× iPhone 15 Pro · $225 Santa Monica Aeron</div>
+          <div class="row-src">OfferUp LA</div>
+        </div>
+      </div>
+
+      <div class="list-row">
+        <div class="row-main">
+          <div class="row-title">Designer fashion watchlist</div>
+          <div class="row-meta">$86 vintage Carhartt Detroit jacket (Depop) · 2× Dior Homme denim (Depop &amp; Grailed)</div>
+          <div class="row-src">Grailed &amp; Depop — screen closely for replicas</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRADING CARDS (ERICK) -->
+  <section data-section="cards">
+    <h2 class="sec-title">Trading card benchmarks (Erick) <span class="count-pill">3 plays</span></h2>
+
+    <article class="card">
+      <div class="card-head">
+        <div class="card-title">Charizard ex SIR #199 (Pokémon 151)</div>
+        <span class="badge badge-green">~4× Raw → PSA 10</span>
+      </div>
+      <div class="source-line">Hunt clean, well-centered raw copies under $275 — PSA 9 roughly breaks even after grading fees.</div>
+      <div class="card-grid">
+        <div class="tier-box"><div class="tier-lbl">Raw NM</div><div class="tier-val">$280–$295</div></div>
+        <div class="tier-box"><div class="tier-lbl">PSA 9</div><div class="tier-val">$315–$350</div></div>
+        <div class="tier-box"><div class="tier-lbl">PSA 10</div><div class="tier-val" style="color:var(--mint)">$1,100–$1,250</div></div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-head">
+        <div class="card-title">Pikachu Grey Felt Hat #085 (Van Gogh Promo)</div>
+        <span class="badge badge-gold">~3×+ Multiplier</span>
+      </div>
+      <div class="source-line">Fits under $1,000 raw or sealed. High counterfeit risk — inspect texture, font, and centering carefully.</div>
+      <div class="card-grid">
+        <div class="tier-box"><div class="tier-lbl">Raw / Sealed</div><div class="tier-val">$550–$900</div></div>
+        <div class="tier-box"><div class="tier-lbl">Target Buy</div><div class="tier-val">&lt; $650 clean</div></div>
+        <div class="tier-box"><div class="tier-lbl">PSA 10</div><div class="tier-val" style="color:var(--mint)">$2,000–$2,400+</div></div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-head">
+        <div class="card-title">2018 Topps Chrome Shohei Ohtani #150</div>
+        <span class="badge badge-pick">Liquid Sports Anchor</span>
+      </div>
+      <div class="source-line">Already fits under $1,000 graded — snipe mispriced PSA 10s under ~$650 or clean raw under $360.</div>
+      <div class="card-grid">
+        <div class="tier-box"><div class="tier-lbl">Raw</div><div class="tier-val">$410–$435</div></div>
+        <div class="tier-box"><div class="tier-lbl">Target Slab</div><div class="tier-val">&lt; $650 PSA 10</div></div>
+        <div class="tier-box"><div class="tier-lbl">PSA 10</div><div class="tier-val" style="color:var(--mint)">$810–$900</div></div>
+      </div>
+    </article>
+
+    <div class="note-box">
+      <strong>Two core card plays under $1,000:</strong> (1) Snipe mispriced slabs 25–35%+ below 90-day eBay sold comps (poor titles, local LA lots, ending-soon auctions), or (2) buy crisp raw cards where a PSA 10 pays 2.5×–3×+ raw + grading fees so a PSA 9 protects your downside.
+    </div>
+  </section>
+
+  <!-- RULES, SOURCES & RUN LOG -->
+  <section data-section="ops">
+    <h2 class="sec-title">Parameters, sources &amp; run log</h2>
+
+    <div class="card">
+      <dl class="kv" style="border-top:none; padding-top:0">
+        <dt>Location</dt><dd>Los Angeles area (local pickup + online fashion &amp; cards)</dd>
+        <dt>Budget</dt><dd>Up to $1,000 per item · Manual approval only (never auto-buy)</dd>
+        <dt>Profit bar</dt><dd>30%+ net margin or $75+ net profit after fees &amp; shipping vs. 90-day eBay sold comps</dd>
+        <dt>Priority brands</dt><dd>Rick Owens, Balenciaga, Maison Margiela, Arc'teryx, Salomon, Chrome Hearts, Ralph Lauren, Dior, Amiri</dd>
+        <dt>Exclusions</dt><dd>No used shoes (new/deadstock sneakers only)</dd>
+        <dt>Schedule</dt><dd>Weekdays around 9:00 AM and 4:00 PM PST (quiet if nothing clears the bar)</dd>
+      </dl>
+    </div>
+
+    <div class="list-card">
+      <div class="list-row">
+        <div class="row-main">
+          <div class="row-title">Craigslist LA</div>
+          <div class="row-meta">~4,900 listings scanned · 2 actionable deals, 10 watchlist</div>
+        </div>
+        <span class="badge badge-green">Active</span>
+      </div>
+      <div class="list-row">
+        <div class="row-main">
+          <div class="row-title">OfferUp LA</div>
+          <div class="row-meta">4,934 listings scanned · 1 top actionable deal, 6 watchlist</div>
+        </div>
+        <span class="badge badge-green">Active</span>
+      </div>
+      <div class="list-row">
+        <div class="row-main">
+          <div class="row-title">Grailed &amp; Depop</div>
+          <div class="row-meta">4,068 fashion listings scanned · 6 watchlist (replica screening required)</div>
+        </div>
+        <span class="badge badge-green">Active</span>
+      </div>
+      <div class="list-row">
+        <div class="row-main">
+          <div class="row-title">eBay &amp; SoldComps.io</div>
+          <div class="row-meta">90-day sold comps benchmark (direct eBay search hit 403; SoldComps.io used for comps)</div>
+        </div>
+        <span class="badge badge-green">Active</span>
+      </div>
+      <div class="list-row">
+        <div class="row-main">
+          <div class="row-title">Facebook Marketplace &amp; Nextdoor LA</div>
+          <div class="row-meta">Blocked by login wall — requires browser sign-in to unlock</div>
+        </div>
+        <span class="badge badge-warn">Needs sign-in</span>
+      </div>
+      <div class="list-row">
+        <div class="row-main">
+          <div class="row-title">Phase 2 candidates</div>
+          <div class="row-meta">Reverb, EstateSales.net, Mercari, ShopGoodwill, AptDeco</div>
+        </div>
+        <span class="badge badge-gold">Planned</span>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    LA Flip Watch · Hosted on GitHub Pages · Prices and availability change fast — verify in person before buying.
+  </footer>
+</div>
+
+<script>
+  // Theme toggle (persisted)
+  const root = document.documentElement;
+  const themeBtn = document.getElementById('themeToggle');
+  const savedTheme = localStorage.getItem('lafw-theme') || 'dark';
+  function applyTheme(t) {
+    root.setAttribute('data-theme', t);
+    themeBtn.textContent = t === 'dark' ? 'Light mode' : 'Dark mode';
+    localStorage.setItem('lafw-theme', t);
+  }
+  applyTheme(savedTheme);
+  themeBtn.addEventListener('click', () => {
+    applyTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+  });
+
+  // Section tabs
+  const tabs = document.querySelectorAll('.tab');
+  const sections = document.querySelectorAll('section[data-section]');
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      const filter = tab.dataset.filter;
+      sections.forEach(sec => {
+        sec.classList.toggle('hidden', filter !== 'all' && sec.dataset.section !== filter);
+      });
+    });
+  });
+
+  // Copy seller messages
+  document.querySelectorAll('.copy-msg').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const msg = btn.dataset.msg;
+      const orig = btn.textContent;
+      try {
+        await navigator.clipboard.writeText(msg);
+        btn.textContent = 'Copied!';
+      } catch {
+        btn.textContent = 'Select draft below';
+      }
+      setTimeout(() => { btn.textContent = orig; }, 1600);
+    });
+  });
+
+  // Preview draft toggle
+  document.querySelectorAll('.toggle-draft').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const box = btn.closest('.card').querySelector('.draft-box');
+      box.classList.toggle('open');
+      btn.textContent = box.classList.contains('open') ? 'Hide draft' : 'Preview draft';
+    });
+  });
+</script>
+</body>
+</html>
