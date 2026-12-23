@@ -50,6 +50,7 @@ def configure_logging() -> Path:
         ],
         force=True,
     )
+    logging.getLogger("httpx").setLevel(logging.WARNING)
     return log_file
 
 
@@ -209,9 +210,14 @@ def main() -> None:
     parser.add_argument("--notify-always", action="store_true", help="Always post scan summary to Telegram.")
     args = parser.parse_args()
 
-    load_dotenv(BASE_DIR / ".env", override=True)
-    if not os.environ.get("GEMINI_API_KEY") or not os.environ.get("TELEGRAM_BOT_TOKEN"):
-        load_dotenv(BASE_DIR.parent / "telegram-gemini-bot" / ".env", override=False)
+    # Load sibling telegram-gemini-bot/.env first (override=True beats stale shell GEMINI_API_KEY),
+    # then let local la-flip-watch/.env override if present.
+    sibling_env = BASE_DIR.parent / "telegram-gemini-bot" / ".env"
+    if sibling_env.exists():
+        load_dotenv(sibling_env, override=True)
+    local_env = BASE_DIR / ".env"
+    if local_env.exists():
+        load_dotenv(local_env, override=True)
 
     sources = [s.strip().lower() for s in args.sources.split(",") if s.strip()]
     raw_listings = collect_listings(sources, max_per_query=args.max_per_query, deep=args.deep)
