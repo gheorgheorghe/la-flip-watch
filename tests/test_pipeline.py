@@ -4,6 +4,7 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import MagicMock
 
+from portfolio import parse_item_and_amount, record_buy, record_sell, summarize_portfolio
 from render import build_site
 from scraper.config import estimate_net_profit, passes_hard_filters
 from scraper.models import RawListing
@@ -15,8 +16,10 @@ from scraper.sources.ebay_cards import (
     parse_ebay_search_html,
     parse_sold_prices_from_html,
 )
+from scraper.sources.estatesales import parse_estatesales_html
 from scraper.sources.facebook_marketplace import parse_fb_card_text
 from scraper.sources.offerup import parse_offerup_html
+from scraper.sources.reverb import parse_reverb_json
 from scraper.storage import ListingStore
 
 
@@ -155,8 +158,63 @@ def test_tiered_helium_to_neon_scoring():
 
 
 def test_render_html_from_deals_json(tmp_path: Path):
-    out = build_site(out_path=tmp_path / "index.html")
+    out = build_site(out_path=tmp_path / "index.html", portfolio_path=tmp_path / "p.json")
     content = out.read_text(encoding="utf-8")
     assert "Moog Sub Phatty Analog Synth" in content
     assert "Charizard ex SIR #199" in content
     assert "Copy seller message" in content
+    assert "Flip portfolio &amp; ROI" in content
+
+
+def test_neon_multimodal_photo_payload():
+    client = MagicMock()
+    client.interactions.create.return_value = SimpleNamespace(
+        output_text='{"decision":"actionable","title":"Charizard ex 199","badge":"Clean Raw","badge_style":"green","sold_comps":"$1150 PSA 10","condition":"50/50 centering, crisp corners","safety":"Verify texture","risk_label":"","draft_message":"Still available?"}'
+    )
+    scorer = TieredDealScorer(client=client, inspect_photos=True)
+    item = RawListing("c1", "trading_cards", "OfferUp LA", "Charizard ex 199", 260, "LA", "https://example.com")
+    triage = scorer._build_triage(
+        item,
+        {"brand_model": "Charizard ex 199", "category": "Cards", "est_resale_usd": 600, "scam_risk": "low", "is_used_shoes": False, "pass_to_neon": True, "reason": "Clean raw"},
+    )
+    verdict = scorer.analyze_with_neon(item, triage, photo_override=("AAAA", "image/jpeg"))
+    assert verdict.extra["photo_inspected"] is True
+    sent = client.interactions.create.call_args.kwargs["input"]
+    assert isinstance(sent, list) and sent[1]["type"] == "image"
+
+
+def test_parse_reverb_and_estatesales():
+    rev = parse_reverb_json(
+        {
+            "listings": [
+                {
+                    "id": "555",
+                    "title": "Moog Sub Phatty",
+                    "price": {"amount": "450.00"},
+                    "_links": {"web": {"href": "https://reverb.com/item/555"}},
+                    "condition": {"display_name": "Very Good"},
+                    "shop": {"name": "LA Synths"},
+                    "photos": [{"_links": {"large_crop": {"href": "https://img.reverb.com/1.jpg"}}}],
+                }
+            ]
+        }
+    )
+    assert len(rev) == 1 and rev[0].source == "Reverb" and rev[0].ask == 450.0
+
+    es_html = '<a href="/CA/Los-Angeles/90027/4299999">Mid-Century Modern Estate Sale with Leica Cameras & Vintage Vinyl</a>'
+    sales = parse_estatesales_html(es_html)
+    assert len(sales) == 1 and "leica" in sales[0].description.lower()
+
+
+def test_portfolio_buy_sell_and_summary(tmp_path: Path):
+    p = tmp_path / "portfolio.json"
+    assert parse_item_and_amount(["400", "Moog", "Sub", "Phatty"]) == ("Moog Sub Phatty", 400.0, None)
+    assert parse_item_and_amount(["Moog", "760", "0"]) == ("Moog", 760.0, 0.0)
+
+    b = record_buy("Moog Sub Phatty", 400.0, "Gheorghe", path=p)
+    assert b["status"] == "holding"
+    s = record_sell("Moog", 760.0, fees=0.0, seller="Gheorghe", path=p)
+    assert s["net_profit"] == 360.0 and s["roi_pct"] == 90.0
+    stats = summarize_portfolio([s])
+    assert stats["realized_profit"] == 360.0 and stats["sold_count"] == 1
+

@@ -6,6 +6,8 @@ import html
 import json
 from pathlib import Path
 
+from portfolio import PORTFOLIO_PATH, load_portfolio, summarize_portfolio
+
 BASE_DIR = Path(__file__).resolve().parent
 DEALS_PATH = BASE_DIR / "deals.json"
 INDEX_PATH = BASE_DIR / "index.html"
@@ -130,11 +132,56 @@ def render_run_row(run: dict) -> str:
       </div>"""
 
 
+def render_portfolio_section(entries: list[dict]) -> str:
+    stats = summarize_portfolio(entries)
+    if not entries:
+        rows = (
+            '<div class="list-row"><div class="row-main">'
+            '<div class="row-title">No flips logged yet</div>'
+            '<div class="row-meta">Use /bought 400 Moog Sub Phatty and /sold 760 Moog Sub Phatty in Resell Endgame to track real ROI.</div>'
+            "</div></div>"
+        )
+    else:
+        parts = []
+        for e in entries:
+            is_sold = e.get("status") == "sold"
+            if is_sold:
+                net = float(e.get("net_profit", 0) or 0)
+                roi = float(e.get("roi_pct", 0) or 0)
+                sign = "+" if net >= 0 else ""
+                meta = f"Bought ${e['cost']:,.0f} → Sold ${e['sold_price']:,.0f} (fees ${e['fees']:,.0f}) · {sign}${net:,.0f} ({roi:+.1f}%)"
+                badge = badge_html(f"Sold {sign}${net:,.0f}", "green" if net >= 0 else "warn")
+                src = f"{e.get('buyer', '')} · {e.get('bought_at', '')} → {e.get('sold_at', '')}"
+            else:
+                meta = f"Bought ${e['cost']:,.0f} · Holding"
+                badge = badge_html("Holding", "gold")
+                src = f"{e.get('buyer', '')} · {e.get('bought_at', '')}"
+            parts.append(
+                f'      <div class="list-row"><div class="row-main">'
+                f'<div class="row-title">{esc(e.get("item"))}</div>'
+                f'<div class="row-meta">{esc(meta)}</div>'
+                f'<div class="row-src">{esc(src)}</div>'
+                f"</div>{badge}</div>"
+            )
+        rows = "\n".join(parts)
+
+    profit_color = "var(--mint)" if stats["realized_profit"] >= 0 else "var(--coral)"
+    return f"""    <div class="kpis" style="margin-bottom:14px">
+      <div class="kpi"><div class="kpi-val" style="color:{profit_color}">${stats["realized_profit"]:,.0f}</div><div class="kpi-lbl">Realized profit</div></div>
+      <div class="kpi"><div class="kpi-val">{stats["avg_roi_pct"]:+.1f}%</div><div class="kpi-lbl">Avg ROI</div></div>
+      <div class="kpi"><div class="kpi-val">${stats["open_capital"]:,.0f}</div><div class="kpi-lbl">Open inventory ({stats["open_count"]})</div></div>
+      <div class="kpi"><div class="kpi-val">{stats["sold_count"]}</div><div class="kpi-lbl">Closed flips</div></div>
+    </div>
+    <div class="list-card">
+{rows}
+    </div>"""
+
+
 def format_scanned(n: int) -> str:
     return f"{n / 1000:.1f}k" if n >= 1000 else str(n)
 
 
-def render_html(data: dict) -> str:
+def render_html(data: dict, portfolio_entries: list[dict] | None = None) -> str:
     meta = data.get("meta", {})
     deals = data.get("actionable_deals", [])
     watchlist = data.get("watchlist", [])
@@ -147,6 +194,7 @@ def render_html(data: dict) -> str:
     cards_html = "\n".join(render_card_benchmark(c) for c in cards)
     sources_html = "\n".join(render_source_row(s) for s in sources)
     runs_html = "\n".join(render_run_row(r) for r in run_log)
+    portfolio_html = render_portfolio_section(portfolio_entries or [])
 
     budget = int(meta.get("budget_max", 1000))
     scanned = format_scanned(int(meta.get("listings_scanned", 0)))
@@ -299,6 +347,7 @@ def render_html(data: dict) -> str:
     <button class="tab" data-filter="deals">Actionable Deals</button>
     <button class="tab" data-filter="watchlist">Watchlist</button>
     <button class="tab" data-filter="cards">Trading Cards</button>
+    <button class="tab" data-filter="portfolio">Portfolio &amp; ROI</button>
     <button class="tab" data-filter="ops">Rules &amp; Run Log</button>
   </nav>
 
@@ -320,6 +369,11 @@ def render_html(data: dict) -> str:
     <div class="note-box">
       <strong>Two core card plays under $1,000:</strong> (1) Snipe mispriced slabs 25–35%+ below 90-day eBay sold comps, or (2) buy crisp raw cards where a PSA 10 pays 2.5×–3×+ raw + grading fees so a PSA 9 protects your downside.
     </div>
+  </section>
+
+  <section data-section="portfolio">
+    <h2 class="sec-title">Flip portfolio &amp; ROI</h2>
+{portfolio_html}
   </section>
 
   <section data-section="ops">
@@ -376,9 +430,14 @@ def render_html(data: dict) -> str:
 """
 
 
-def build_site(deals_path: Path = DEALS_PATH, out_path: Path = INDEX_PATH) -> Path:
+def build_site(
+    deals_path: Path = DEALS_PATH,
+    out_path: Path = INDEX_PATH,
+    portfolio_path: Path = PORTFOLIO_PATH,
+) -> Path:
     data = json.loads(deals_path.read_text(encoding="utf-8"))
-    out_path.write_text(render_html(data), encoding="utf-8")
+    portfolio_entries = load_portfolio(portfolio_path)
+    out_path.write_text(render_html(data, portfolio_entries=portfolio_entries), encoding="utf-8")
     return out_path
 
 

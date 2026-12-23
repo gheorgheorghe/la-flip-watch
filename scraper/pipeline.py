@@ -26,8 +26,10 @@ from scraper.models import NeonVerdict, RawListing
 from scraper.scorer import TieredDealScorer
 from scraper.sources.craigslist import fetch_craigslist_la, fetch_craigslist_la_deep
 from scraper.sources.ebay_cards import fetch_ebay_trading_cards
+from scraper.sources.estatesales import fetch_estatesales_la
 from scraper.sources.facebook_marketplace import fetch_facebook_marketplace
 from scraper.sources.offerup import fetch_offerup_la
+from scraper.sources.reverb import fetch_reverb_gear
 from scraper.storage import ListingStore
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -184,6 +186,12 @@ def collect_listings(sources: list[str], max_per_query: int, deep: bool) -> list
     if "offerup" in sources:
         logger.info("Ingesting OfferUp LA...")
         all_items.extend(fetch_offerup_la(OFFERUP_LA_QUERIES, max_per_query=max_per_query))
+    if "reverb" in sources:
+        logger.info("Ingesting Reverb music/synth gear...")
+        all_items.extend(fetch_reverb_gear(max_per_query=max_per_query))
+    if "estatesales" in sources:
+        logger.info("Ingesting EstateSales.net LA weekend sales...")
+        all_items.extend(fetch_estatesales_la(max_sales=max_per_query * 2))
     if "ebay-cards" in sources:
         logger.info("Ingesting Erick's eBay Trading Card BIN + sold comps...")
         all_items.extend(fetch_ebay_trading_cards(TRADING_CARD_QUERIES, max_per_query=max_per_query))
@@ -198,8 +206,8 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Run LA Flip Watch v2 scan pipeline.")
     parser.add_argument(
         "--sources",
-        default="craigslist,offerup,ebay-cards",
-        help="Comma-separated sources: craigslist,offerup,ebay-cards,facebook",
+        default="craigslist,offerup,reverb,estatesales,ebay-cards",
+        help="Comma-separated sources: craigslist,offerup,reverb,estatesales,ebay-cards,facebook",
     )
     parser.add_argument("--deep", action="store_true", help="Deep multi-subarea Craigslist LA sweep.")
     parser.add_argument("--max-per-query", type=int, default=10)

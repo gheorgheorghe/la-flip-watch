@@ -1,11 +1,13 @@
-"""Tiered Flash-Lite (batched Stage-1 triage) -> Gemini 4 Neon (Stage-2 senior deal analyst)."""
+"""Tiered Flash-Lite (batched Stage-1 triage) -> Gemini 4 Neon (multimodal Stage-2 deal analyst)."""
 
 from __future__ import annotations
 
+import base64
 import json
 import logging
 import time
 
+import httpx
 from google import genai
 
 from scraper.config import (
@@ -19,6 +21,7 @@ logger = logging.getLogger("la-flip-watch.scorer")
 
 HELIUM_MODEL = "gemini-3.5-flash-lite"
 NEON_MODEL = "gemini-4-neon"
+MAX_IMAGE_BYTES = 8 * 1024 * 1024
 
 HELIUM_SYSTEM = (
     "You are a fast resell triage worker for LA Flip Watch (max budget $1,000, "
@@ -39,12 +42,16 @@ BATCH_TRIAGE_SYSTEM = (
 )
 
 NEON_SYSTEM = (
-    "You are the senior deal analyst (Gemini 4 Neon) for LA Flip Watch (Gheorghe & Erick). "
-    "Evaluate a pre-screened resell candidate and return ONLY a JSON object with keys: "
+    "You are the senior multimodal deal analyst (Gemini 4 Neon) for LA Flip Watch (Gheorghe & Erick). "
+    "Evaluate a pre-screened resell candidate—and when a listing photo is attached, inspect it carefully: "
+    "(1) For trading cards: evaluate centering (L/R, T/B), corners, edges, whitening, and raw->PSA 10 odds; "
+    "(2) For designer fashion: check tags, stitching, hardware, print quality, and replica red flags; "
+    "(3) For gear/cameras/furniture: inspect visible wear, damage, missing knobs/accessories. "
+    "Return ONLY a JSON object with keys: "
     "decision ('actionable'|'watchlist'|'pass'), title (clean str), badge (str), "
-    "badge_style ('pick'|'green'|'gold'|'warn'), sold_comps (str), condition (str), "
+    "badge_style ('pick'|'green'|'gold'|'warn'), sold_comps (str), condition (str, include visual photo findings), "
     "safety (str), risk_label (str, empty if low risk), draft_message (concise cash-pickup "
-    "or offer text ready to copy-paste to the seller). Be strict on scam/replica red flags."
+    "or offer text ready to copy-paste to the seller)."
 )
 
 
@@ -79,6 +86,25 @@ def _extract_json_list(text: str) -> list[dict]:
     return data if isinstance(data, list) else []
 
 
+def fetch_listing_image(url: str) -> tuple[str, str] | None:
+    """Download a listing photo and return (base64_str, mime_type), or None on failure."""
+    if not url or not url.startswith("http"):
+        return None
+    try:
+        with httpx.Client(timeout=10.0, follow_redirects=True) as client:
+            resp = client.get(url)
+            resp.raise_for_status()
+            ctype = resp.headers.get("content-type", "").split(";")[0].strip().lower()
+            if not ctype.startswith("image/"):
+                return None
+            if len(resp.content) > MAX_IMAGE_BYTES or len(resp.content) == 0:
+                return None
+            return base64.b64encode(resp.content).decode("ascii"), ctype
+    except Exception as exc:
+        logger.debug("Could not fetch listing photo %s: %s", url, exc)
+        return None
+
+
 class TieredDealScorer:
     def __init__(
         self,
@@ -87,12 +113,14 @@ class TieredDealScorer:
         neon_model: str = NEON_MODEL,
         max_workers: int = 4,
         batch_size: int = 10,
+        inspect_photos: bool = True,
     ) -> None:
         self.client = client
         self.helium_model = helium_model
         self.neon_model = neon_model
         self.max_workers = max_workers
         self.batch_size = batch_size
+        self.inspect_photos = inspect_photos
 
     def _build_triage(self, listing: RawListing, data: dict) -> HeliumTriage:
         est_resale = float(data.get("est_resale_usd", 0) or 0)
@@ -165,8 +193,13 @@ class TieredDealScorer:
                 time.sleep(0.5)
         return results
 
-    def analyze_with_neon(self, listing: RawListing, triage: HeliumTriage) -> NeonVerdict:
-        """Stage-2 senior deal analysis on high-margin candidates."""
+    def analyze_with_neon(
+        self,
+        listing: RawListing,
+        triage: HeliumTriage,
+        photo_override: tuple[str, str] | None = None,
+    ) -> NeonVerdict:
+        """Stage-2 multimodal senior deal analysis (inspects listing photo when available)."""
         net, margin = estimate_net_profit(listing.ask, triage.est_resale_usd)
         prompt = (
             f"Listing: {listing.title}\n"
@@ -176,9 +209,23 @@ class TieredDealScorer:
             f"Stage-1 Triage: brand_model={triage.brand_model}, est_resale=${triage.est_resale_usd:.0f}, "
             f"est_net=${net:.0f} ({margin:.0f}%), scam_risk={triage.scam_risk}, note={triage.reason}"
         )
+
+        photo = photo_override
+        if photo is None and self.inspect_photos and listing.image_url:
+            photo = fetch_listing_image(listing.image_url)
+
+        if photo is not None:
+            img_b64, mime_type = photo
+            payload: object = [
+                {"type": "text", "text": prompt},
+                {"type": "image", "mime_type": mime_type, "data": img_b64},
+            ]
+        else:
+            payload = prompt
+
         interaction = self.client.interactions.create(
             model=self.neon_model,
-            input=prompt,
+            input=payload,
             system_instruction=NEON_SYSTEM,
             store=False,
         )
@@ -198,4 +245,5 @@ class TieredDealScorer:
             safety=str(data.get("safety", "Meet in person, never prepay")),
             draft_message=str(data.get("draft_message", "")),
             risk_label=str(data.get("risk_label", "")),
+            extra={"photo_inspected": photo is not None},
         )
