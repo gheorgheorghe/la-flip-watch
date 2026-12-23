@@ -11,6 +11,7 @@ from scraper.scorer import TieredDealScorer
 from scraper.sources.craigslist import parse_craigslist_detail_html, parse_craigslist_html
 from scraper.sources.ebay_cards import (
     compute_comp_stats,
+    parse_ebay_browse_json,
     parse_ebay_search_html,
     parse_sold_prices_from_html,
 )
@@ -92,6 +93,24 @@ def test_parse_ebay_cards_and_comps():
     stats = compute_comp_stats("Charizard ex 199", prices + [280.0, 295.0, 300.0])
     assert stats is not None
     assert stats.median_usd == 287.5
+
+    browse_payload = {
+        "itemSummaries": [
+            {
+                "itemId": "v1|12345|0",
+                "title": "Pikachu Grey Felt Hat 085 PSA 10",
+                "price": {"value": "650.00", "currency": "USD"},
+                "itemWebUrl": "https://www.ebay.com/itm/12345?foo=bar",
+                "condition": "Graded",
+                "image": {"imageUrl": "https://i.ebayimg.com/1.jpg"},
+                "itemLocation": {"country": "US"},
+            }
+        ]
+    }
+    browse_items = parse_ebay_browse_json(browse_payload, sub_vertical="pokemon")
+    assert len(browse_items) == 1
+    assert browse_items[0].source == "eBay Browse API"
+    assert browse_items[0].ask == 650.0
 
 
 def test_parse_fb_marketplace_card():

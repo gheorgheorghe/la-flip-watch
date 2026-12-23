@@ -1,9 +1,11 @@
-"""Erick's Trading Card Scanner: eBay newly-listed BIN + real 90-day sold-comp verification."""
+"""Erick's Trading Card Scanner: Official eBay Browse API (free 5k/day) + HTML/SoldComps fallback."""
 
 from __future__ import annotations
 
+import base64
 import hashlib
 import logging
+import os
 import re
 import statistics
 import time
@@ -19,6 +21,10 @@ from scraper.models import RawListing
 logger = logging.getLogger("la-flip-watch.ebay-cards")
 
 EBAY_SEARCH_URL = "https://www.ebay.com/sch/i.html"
+EBAY_OAUTH_TOKEN_URL = "https://api.ebay.com/identity/v1/oauth2/token"
+EBAY_BROWSE_SEARCH_URL = "https://api.ebay.com/buy/browse/v1/item_summary/search"
+EBAY_PUBLIC_SCOPE = "https://api.ebay.com/oauth/api_scope"
+
 HEADERS = {
     "User-Agent": (
         "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
@@ -44,6 +50,112 @@ class SoldCompStats:
         )
 
 
+def get_ebay_app_token(
+    client_id: str,
+    client_secret: str,
+    http: httpx.Client | None = None,
+) -> str:
+    """Exchange EBAY_CLIENT_ID + EBAY_CLIENT_SECRET for an OAuth2 application access token."""
+    basic = base64.b64encode(f"{client_id}:{client_secret}".encode("utf-8")).decode("ascii")
+    owns = http is None
+    client = http or httpx.Client(timeout=15.0)
+    try:
+        resp = client.post(
+            EBAY_OAUTH_TOKEN_URL,
+            headers={
+                "Authorization": f"Basic {basic}",
+                "Content-Type": "application/x-www-form-urlencoded",
+            },
+            data={"grant_type": "client_credentials", "scope": EBAY_PUBLIC_SCOPE},
+        )
+        resp.raise_for_status()
+        token = resp.json().get("access_token", "")
+        if not token:
+            raise RuntimeError("eBay OAuth response missing access_token")
+        return str(token)
+    finally:
+        if owns:
+            client.close()
+
+
+def parse_ebay_browse_json(payload: dict, sub_vertical: str) -> list[RawListing]:
+    """Parse official eBay Browse API itemSummaries JSON into RawListing objects."""
+    results: list[RawListing] = []
+    for item in payload.get("itemSummaries") or []:
+        item_id = str(item.get("itemId") or "").strip()
+        title = str(item.get("title") or "").strip()
+        price_obj = item.get("price") or {}
+        try:
+            price = float(price_obj.get("value"))
+        except (TypeError, ValueError):
+            continue
+        url = str(item.get("itemWebUrl") or "").split("?")[0].strip()
+        if not title or not url:
+            continue
+        img_url = str((item.get("image") or {}).get("imageUrl") or "")
+        cond = str(item.get("condition") or "").strip()
+        loc_obj = item.get("itemLocation") or {}
+        loc = loc_obj.get("country") or "Online (eBay)"
+        lid = "ebay-" + hashlib.sha1((item_id or url).encode("utf-8")).hexdigest()[:12]
+        results.append(
+            RawListing(
+                listing_id=lid,
+                vertical=f"trading_cards:{sub_vertical}",
+                source="eBay Browse API",
+                title=title,
+                ask=price,
+                location=str(loc),
+                url=url,
+                description=f"Condition: {cond}" if cond else "",
+                image_url=img_url,
+            )
+        )
+    return results
+
+
+def fetch_ebay_browse_api(
+    queries_by_game: dict[str, list[str]],
+    client_id: str,
+    client_secret: str,
+    max_per_query: int = 10,
+    delay_seconds: float = 0.3,
+) -> list[RawListing]:
+    """Query newly-listed Buy-It-Now cards via official eBay Browse API (zero 403s)."""
+    all_listings: list[RawListing] = []
+    seen_urls: set[str] = set()
+
+    with httpx.Client(timeout=15.0) as client:
+        token = get_ebay_app_token(client_id, client_secret, http=client)
+        auth_headers = {
+            "Authorization": f"Bearer {token}",
+            "X-EBAY-C-MARKETPLACE-ID": "EBAY_US",
+        }
+        for game, queries in queries_by_game.items():
+            for query in queries:
+                params = {
+                    "q": query,
+                    "limit": str(min(max_per_query, 50)),
+                    "sort": "newlyListed",
+                    "filter": f"buyingOptions:{{FIXED_PRICE}},price:[{MIN_PRICE_USD}..{MAX_BUDGET_USD}],priceCurrency:USD",
+                }
+                try:
+                    resp = client.get(EBAY_BROWSE_SEARCH_URL, headers=auth_headers, params=params)
+                    resp.raise_for_status()
+                except Exception as exc:
+                    logger.warning("eBay Browse API query %r failed: %s", query, exc)
+                    continue
+
+                for item in parse_ebay_browse_json(resp.json(), sub_vertical=game):
+                    if item.url not in seen_urls:
+                        seen_urls.add(item.url)
+                        all_listings.append(item)
+
+                if delay_seconds > 0:
+                    time.sleep(delay_seconds)
+
+    return all_listings
+
+
 def _parse_ebay_price(raw: str) -> float | None:
     m = re.search(r"\$([0-9,]+(?:\.[0-9]{2})?)", raw or "")
     if not m:
@@ -55,7 +167,7 @@ def _parse_ebay_price(raw: str) -> float | None:
 
 
 def parse_ebay_search_html(html_text: str, sub_vertical: str) -> list[RawListing]:
-    """Parse eBay newly-listed Buy-It-Now search results HTML."""
+    """Parse eBay newly-listed Buy-It-Now search results HTML (fallback when no API keys)."""
     soup = BeautifulSoup(html_text, "html.parser")
     results: list[RawListing] = []
 
@@ -113,7 +225,6 @@ def compute_comp_stats(query: str, prices: list[float], source: str = "eBay 90d 
     if not prices:
         return None
     trimmed = sorted(prices)
-    # Trim extreme outliers when sample size >= 6
     if len(trimmed) >= 6:
         cut = max(1, len(trimmed) // 10)
         trimmed = trimmed[cut:-cut]
@@ -134,7 +245,7 @@ def fetch_sold_comps(query: str, client: httpx.Client | None = None) -> SoldComp
             "_nkw": query,
             "LH_Complete": "1",
             "LH_Sold": "1",
-            "_sop": "13",  # Ended recently
+            "_sop": "13",
         }
     )
     url = f"{EBAY_SEARCH_URL}?{params}"
@@ -162,7 +273,19 @@ def fetch_ebay_trading_cards(
     delay_seconds: float = 1.5,
     attach_comps: bool = True,
 ) -> list[RawListing]:
-    """Scan eBay newly-listed Buy-It-Now trading cards and attach real sold comps."""
+    """Use official eBay Browse API when EBAY_CLIENT_ID + EBAY_CLIENT_SECRET are set; fallback to HTML."""
+    client_id = os.environ.get("EBAY_CLIENT_ID", "").strip()
+    client_secret = os.environ.get("EBAY_CLIENT_SECRET", "").strip()
+    if client_id and client_secret:
+        logger.info("Using official eBay Browse API for trading card queries.")
+        return fetch_ebay_browse_api(
+            queries_by_game,
+            client_id=client_id,
+            client_secret=client_secret,
+            max_per_query=max_per_query,
+        )
+
+    logger.info("EBAY_CLIENT_ID/EBAY_CLIENT_SECRET not set; falling back to eBay HTML (may 403).")
     all_listings: list[RawListing] = []
     seen_urls: set[str] = set()
 
@@ -180,8 +303,8 @@ def fetch_ebay_trading_cards(
                 params = urlencode(
                     {
                         "_nkw": query,
-                        "LH_BIN": "1",  # Buy It Now only
-                        "_sop": "10",   # Newly listed
+                        "LH_BIN": "1",
+                        "_sop": "10",
                         "_udlo": MIN_PRICE_USD,
                         "_udhi": MAX_BUDGET_USD,
                     }

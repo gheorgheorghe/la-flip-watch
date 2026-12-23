@@ -1,10 +1,10 @@
-"""Tiered Helium (parallel triage) -> Neon (senior deal analyst) scoring pipeline."""
+"""Tiered Flash-Lite (batched Stage-1 triage) -> Gemini 4 Neon (Stage-2 senior deal analyst)."""
 
 from __future__ import annotations
 
 import json
 import logging
-from concurrent.futures import ThreadPoolExecutor, as_completed
+import time
 
 from google import genai
 
@@ -29,6 +29,15 @@ HELIUM_SYSTEM = (
     "pass_to_neon (bool), reason (short str). Be conservative on resale estimates."
 )
 
+BATCH_TRIAGE_SYSTEM = (
+    "You are a fast resell triage analyst for LA Flip Watch (max budget $1,000, "
+    "min $75 net profit or 30% margin after 13.25% eBay fees + $25 shipping, NO used shoes). "
+    "You will receive a JSON array of listings. Return ONLY a JSON array of objects, one per input listing, "
+    "each with keys: listing_id (str), brand_model (str), category (str), est_resale_usd (number), "
+    "scam_risk ('low'|'medium'|'high'), is_used_shoes (bool), pass_to_neon (bool), reason (short str). "
+    "Be strict and conservative: only set pass_to_neon=true for genuine underpriced resell deals."
+)
+
 NEON_SYSTEM = (
     "You are the senior deal analyst (Gemini 4 Neon) for LA Flip Watch (Gheorghe & Erick). "
     "Evaluate a pre-screened resell candidate and return ONLY a JSON object with keys: "
@@ -39,7 +48,7 @@ NEON_SYSTEM = (
 )
 
 
-def _extract_json(text: str) -> dict:
+def _strip_fences(text: str) -> str:
     text = text.strip()
     if text.startswith("```"):
         lines = text.splitlines()
@@ -48,11 +57,26 @@ def _extract_json(text: str) -> dict:
         if lines and lines[-1].strip() == "```":
             lines = lines[:-1]
         text = "\n".join(lines).strip()
+    return text
+
+
+def _extract_json(text: str) -> dict:
+    text = _strip_fences(text)
     start = text.find("{")
     end = text.rfind("}")
     if start != -1 and end != -1:
         text = text[start : end + 1]
     return json.loads(text)
+
+
+def _extract_json_list(text: str) -> list[dict]:
+    text = _strip_fences(text)
+    start = text.find("[")
+    end = text.rfind("]")
+    if start != -1 and end != -1:
+        text = text[start : end + 1]
+    data = json.loads(text)
+    return data if isinstance(data, list) else []
 
 
 class TieredDealScorer:
@@ -61,28 +85,16 @@ class TieredDealScorer:
         client: genai.Client,
         helium_model: str = HELIUM_MODEL,
         neon_model: str = NEON_MODEL,
-        max_workers: int = 8,
+        max_workers: int = 4,
+        batch_size: int = 10,
     ) -> None:
         self.client = client
         self.helium_model = helium_model
         self.neon_model = neon_model
         self.max_workers = max_workers
+        self.batch_size = batch_size
 
-    def triage_one(self, listing: RawListing) -> HeliumTriage:
-        prompt = (
-            f"Vertical: {listing.vertical}\n"
-            f"Source: {listing.source} ({listing.location})\n"
-            f"Title: {listing.title}\n"
-            f"Ask: ${listing.ask:.0f}\n"
-            f"Description: {listing.description or '(none)'}"
-        )
-        interaction = self.client.interactions.create(
-            model=self.helium_model,
-            input=prompt,
-            system_instruction=HELIUM_SYSTEM,
-            store=False,
-        )
-        data = _extract_json(interaction.output_text or "{}")
+    def _build_triage(self, listing: RawListing, data: dict) -> HeliumTriage:
         est_resale = float(data.get("est_resale_usd", 0) or 0)
         net, margin = estimate_net_profit(listing.ask, est_resale)
         is_used = bool(data.get("is_used_shoes", False))
@@ -100,18 +112,57 @@ class TieredDealScorer:
             reason=str(data.get("reason", "")),
         )
 
+    def triage_one(self, listing: RawListing) -> HeliumTriage:
+        prompt = (
+            f"Vertical: {listing.vertical}\n"
+            f"Source: {listing.source} ({listing.location})\n"
+            f"Title: {listing.title}\n"
+            f"Ask: ${listing.ask:.0f}\n"
+            f"Description: {listing.description or '(none)'}"
+        )
+        interaction = self.client.interactions.create(
+            model=self.helium_model,
+            input=prompt,
+            system_instruction=HELIUM_SYSTEM,
+            store=False,
+        )
+        data = _extract_json(interaction.output_text or "{}")
+        return self._build_triage(listing, data)
+
     def triage_batch(self, listings: list[RawListing]) -> list[tuple[RawListing, HeliumTriage]]:
-        """Fan out Stage-1 triage across parallel Helium workers."""
+        """Score listings in chunks of `batch_size` per Flash-Lite call (avoids 429 RPM limits)."""
         results: list[tuple[RawListing, HeliumTriage]] = []
-        with ThreadPoolExecutor(max_workers=self.max_workers) as pool:
-            future_map = {pool.submit(self.triage_one, item): item for item in listings}
-            for fut in as_completed(future_map):
-                listing = future_map[fut]
-                try:
-                    triage = fut.result()
-                    results.append((listing, triage))
-                except Exception as exc:
-                    logger.warning("Helium triage failed for %s: %s", listing.listing_id, exc)
+        for idx in range(0, len(listings), self.batch_size):
+            chunk = listings[idx : idx + self.batch_size]
+            by_id = {item.listing_id: item for item in chunk}
+            payload = [
+                {
+                    "listing_id": item.listing_id,
+                    "vertical": item.vertical,
+                    "source": item.source,
+                    "location": item.location,
+                    "title": item.title,
+                    "ask": round(item.ask, 2),
+                    "description": (item.description or "")[:300],
+                }
+                for item in chunk
+            ]
+            try:
+                interaction = self.client.interactions.create(
+                    model=self.helium_model,
+                    input=json.dumps(payload),
+                    system_instruction=BATCH_TRIAGE_SYSTEM,
+                    store=False,
+                )
+                rows = _extract_json_list(interaction.output_text or "[]")
+                for row in rows:
+                    lid = str(row.get("listing_id", ""))
+                    if lid in by_id:
+                        results.append((by_id[lid], self._build_triage(by_id[lid], row)))
+            except Exception as exc:
+                logger.warning("Batch triage chunk %d failed: %s", idx // self.batch_size, exc)
+            if idx + self.batch_size < len(listings):
+                time.sleep(0.5)
         return results
 
     def analyze_with_neon(self, listing: RawListing, triage: HeliumTriage) -> NeonVerdict:
@@ -121,7 +172,8 @@ class TieredDealScorer:
             f"Listing: {listing.title}\n"
             f"Vertical: {listing.vertical} | Source: {listing.source} ({listing.location})\n"
             f"Ask: ${listing.ask:.0f} | URL: {listing.url}\n"
-            f"Helium Triage: brand_model={triage.brand_model}, est_resale=${triage.est_resale_usd:.0f}, "
+            f"Description: {(listing.description or '(none)')[:500]}\n"
+            f"Stage-1 Triage: brand_model={triage.brand_model}, est_resale=${triage.est_resale_usd:.0f}, "
             f"est_net=${net:.0f} ({margin:.0f}%), scam_risk={triage.scam_risk}, note={triage.reason}"
         )
         interaction = self.client.interactions.create(
