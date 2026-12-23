@@ -125,9 +125,9 @@ def fetch_craigslist_la(
     queries_by_vertical: dict[str, list[str]],
     subareas: list[str] | None = None,
     pages_per_query: int = 1,
-    max_per_query: int = 15,
-    delay_seconds: float = 0.8,
-    enrich: bool = True,
+    max_per_query: int = 120,
+    delay_seconds: float = 0.35,
+    enrich: bool = False,
 ) -> list[RawListing]:
     """Poll Craigslist LA across sub-areas, queries, and optional pagination."""
     areas = subareas if subareas is not None else [""]
@@ -179,13 +179,14 @@ def fetch_craigslist_la(
 
 def fetch_craigslist_la_deep(
     queries_by_vertical: dict[str, list[str]],
-    max_per_query: int = 15,
+    max_per_query: int = 120,
 ) -> list[RawListing]:
-    """Deep sweep across all 5 LA sub-areas with 2 pages per query and full enrichment."""
+    """Deep sweep across all 5 LA sub-areas with 2 pages per query."""
     return fetch_craigslist_la(
         queries_by_vertical=queries_by_vertical,
         subareas=CRAIGSLIST_SUBAREAS,
         pages_per_query=2,
         max_per_query=max_per_query,
-        enrich=True,
+        delay_seconds=0.35,
+        enrich=False,
     )

@@ -25,7 +25,11 @@ from scraper.config import (
 )
 from scraper.models import NeonVerdict, RawListing
 from scraper.scorer import TieredDealScorer
-from scraper.sources.craigslist import fetch_craigslist_la, fetch_craigslist_la_deep
+from scraper.sources.craigslist import (
+    enrich_craigslist_listings,
+    fetch_craigslist_la,
+    fetch_craigslist_la_deep,
+)
 from scraper.sources.ebay_cards import fetch_ebay_trading_cards
 from scraper.sources.estatesales import fetch_estatesales_la
 from scraper.sources.facebook_marketplace import fetch_facebook_marketplace
@@ -232,10 +236,11 @@ def collect_listings(sources: list[str], max_per_query: int, deep: bool) -> list
     all_items: list[RawListing] = []
     if "craigslist" in sources:
         logger.info("Ingesting Craigslist LA (deep=%s)...", deep)
+        cl_cap = max(max_per_query, 120)
         if deep:
-            all_items.extend(fetch_craigslist_la_deep(CRAIGSLIST_LA_QUERIES, max_per_query=max_per_query))
+            all_items.extend(fetch_craigslist_la_deep(CRAIGSLIST_LA_QUERIES, max_per_query=cl_cap))
         else:
-            all_items.extend(fetch_craigslist_la(CRAIGSLIST_LA_QUERIES, max_per_query=max_per_query))
+            all_items.extend(fetch_craigslist_la(CRAIGSLIST_LA_QUERIES, max_per_query=cl_cap))
     if "offerup" in sources:
         logger.info("Ingesting OfferUp LA...")
         all_items.extend(fetch_offerup_la(OFFERUP_LA_QUERIES, max_per_query=max_per_query))
@@ -263,8 +268,8 @@ def main() -> None:
         help="Comma-separated sources: craigslist,offerup,reverb,estatesales,ebay-cards,facebook",
     )
     parser.add_argument("--deep", action="store_true", help="Deep multi-subarea Craigslist LA sweep.")
-    parser.add_argument("--max-per-query", type=int, default=10)
-    parser.add_argument("--max-score", type=int, default=60, help="Max unseen listings to send to Helium per run.")
+    parser.add_argument("--max-per-query", type=int, default=20)
+    parser.add_argument("--max-score", type=int, default=250, help="Max unseen listings to send to Helium per run.")
     parser.add_argument("--dry-run", action="store_true", help="Scrape + hard filter only (no LLM calls).")
     parser.add_argument("--publish", action="store_true", help="Run publish.sh to push to GitHub Pages.")
     parser.add_argument("--notify", action="store_true", help="Push new actionable deals to Telegram.")
@@ -314,6 +319,12 @@ def main() -> None:
     triaged = scorer.triage_batch(batch)
     promoted = [(item, t) for item, t in triaged if t.pass_to_neon]
     logger.info("Stage 1 complete: %d/%d promoted to Gemini 4 Neon.", len(promoted), len(triaged))
+
+    # Enrich promoted Craigslist deals with full description & photo before multimodal Neon analysis
+    cl_promoted = [item for item, _ in promoted if item.listing_id.startswith("cl-")]
+    if cl_promoted:
+        logger.info("Enriching %d promoted Craigslist listings with descriptions & photos...", len(cl_promoted))
+        enrich_craigslist_listings(cl_promoted, max_enrich=len(cl_promoted), delay_seconds=0.4)
 
     verdicts: list[tuple[RawListing, NeonVerdict]] = []
     for item, t in triaged:
