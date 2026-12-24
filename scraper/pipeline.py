@@ -320,6 +320,12 @@ def main() -> None:
     promoted = [(item, t) for item, t in triaged if t.pass_to_neon]
     logger.info("Stage 1 complete: %d/%d promoted to Gemini 4 Neon.", len(promoted), len(triaged))
 
+    # Sort promoted deals by estimated net profit and cap Stage-2 to top 15 per run so scans never time out
+    promoted.sort(key=lambda pair: (pair[1].est_resale_usd - pair[0].ask), reverse=True)
+    if len(promoted) > 15:
+        logger.info("Capping Stage-2 analysis to top 15/%d promoted deals.", len(promoted))
+        promoted = promoted[:15]
+
     # Enrich promoted Craigslist deals with full description & photo before multimodal Neon analysis
     cl_promoted = [item for item, _ in promoted if item.listing_id.startswith("cl-")]
     if cl_promoted:

@@ -289,9 +289,13 @@ def fetch_ebay_trading_cards(
     all_listings: list[RawListing] = []
     seen_urls: set[str] = set()
 
+    consecutive_blocks = 0
     with httpx.Client(headers=HEADERS, timeout=15.0, follow_redirects=True) as client:
         for game, queries in queries_by_game.items():
             for query in queries:
+                if consecutive_blocks >= 3:
+                    logger.warning("eBay HTML blocked 3x in a row; stopping HTML fallback early (set EBAY_CLIENT_ID/SECRET to enable Browse API).")
+                    return all_listings
                 comp_note = ""
                 if attach_comps:
                     stats = fetch_sold_comps(query, client=client)
@@ -313,9 +317,11 @@ def fetch_ebay_trading_cards(
                 try:
                     resp = client.get(url)
                     if resp.status_code in {403, 429, 503}:
+                        consecutive_blocks += 1
                         logger.warning("eBay BIN blocked (%s) for %r", resp.status_code, query)
                         continue
                     resp.raise_for_status()
+                    consecutive_blocks = 0
                 except Exception as exc:
                     logger.warning("eBay BIN query %r failed: %s", query, exc)
                     continue
