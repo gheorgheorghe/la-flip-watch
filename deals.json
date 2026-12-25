@@ -1,10 +1,10 @@
 {
   "meta": {
     "title": "LA Flip Watch",
-    "subtitle": "Resell Endgame \u00b7 Updated Dec 22, 09:41 PM \u00b7 Gheorghe & Erick",
+    "subtitle": "Resell Endgame \u00b7 Updated Dec 25, 08:05 AM \u00b7 Gheorghe & Erick",
     "updated_at": "2026-12-22T19:47:00-08:00",
     "budget_max": 1000,
-    "listings_scanned": 14561
+    "listings_scanned": 16841
   },
   "actionable_deals": [
     {
@@ -66,6 +66,38 @@
     }
   ],
   "watchlist": [
+    {
+      "title": "Yamaha P-45 Digital Piano Bundle (Stand, Bench, Pedal)",
+      "meta": "$195 \u00b7 Est. $40 net (21%)",
+      "source": "Facebook Marketplace LA \u00b7 Chatsworth, CA",
+      "badge": "STOCK PHOTO ONLY",
+      "badge_style": "warn",
+      "draft_message": "Hi! Is this still available? Just confirming the $195 is for the full Yamaha P-45 piano bundle (piano, stand, bench, pedal, and power supply) and not just the stand. Could you send a quick real photo of the piano and confirm all keys work properly? I can do cash pickup in Chatsworth today or tomorrow if it checks out."
+    },
+    {
+      "title": "Herman Miller Aeron Classic (Size B) \u2013 Standard Lumbar",
+      "meta": "$300 \u00b7 Est. $120 net (40%)",
+      "source": "OfferUp LA \u00b7 Los Angeles, CA",
+      "badge": "Tight at $300 \u2014 Offer $200\u2013$220",
+      "badge_style": "gold",
+      "draft_message": "Hey, is the Aeron still available? If it's a Size B (2 dots under the top back edge) and the cylinder/tilt levers/lumbar are all working with no tears in the mesh, I can do $210 cash and pick it up today. Also, does it have the flip levers or thumbwheels on the arms?"
+    },
+    {
+      "title": "Herman Miller Aeron Classic Office Chair (Graphite)",
+      "meta": "$300 \u00b7 Est. $120 net (40%)",
+      "source": "OfferUp LA \u00b7 Whittier, CA",
+      "badge": "NEGOTIATE $220\u2013$240",
+      "badge_style": "gold",
+      "draft_message": "Hey! Interested in the Aeron. Quick questions before I head over\u2014do you know the size (1, 2, or 3 dots under the top back lip), whether the height cylinder holds up firmly, and if it has the lumbar support/tilt levers? If it's Size B or C and working properly, I can pick up today with $230 cash."
+    },
+    {
+      "title": "Herman Miller Aeron Classic Chairs (Sizes A/B/C)",
+      "meta": "$294 \u00b7 Est. $156 net (53%)",
+      "source": "Facebook Marketplace LA \u00b7 Irvine, CA",
+      "badge": "RESELLER LOT?",
+      "badge_style": "gold",
+      "draft_message": "Hi, are these $294 each across all sizes (A, B, C)? Are they fully loaded (flip-lock arms, lumbar, forward/rear tilt) and manufactured 2005+? Let me know what you'd do cash today for pickup if I take one Size B/C or a bundle."
+    },
     {
       "title": "Herman Miller Aeron Size B",
       "meta": "$250 \u00b7 Target $220 \u00b7 Est. $125\u2013$175 local profit",
@@ -464,6 +496,11 @@
     }
   ],
   "run_log": [
+    {
+      "timestamp": "Dec 25, 08:05 AM",
+      "summary": "Scan (craigslist, offerup, reverb, estatesales, ebay-cards, facebook) \u00b7 2280 listings \u00b7 +0 deals, +4 watchlist",
+      "detail": "Deterministic multi-source ingest -> parallel Gemini Helium triage -> Gemini 4 Neon analyst."
+    },
     {
       "timestamp": "Dec 22, 09:41 PM",
       "summary": "Scan (craigslist, offerup) \u00b7 106 listings \u00b7 +0 deals, +0 watchlist",
