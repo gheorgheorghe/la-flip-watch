@@ -1,10 +1,10 @@
 {
   "meta": {
     "title": "LA Flip Watch",
-    "subtitle": "Resell Endgame \u00b7 Updated Dec 26, 04:04 AM \u00b7 Gheorghe & Erick",
+    "subtitle": "Resell Endgame \u00b7 Updated Dec 26, 08:05 AM \u00b7 Gheorghe & Erick",
     "updated_at": "2026-12-22T19:47:00-08:00",
     "budget_max": 1000,
-    "listings_scanned": 21499
+    "listings_scanned": 23790
   },
   "actionable_deals": [
     {
@@ -555,6 +555,11 @@
     }
   ],
   "run_log": [
+    {
+      "timestamp": "Dec 26, 08:05 AM",
+      "summary": "Scan (craigslist, offerup, reverb, estatesales, ebay-cards, facebook) \u00b7 2291 listings \u00b7 +0 deals, +0 watchlist",
+      "detail": "Deterministic multi-source ingest -> parallel Gemini Helium triage -> Gemini 4 Neon analyst."
+    },
     {
       "timestamp": "Dec 26, 04:04 AM",
       "summary": "Scan (craigslist, offerup, reverb, estatesales, ebay-cards, facebook) \u00b7 2326 listings \u00b7 +0 deals, +0 watchlist",
