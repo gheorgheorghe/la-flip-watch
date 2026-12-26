@@ -1,12 +1,31 @@
 {
   "meta": {
     "title": "LA Flip Watch",
-    "subtitle": "Resell Endgame \u00b7 Updated Dec 25, 08:05 AM \u00b7 Gheorghe & Erick",
+    "subtitle": "Resell Endgame \u00b7 Updated Dec 26, 12:10 AM \u00b7 Gheorghe & Erick",
     "updated_at": "2026-12-22T19:47:00-08:00",
     "budget_max": 1000,
-    "listings_scanned": 16841
+    "listings_scanned": 19173
   },
   "actionable_deals": [
+    {
+      "id": "fb-acd931e556a5",
+      "title": "Herman Miller Aeron Remastered (Graphite)",
+      "badge": "Solid Local Flip",
+      "badge_style": "green",
+      "ask": 500,
+      "est_net": 200,
+      "margin_pct": 40,
+      "risk_label": "",
+      "source": "Facebook Marketplace LA",
+      "location": "Los Angeles, CA",
+      "category": "Gear Furniture",
+      "sold_comps": "LA local cash comps for Remastered Graphite run $650\u2013$750 for Size B/C with PostureFit (closer to $550\u2013$650 if Size A or base tilt). At $500 ask, upside is ~$150\u2013$250 net (~$200 target); negotiating to $425\u2013$450 locks in safer margin across specs.",
+      "net_breakdown": "~$200 net after ~13.25% fees and ~$25 shipping",
+      "condition": "Photo confirms Aeron Remastered traits: 8Z Pellicle vertical-ribbed mesh, slim contoured seat rim without front foam pad, and single-pad PostureFit Y-frame (not dual SL) visible through the back. Seat and back mesh look taut with no rips or sagging; armrest pads appear smooth and free of cracks or heavy shine. Minor brownish/orange tint or reflection appears on the lower-right backrest mesh next to the PostureFit frame\u2014inspect closely in person to rule out staining/scuffing. Photo is tightly cropped and omits base, casters, side tilt levers, under-seat manufacture tag, and top logo/size dots; no description provided.",
+      "safety": "Low scam risk\u2014looks like an authentic daylight photo taken in front of a patio door rather than a stock image. Still, meet safely for local cash pickup, check the under-seat tag and raised dots under the rear top logo for size (A/B/C), test gas cylinder height, arm locks, forward tilt, and verify the lower-right mesh spot before paying.",
+      "url": "https://www.facebook.com/marketplace/item/1486468592946002/",
+      "draft_message": "Hi! Is the Aeron Remastered still available? Quick questions: what size is it (1, 2, or 3 dots under the logo on the back) and does it have forward tilt? If everything works smoothly, I can pick up today with cash\u2014would you take $425\u2013$450?"
+    },
     {
       "id": "cl-moog-sub-phatty-noho",
       "title": "Moog Sub Phatty Analog Synth",
@@ -66,6 +85,46 @@
     }
   ],
   "watchlist": [
+    {
+      "title": "Herman Miller Aeron Classic (Size B)",
+      "meta": "$280 \u00b7 Est. $140 net (50%)",
+      "source": "Facebook Marketplace LA \u00b7 North Hills, CA",
+      "badge": "Check Seat Mesh",
+      "badge_style": "warn",
+      "draft_message": "Hey! Interested in the Aeron Size B and can do local cash pickup. Quick questions before I head over\u2014is that a tear or just a scuff on the left side of the seat mesh? Also, do the arms adjust with levers or wheels, and does the chair hold height/tilt properly?"
+    },
+    {
+      "title": "Sony A7 III Body Only",
+      "meta": "$650 \u00b7 Est. $106 net (16%)",
+      "source": "OfferUp LA \u00b7 Los Angeles, CA",
+      "badge": "Verify Before Buying",
+      "badge_style": "gold",
+      "draft_message": "Hi, is the Sony A7 III still available? Does everything work properly, and do you have the body cap, battery/charger, or know the shutter count? Could you also send a quick photo of the back screen and sensor? I'm local in LA and can do cash pickup today\u2014would you take $580 if it's body only?"
+    },
+    {
+      "title": "Gibson Les Paul Studio (Neck Crack)",
+      "meta": "$500 \u00b7 Est. $126 net (25%)",
+      "source": "Craigslist LA \u00b7 Los Angeles",
+      "badge": "Verify Crack / Lowball",
+      "badge_style": "warn",
+      "draft_message": "Hey, interested in the Les Paul Studio! Before making the drive, could you send close-up photos of the crack on the back of the neck, the serial number, and the full body (and let me know if a case or gig bag is included)? Factoring in the neck crack, I'd be around $350 cash for a quick pickup if everything checks out."
+    },
+    {
+      "title": "Sony Alpha a7 III (?) + FE 55mm f/1.8 ZA Bundle",
+      "meta": "$900 \u00b7 Est. $116 net (13%)",
+      "source": "OfferUp LA \u00b7 Monterey Park, CA",
+      "badge": "Verify Model",
+      "badge_style": "warn",
+      "draft_message": "Hey! Interested in cash pickup for the camera bundle. Quick check\u2014is the body the a7 III (ILCE-7M3)? The badge is a little blurry in the photo. If you can send a quick pic of the bottom label and let me know the shutter count plus if the 55mm glass is clean and comes with battery/charger, I can meet up in Monterey Park."
+    },
+    {
+      "title": "2023 Fender Am Pro II Stratocaster (Miami Blue)",
+      "meta": "$900 \u00b7 Est. $116 net (13%)",
+      "source": "Craigslist LA \u00b7 central LA 213/323",
+      "badge": "VERIFY FIRST",
+      "badge_style": "warn",
+      "draft_message": "Hey! Interested in the Miami Blue Am Pro II Strat\u2014I'm local and can do an easy cash pickup. Before we lock in a time, could you send quick pics of the back of the headstock (serial number), the neck heel, and the guitar in the hard case with the trem arm? If everything checks out, I can meet up today."
+    },
     {
       "title": "Yamaha P-45 Digital Piano Bundle (Stand, Bench, Pedal)",
       "meta": "$195 \u00b7 Est. $40 net (21%)",
@@ -496,6 +555,11 @@
     }
   ],
   "run_log": [
+    {
+      "timestamp": "Dec 26, 12:10 AM",
+      "summary": "Scan (craigslist, offerup, reverb, estatesales, ebay-cards, facebook) \u00b7 2332 listings \u00b7 +1 deals, +5 watchlist",
+      "detail": "Deterministic multi-source ingest -> parallel Gemini Helium triage -> Gemini 4 Neon analyst."
+    },
     {
       "timestamp": "Dec 25, 08:05 AM",
       "summary": "Scan (craigslist, offerup, reverb, estatesales, ebay-cards, facebook) \u00b7 2280 listings \u00b7 +0 deals, +4 watchlist",
