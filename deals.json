@@ -1,12 +1,31 @@
 {
   "meta": {
     "title": "LA Flip Watch",
-    "subtitle": "Resell Endgame \u00b7 Updated Dec 26, 12:04 PM \u00b7 Gheorghe & Erick",
+    "subtitle": "Resell Endgame \u00b7 Updated Dec 26, 04:08 PM \u00b7 Gheorghe & Erick",
     "updated_at": "2026-12-22T19:47:00-08:00",
     "budget_max": 1000,
-    "listings_scanned": 26088
+    "listings_scanned": 28402
   },
   "actionable_deals": [
+    {
+      "id": "fb-f4e66937c4b9",
+      "title": "Herman Miller Aeron Classic \u2014 Size C (Graphite)",
+      "badge": "Strong Flip",
+      "badge_style": "pick",
+      "ask": 225,
+      "est_net": 225,
+      "margin_pct": 100,
+      "risk_label": "",
+      "source": "Facebook Marketplace LA",
+      "location": "Venice, CA",
+      "category": "Gear Furniture",
+      "sold_comps": "LA local clean Size C Classic Aerons sell for $400\u2013$475 ($350\u2013$425 basic/without lumbar). At $225 ask (target $180\u2013$200 cash), expect ~$160\u2013$230 net after detailing and ~$25 replacement lumbar pad if needed.",
+      "net_breakdown": "~$225 net after ~13.25% fees and ~$25 shipping",
+      "condition": "Photo shows a genuine Aeron Classic stored in a cluttered outdoor yard/garage. Pellicle seat and back mesh appear intact with no obvious tears; armpads look unbroken with minor matte wear. Heavy dust throughout and visible scuffs/scrapes on the 5-star base legs (front leg tip). Appears to be missing a lumbar pad or PostureFit (no bar visible through lower back mesh). Right-side height paddle and tilt tension knob are present, but left-side tilt/forward-tilt levers cannot be seen, and arm adjustment style (flip-lock vs. wheel) and 3-dot Size C molding under the top backrest rim must be verified in person. Test gas cylinder height hold, mesh tension, and seat-pan front foam.",
+      "safety": "Low scam risk\u2014looks like an authentic local garage/cleanout photo in Venice, CA, not a stock listing. Meet in daylight, inspect the chair thoroughly before handing over cash, and confirm 3 dots inside the top backrest rim to verify Size C.",
+      "url": "https://www.facebook.com/marketplace/item/2421823515313646/",
+      "draft_message": "Hi! Is the Aeron still available? I can pick up in Venice with cash today or tomorrow. Quick checks\u2014does the gas cylinder hold height, and does it have the 3 dots under the top back edge for Size C? Would you take $185 cash given the dust and missing lumbar pad?"
+    },
     {
       "id": "fb-acd931e556a5",
       "title": "Herman Miller Aeron Remastered (Graphite)",
@@ -85,6 +104,30 @@
     }
   ],
   "watchlist": [
+    {
+      "title": "Herman Miller Aeron Classic (Size B) \u2014 Graphite",
+      "meta": "$275 \u00b7 Est. $125 net (46%)",
+      "source": "Facebook Marketplace LA \u00b7 Anaheim, CA",
+      "badge": "NEGOTIATE ~$200",
+      "badge_style": "gold",
+      "draft_message": "Hi! Is the Aeron still available? Quick questions\u2014does it have adjustable arms and forward tilt, and does the gas cylinder hold height without sinking? If everything works smoothly, I can do $210 cash and pick up in Anaheim today/tomorrow."
+    },
+    {
+      "title": "2021 Pok\u00e9mon JP Pikachu VMAX 25th (006/015) PSA 10",
+      "meta": "$100 \u00b7 Est. $179 net (179%)",
+      "source": "Facebook Marketplace LA \u00b7 Pomona, CA",
+      "badge": "Verify Cert & Comps",
+      "badge_style": "warn",
+      "draft_message": "Hi! I'm interested and local with cash for pickup in Pomona. Before we meet up, could you send a quick photo of the full PSA slab (front & back) showing the label and cert number? Thanks!"
+    },
+    {
+      "title": "Eames-Style Soft Pad Management Chair (Verify HM Tag)",
+      "meta": "$125 \u00b7 Est. $325 net (260%)",
+      "source": "Facebook Marketplace LA \u00b7 North Hills, CA",
+      "badge": "Verify Authenticity",
+      "badge_style": "warn",
+      "draft_message": "Hi! Is this still available? I can pick up today with cash in North Hills. Quick question\u2014is it an authentic Herman Miller with the label or markings underneath? If you have a quick photo of the back and underside that\u2019d be awesome. Thanks!"
+    },
     {
       "title": "Herman Miller Aeron Classic (Size B)",
       "meta": "$280 \u00b7 Est. $140 net (50%)",
@@ -555,6 +598,11 @@
     }
   ],
   "run_log": [
+    {
+      "timestamp": "Dec 26, 04:08 PM",
+      "summary": "Scan (craigslist, offerup, reverb, estatesales, ebay-cards, facebook) \u00b7 2314 listings \u00b7 +1 deals, +3 watchlist",
+      "detail": "Deterministic multi-source ingest -> parallel Gemini Helium triage -> Gemini 4 Neon analyst."
+    },
     {
       "timestamp": "Dec 26, 12:04 PM",
       "summary": "Scan (craigslist, offerup, reverb, estatesales, ebay-cards, facebook) \u00b7 2298 listings \u00b7 +0 deals, +0 watchlist",
