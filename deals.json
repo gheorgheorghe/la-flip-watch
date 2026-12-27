@@ -1,12 +1,69 @@
 {
   "meta": {
     "title": "LA Flip Watch",
-    "subtitle": "Resell Endgame \u00b7 Updated Dec 27, 08:04 AM \u00b7 Gheorghe & Erick",
+    "subtitle": "Resell Endgame \u00b7 Updated Dec 27, 12:08 PM \u00b7 Gheorghe & Erick",
     "updated_at": "2026-12-22T19:47:00-08:00",
     "budget_max": 1000,
-    "listings_scanned": 33062
+    "listings_scanned": 35362
   },
   "actionable_deals": [
+    {
+      "id": "fb-e69b4a50288d",
+      "title": "Taupe Boucl\u00e9 Swivel Barrel Armchair",
+      "badge": "Actionable \u2022 ~$80\u2013$110 Net",
+      "badge_style": "green",
+      "ask": 40,
+      "est_net": 110,
+      "margin_pct": 275,
+      "risk_label": "",
+      "source": "Facebook Marketplace LA",
+      "location": "Redondo Beach, CA",
+      "category": "Gear Furniture",
+      "sold_comps": "Local LA FB Marketplace / OfferUp comps for unbranded/Wayfair/Target-tier boucl\u00e9 swivel barrel chairs run $110\u2013$160 (typical quick-sell ~$125\u2013$140). Higher ($180\u2013$250+) if manufacturer tag reveals a mid-tier brand like West Elm, Article, or CB2. At a $40 ask, expect ~$80\u2013$110 net profit (~200\u2013275% ROI) with fast local turnover in the trendy taupe/greige colorway.",
+      "net_breakdown": "~$110 net after ~13.25% fees and ~$25 shipping",
+      "condition": "Single front-facing photo shows clean taupe boucl\u00e9 upholstery with no obvious large stains, tears, or sagging. Seat cushion retains a plump dome shape with minor center creasing consistent with light use. Proportions and slightly rounded lower wrap seam resemble a budget-to-mid-tier modern barrel chair; black swivel base sits level and appears intact. Because there are no rear, side, underside, or close-up photos, inspect in person for boucl\u00e9 pilling, hidden stains, pet hair, smoke/pet odors, loose stitching, and smooth 360\u00b0 swivel action\u2014note that the room's low-res lighting can mask minor discoloration.",
+      "safety": "Low risk\u2014$40 cash pickup in Redondo Beach with no red flags other than an empty description and single photo. Do not send a deposit. Confirm overall dimensions before driving (some online barrel chairs run compact/accent-sized) and check the underside tag on pickup to verify brand for pricing.",
+      "url": "https://www.facebook.com/marketplace/item/1752213446485651/",
+      "draft_message": "Hi! Is the taupe boucl\u00e9 swivel chair still available? I can pay $40 cash and pick it up as soon as works for you\u2014just wanted to confirm it swivels smoothly and has no stains or odors, plus get a quick idea of the size. Thanks!"
+    },
+    {
+      "id": "fb-cd8c8cbf8dae",
+      "title": "Winchester Chesterfield Oxblood Leather Wingback Chair & Ottoman",
+      "badge": "Solid Margin \u00b7 Verify First",
+      "badge_style": "gold",
+      "ask": 200,
+      "est_net": 250,
+      "margin_pct": 125,
+      "risk_label": "No Description \u00b7 Single Cropped Photo \u00b7 Palmdale Haul",
+      "source": "Facebook Marketplace LA",
+      "location": "Palmdale, CA",
+      "category": "Gear Furniture",
+      "sold_comps": "Local LA/SoCal resale comps for genuine top-grain oxblood tufted wingback chair + matching ottoman sets typically run $425\u2013$650 on FB Marketplace/OfferUp ($700+ if verified UK-made or designer tag like Hancock & Moore / Classic Leather). Unbranded bonded/faux leather lookalikes drop to $150\u2013$250. At $200 ask (target $160\u2013$180 after negotiating for the Palmdale drive), realistic net is ~$200\u2013$400 after ~$30\u2013$40 gas.",
+      "net_breakdown": "~$250 net after ~13.25% fees and ~$25 shipping",
+      "condition": "Single slightly low-res, top-down photo shows an oxblood/burgundy rub-off leather wingback chair with matching tufted ottoman and wooden cabriole legs. Visible diamond-tufted buttons across the backrest, tight seat, and ottoman top all appear intact with no obvious holes or tearing. Brass nailhead trim along both scrolled arms looks straight and complete; front ottoman legs appear sturdy. Light surface creasing, minor scuffing/patina on the ottoman and seat front edge, and overhead glare on the puffy tufts are visible. CAVEATS: Top of the wingback is cropped out, sides/rear/chair legs/underside tags are not shown, and the seller included zero description\u2014cannot confirm top-grain vs. bonded leather, smoke/pet odor, cat scratches, or frame stability from this photo alone.",
+      "safety": "Do not drive to Palmdale blind. First get seller confirmation of authentic leather (not bonded/vinyl), smoke-free/pet-free history, and 1\u20132 quick photos of the top/back/manufacturer tag. In person, check leather grain/smell/underside for flaking, test cabriole leg joints for wobble, inspect deep tufts for hidden rips or stains, and bring cash plus a helper and SUV/truck to load. Cash on inspection only; avoid deposits.",
+      "url": "https://www.facebook.com/marketplace/item/2168435887149821/",
+      "draft_message": "Hi! Is the Chesterfield chair and ottoman still available? I'm interested and can bring cash and pick up with a truck. Since I'd be driving up from LA, could you send a quick pic of the back/top of the chair and confirm there are no rips, peeling, or smoke odor\u2014and if it's real leather? Would you consider $160 cash for a smooth pickup?"
+    },
+    {
+      "id": "cl-e5ea097d4f18",
+      "title": "1998 Fender Stratocaster (USA DN8 Neck / Modded Partscaster)",
+      "badge": "Verify Neck \u2014 Strong Value",
+      "badge_style": "gold",
+      "ask": 300,
+      "est_net": 412,
+      "margin_pct": 138,
+      "risk_label": "Partscaster / Unverified Neck",
+      "source": "Craigslist LA",
+      "location": "central LA 213/323",
+      "category": "Gear Furniture",
+      "sold_comps": "Stage-1's $850 comp assumes a full stock USA Strat, but the 'USA neck' phrasing + mods point to a partscaster. Realistic comps: complete USA-neck modded Strat sells for $450\u2013$650; parted out, a legit 1998 USA American Deluxe (DN8) neck alone brings $350\u2013$500 + Sperzel tuners ($50\u2013$70) + Wilkinson Gotoh bridge ($40\u2013$75) + body/electronics ($100\u2013$150) = ~$540\u2013$795 gross (~$150\u2013$300 net at $300 buy). Full USA body (unlikely, worth verifying) pushes upside to $850\u2013$1,100+.",
+      "net_breakdown": "~$412 net after ~13.25% fees and ~$25 shipping",
+      "condition": "Single low-res, far-away front photo on a patterned blanket\u2014no close-ups, headstock back, serial, neck pocket, or body back shown. Visible details: 3-tone/tobacco sunburst body with no obvious major front chips or cracks; dark rosewood-style fretboard with dot inlays; tortoiseshell pickguard with bright white markings/sticker or glare on the upper right horn area; two white single coils (neck/middle) plus a red single-coil-sized bridge pickup (described as active 9V); three white knobs with slightly crowded layout; chrome boat jack; Wilkinson-style tremolo bridge (appears warm/gold-tinted in lighting) missing the whammy bar; 6-in-line locking-style tuners visible. Fender headstock decal is too blurry to authenticate from the photo. No case/gig bag shown; fret wear, truss rod function, and internal wiring/routing cannot be verified visually.",
+      "safety": "Medium risk: low-res single photo with no shot of serial DN821102, 'USA neck' wording likely means non-USA/aftermarket body, and low $300 LA price attracts fake decals or stolen gear. Before meeting, request clear front/back headstock photos and confirm body origin/back condition. In person, verify genuine 1998 USA neck details (walnut truss rod plug, 22 frets, correct decal/font, 'DN8' serial format matching American Deluxe, check for abalone dots and neck pocket stamp if allowed). Bring a portable headphone/mini amp to test the active 9V bridge pickup, switch, and pots. Meet in daylight at a busy public spot or police lobby; cash only after inspection.",
+      "url": "https://www.craigslist.org/view/d/los-angeles-fender-usa-stratocaster-1998/6gaHudWoyiq1vi3ctUgAbJ",
+      "draft_message": "Hey, interested in the 1998 Strat! Could you send a quick close-up of the front and back of the headstock (serial DN821102) and the back of the body? Also curious what body/pickups it has. If everything checks out I can do $300 cash for local pickup\u2014let me know what part of LA and when you're free."
+    },
     {
       "id": "fb-55ef96182a9c",
       "title": "Herman Miller Aeron Classic Titanium \u2014 Size B",
@@ -123,6 +180,14 @@
     }
   ],
   "watchlist": [
+    {
+      "title": "Korg MS-20 Synthesizer (Likely MS-20 Mini)",
+      "meta": "$400 \u00b7 Est. $139 net (35%)",
+      "source": "Facebook Marketplace LA \u00b7 Santa Monica, CA",
+      "badge": "VERIFY MODEL",
+      "badge_style": "warn",
+      "draft_message": "Hey! Interested in the Korg synth\u2014I'm local and can pick up in Santa Monica with cash. Is everything working properly and does it include the power adapter? Also could you send a quick uncropped photo showing the full front panel and the sides?"
+    },
     {
       "title": "Herman Miller Aeron Classic (Size B) \u2014 Graphite",
       "meta": "$275 \u00b7 Est. $125 net (46%)",
@@ -617,6 +682,11 @@
     }
   ],
   "run_log": [
+    {
+      "timestamp": "Dec 27, 12:08 PM",
+      "summary": "Scan (craigslist, offerup, reverb, estatesales, ebay-cards, facebook) \u00b7 2300 listings \u00b7 +3 deals, +1 watchlist",
+      "detail": "Deterministic multi-source ingest -> parallel Gemini Helium triage -> Gemini 4 Neon analyst."
+    },
     {
       "timestamp": "Dec 27, 08:04 AM",
       "summary": "Scan (craigslist, offerup, reverb, estatesales, ebay-cards, facebook) \u00b7 2328 listings \u00b7 +0 deals, +0 watchlist",
