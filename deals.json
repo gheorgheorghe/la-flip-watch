@@ -1,12 +1,31 @@
 {
   "meta": {
     "title": "LA Flip Watch",
-    "subtitle": "Resell Endgame \u00b7 Updated Dec 27, 04:12 PM \u00b7 Gheorghe & Erick",
+    "subtitle": "Resell Endgame \u00b7 Updated Dec 28, 12:17 AM \u00b7 Gheorghe & Erick",
     "updated_at": "2026-12-22T19:47:00-08:00",
     "budget_max": 1000,
-    "listings_scanned": 37681
+    "listings_scanned": 40026
   },
   "actionable_deals": [
+    {
+      "id": "fb-1d656e3bb88c",
+      "title": "Vitra Eames Molded Plastic Armchair with 2 Bases",
+      "badge": "Gheorghe's Pick",
+      "badge_style": "pick",
+      "ask": 325,
+      "est_net": 125,
+      "margin_pct": 38,
+      "risk_label": "",
+      "source": "Facebook Marketplace LA",
+      "location": "Glendale, CA",
+      "category": "Gear Furniture",
+      "sold_comps": "$450 - $550 local (OfferUp/FBM LA)",
+      "net_breakdown": "~$125 net after ~13.25% fees and ~$25 shipping",
+      "condition": "Excellent used condition; clean white molded plastic shell with no visible yellowing or major scuffs. Wooden dowel base attached cleanly. Includes extra base as described.",
+      "safety": "Standard public meet-up or porch pickup in Glendale. Cash on inspection.",
+      "url": "https://www.facebook.com/marketplace/item/1363435972542466/",
+      "draft_message": "Hey! Very interested in the Eames armchair. Is it still available? I can pick it up in Glendale tomorrow with cash. Let me know what time works best!"
+    },
     {
       "id": "fb-922f7ceb45ff",
       "title": "Herman Miller Aeron Classic \u2014 Size B (Graphite)",
@@ -218,6 +237,14 @@
     }
   ],
   "watchlist": [
+    {
+      "title": "Mid-Century Solid Maple Spindle Dining Chairs (Set of 4)",
+      "meta": "$350 \u00b7 Est. $300 net (86%)",
+      "source": "OfferUp LA \u00b7 Whittier, CA",
+      "badge": "VERIFY MARK",
+      "badge_style": "gold",
+      "draft_message": "Hi! Interested in the set of 4 dining chairs\u2014are they still available? Do any of them have a maker's stamp or label underneath the seat? If you could send a quick photo of the underside and let me know if any are wobbly, I can come pick them up in Whittier with cash."
+    },
     {
       "title": "Arc'teryx Atom Hoody - Medium (Blue)",
       "meta": "$130 \u00b7 Est. $18 net (14%)",
@@ -737,6 +764,11 @@
   ],
   "run_log": [
     {
+      "timestamp": "Dec 28, 12:17 AM",
+      "summary": "Scan (craigslist, offerup, reverb, estatesales, ebay-cards, facebook) \u00b7 2345 listings \u00b7 +1 deals, +1 watchlist",
+      "detail": "Deterministic multi-source ingest -> parallel Gemini Helium triage -> Gemini 4 Neon analyst."
+    },
+    {
       "timestamp": "Dec 27, 04:12 PM",
       "summary": "Scan (craigslist, offerup, reverb, estatesales, ebay-cards, facebook) \u00b7 2319 listings \u00b7 +2 deals, +2 watchlist",
       "detail": "Deterministic multi-source ingest -> parallel Gemini Helium triage -> Gemini 4 Neon analyst."
@@ -805,11 +837,6 @@
       "timestamp": "Dec 22, 7:47 PM PST",
       "summary": "Expanded Trading Cards & Collectibles roster \u00b7 12 plays active",
       "detail": "Added Disney Lorcana Enchanteds, Bandai Gundam Card Game (LR+/LR++/Promos), Dragon Ball Super (GDR/SCR**), One Piece Manga/Leaders, Magic: The Gathering, Star Wars Collectibles (Topps Chrome Autos, LEGO UCS, Vintage Kenner), Yu-Gi-Oh!, Tier 2 niche watch (Weiss Schwarz, FaB), and Sports/Global parallels."
-    },
-    {
-      "timestamp": "Dec 22, 6:00 PM PST",
-      "summary": "Deep scan \u00b7 4,900 LA Craigslist listings \u00b7 2 deals",
-      "detail": "140 brand and model searches ($20\u2013$1,000) verified against 90-day eBay sold comps via SoldComps.io."
     }
   ]
 }
