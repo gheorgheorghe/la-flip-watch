@@ -1,12 +1,50 @@
 {
   "meta": {
     "title": "LA Flip Watch",
-    "subtitle": "Resell Endgame \u00b7 Updated Dec 27, 12:08 PM \u00b7 Gheorghe & Erick",
+    "subtitle": "Resell Endgame \u00b7 Updated Dec 27, 04:12 PM \u00b7 Gheorghe & Erick",
     "updated_at": "2026-12-22T19:47:00-08:00",
     "budget_max": 1000,
-    "listings_scanned": 35362
+    "listings_scanned": 37681
   },
   "actionable_deals": [
+    {
+      "id": "fb-922f7ceb45ff",
+      "title": "Herman Miller Aeron Classic \u2014 Size B (Graphite)",
+      "badge": "Flip \u00b7 Target $200\u2013$220",
+      "badge_style": "green",
+      "ask": 250,
+      "est_net": 170,
+      "margin_pct": 68,
+      "risk_label": "",
+      "source": "Facebook Marketplace LA",
+      "location": "Pacoima, CA",
+      "category": "Gear Furniture",
+      "sold_comps": "LA local comps (FB Marketplace/OfferUp): Classic Aeron Size B sells ~$300\u2013$350 bare/no lumbar and ~$380\u2013$450 fully loaded (forward/rear tilt + lumbar + flip arms). At $250 ask, net is ~$100\u2013$170; closer to $150\u2013$225 if picked up at $200\u2013$220.",
+      "net_breakdown": "~$170 net after ~13.25% fees and ~$25 shipping",
+      "condition": "Classic generation (graphite mesh, rounded hip-pivot frame, standard weave). Back and seat pellicle mesh look intact with no visible tears, holes, or sagging. Armrest pads are complete with light scuffing/dust/white marks on the viewer's left pad (wear looks minor). Base shows normal dust plus a noticeable white scuff/paint mark or sticker residue on the front-right leg. Single cropped outdoor photo\u2014missing rear view and underside controls. Verify in person: (1) Size B = 2 raised dots under top back rim, (2) flip-lock arms vs. older thumbwheels (viewer's left yoke appears to show a rear lever/latch, confirm both hold height tightly), (3) presence of lumbar pad/PostureFit and left-side forward/rear tilt levers, (4) gas cylinder holds height, (5) front under-seat foam pad isn't crumbled.",
+      "safety": "Looks like a genuine residential garage-door photo in Pacoima with low scam risk. No description and only one cropped photo, so confirm options before driving and meet in daylight with cash only\u2014no deposits.",
+      "url": "https://www.facebook.com/marketplace/item/997742153216565/",
+      "draft_message": "Hi! Is the Aeron still available? Could you confirm it's Size B (2 dots under the top back rim) and whether it has the lumbar pad and left-side tilt levers? If everything works smoothly I can pick it up today with $200 cash."
+    },
+    {
+      "id": "cl-18d9fbadc14a",
+      "title": "Vintage Herman Miller Eames Aluminum Group Armless Chair (4-Star Base)",
+      "badge": "TOP PICK \u00b7 $100",
+      "badge_style": "pick",
+      "ask": 100,
+      "est_net": 300,
+      "margin_pct": 300,
+      "risk_label": "",
+      "source": "Craigslist LA",
+      "location": "Santa Monica",
+      "category": "Gear Furniture",
+      "sold_comps": "Vintage authentic Herman Miller armless Aluminum Group chairs on 4-star caster bases typically sell for $350\u2013$550 locally in LA in fair/used condition, and $600\u2013$850+ restored. Even as a parts/restoration frame only, the genuine 4-star base and cast side rails easily fetch $200\u2013$300+.",
+      "net_breakdown": "~$300 net after ~13.25% fees and ~$25 shipping",
+      "condition": "Only one side-profile photo is provided, but key authenticity cues match a vintage 1960s\u201370s Herman Miller: thin curved cast-aluminum side rails with proper rounded scroll end-caps, correct narrow center spindle sleeve, original 4-leg cast aluminum star base, and vintage hooded casters. Frame aluminum shows clean luster with no visible bends, cracks, or missing casters. The ribbed taupe/tan vinyl sling shows mild sagging and unevenness along the seat pan\u2014consistent with the seller noting the cover is repaired and 'funky,' though close-up wear/repairs, top/front sling condition, underside mechanism, and Herman Miller label cannot be seen from this angle.",
+      "safety": "Low scam risk (Craigslist Santa Monica, realistic disclosure of repaired sling). Move quickly\u2014at $100 this will sell fast. In person, flip the chair over to confirm the stamped/foil Herman Miller label or vintage cast patent markings, check the aluminum rails/spreader bar for hairline cracks, roll all 4 casters, and verify the sling repair isn't structural tearing if planning to flip as-is rather than re-sling.",
+      "url": "https://www.craigslist.org/view/d/santa-monica-herman-miller-eames/2ToJiEGYCEY7BXYN8RPhWp",
+      "draft_message": "Hi! I'm interested in the Eames Aluminum Group chair and can pick up in Santa Monica today with $100 cash. Could you send a quick photo of the repaired area and underside? Ready to head your way whenever works best."
+    },
     {
       "id": "fb-e69b4a50288d",
       "title": "Taupe Boucl\u00e9 Swivel Barrel Armchair",
@@ -180,6 +218,22 @@
     }
   ],
   "watchlist": [
+    {
+      "title": "Arc'teryx Atom Hoody - Medium (Blue)",
+      "meta": "$130 \u00b7 Est. $18 net (14%)",
+      "source": "Facebook Marketplace LA \u00b7 Long Beach, CA",
+      "badge": "VERIFY TAGS",
+      "badge_style": "warn",
+      "draft_message": "Hey! Is this still available? Could you send quick close-ups of the inside neck label, the white care/model tag, and the chest logo? If everything checks out and there's no damage, I can pick it up in Long Beach for $95 cash."
+    },
+    {
+      "title": "Eames Molded Fiberglass DSS Side Chairs (Set of 6, Red-Orange)",
+      "meta": "$250 \u00b7 Est. $100 net (40%)",
+      "source": "Facebook Marketplace LA \u00b7 Los Angeles, CA",
+      "badge": "Bulk Play \u00b7 Negotiate",
+      "badge_style": "gold",
+      "draft_message": "Hi! Are all 6 Eames red-orange chairs still available? Before I make the drive, could you send a quick photo of the underside showing the Herman Miller stamp and rubber shock mounts, plus a group shot of all 6? If the shells and mounts are solid, I could do cash and pick up all 6 together this week\u2014would you take $950 for the full set?"
+    },
     {
       "title": "Korg MS-20 Synthesizer (Likely MS-20 Mini)",
       "meta": "$400 \u00b7 Est. $139 net (35%)",
@@ -683,6 +737,11 @@
   ],
   "run_log": [
     {
+      "timestamp": "Dec 27, 04:12 PM",
+      "summary": "Scan (craigslist, offerup, reverb, estatesales, ebay-cards, facebook) \u00b7 2319 listings \u00b7 +2 deals, +2 watchlist",
+      "detail": "Deterministic multi-source ingest -> parallel Gemini Helium triage -> Gemini 4 Neon analyst."
+    },
+    {
       "timestamp": "Dec 27, 12:08 PM",
       "summary": "Scan (craigslist, offerup, reverb, estatesales, ebay-cards, facebook) \u00b7 2300 listings \u00b7 +3 deals, +1 watchlist",
       "detail": "Deterministic multi-source ingest -> parallel Gemini Helium triage -> Gemini 4 Neon analyst."
@@ -751,11 +810,6 @@
       "timestamp": "Dec 22, 6:00 PM PST",
       "summary": "Deep scan \u00b7 4,900 LA Craigslist listings \u00b7 2 deals",
       "detail": "140 brand and model searches ($20\u2013$1,000) verified against 90-day eBay sold comps via SoldComps.io."
-    },
-    {
-      "timestamp": "Dec 22, 4:30 PM PST",
-      "summary": "Scheduled scan \u00b7 LA Craigslist and eBay \u00b7 0 deals",
-      "detail": "Checked top candidates across all 4 categories; none cleared 30% net margin or $75 net profit."
     }
   ]
 }
