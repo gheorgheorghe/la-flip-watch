@@ -1,10 +1,10 @@
 {
   "meta": {
     "title": "LA Flip Watch",
-    "subtitle": "Resell Endgame \u00b7 Updated Dec 29, 08:04 AM \u00b7 Gheorghe & Erick",
+    "subtitle": "Resell Endgame \u00b7 Updated Dec 29, 12:07 PM \u00b7 Gheorghe & Erick",
     "updated_at": "2026-12-22T19:47:00-08:00",
     "budget_max": 1000,
-    "listings_scanned": 54063
+    "listings_scanned": 55373
   },
   "actionable_deals": [
     {
@@ -275,6 +275,30 @@
     }
   ],
   "watchlist": [
+    {
+      "title": "LEGO Star Wars 75382 UCS TIE Interceptor (Unverified)",
+      "meta": "$150 \u00b7 Est. $16 net (11%)",
+      "source": "Facebook Marketplace LA \u00b7 Los Angeles, CA",
+      "badge": "Verify Sealed \u00b7 Negotiate",
+      "badge_style": "warn",
+      "draft_message": "Hi! Is the UCS TIE Interceptor (75382) brand new and factory sealed with all bags/minifigs inside? Could you send a quick photo of the front of the box and the side seals? If it's sealed and authentic, I can do $115 cash and pick up in LA today."
+    },
+    {
+      "title": "Canon EOS 6D Mark II 3-Lens Kit",
+      "meta": "$599 \u00b7 Est. $113 net (19%)",
+      "source": "Facebook Marketplace LA \u00b7 Beverly Hills, CA",
+      "badge": "VERIFY & NEGOTIATE",
+      "badge_style": "gold",
+      "draft_message": "Hi! Interested in the Canon 6D Mark II kit\u2014could you share which 3 lenses are included and confirm the battery, charger, and rear/front caps are included? Also curious on approximate shutter count and if the glass is scratch-free. I'm local and can do a quick cash pickup if everything checks out."
+    },
+    {
+      "title": "LEGO Star Wars 75059 UCS Sandcrawler (Assembled)",
+      "meta": "$250 \u00b7 Est. $202 net (81%)",
+      "source": "Facebook Marketplace LA \u00b7 LEGO Star Wars 75059 \u2013 UCS Sandcrawler \u2013 Assembled",
+      "badge": "Verify Minifigs & Legit",
+      "badge_style": "warn",
+      "draft_message": "Hi! Interested in the UCS Sandcrawler for local cash pickup. Just want to confirm a few quick things\u2014is the price $250? Also, is it genuine LEGO (not a clone), and does it include the minifigures, instructions, or any other pieces not pictured? If you could snap a quick photo of the top/back, I can head over soon. Thanks!"
+    },
     {
       "title": "Herman Miller Classic Aeron (Size B, Graphite)",
       "meta": "$335 \u00b7 Est. $115 net (34%)",
@@ -826,6 +850,11 @@
   ],
   "run_log": [
     {
+      "timestamp": "Dec 29, 12:07 PM",
+      "summary": "Scan (craigslist, offerup, reverb, estatesales, ebay-cards, facebook) \u00b7 1310 listings \u00b7 +0 deals, +3 watchlist",
+      "detail": "Deterministic multi-source ingest -> parallel Gemini Helium triage -> Gemini 4 Neon analyst."
+    },
+    {
       "timestamp": "Dec 29, 08:04 AM",
       "summary": "Scan (craigslist, offerup, reverb, estatesales, ebay-cards, facebook) \u00b7 2351 listings \u00b7 +0 deals, +0 watchlist",
       "detail": "Deterministic multi-source ingest -> parallel Gemini Helium triage -> Gemini 4 Neon analyst."
@@ -893,11 +922,6 @@
     {
       "timestamp": "Dec 26, 08:05 AM",
       "summary": "Scan (craigslist, offerup, reverb, estatesales, ebay-cards, facebook) \u00b7 2291 listings \u00b7 +0 deals, +0 watchlist",
-      "detail": "Deterministic multi-source ingest -> parallel Gemini Helium triage -> Gemini 4 Neon analyst."
-    },
-    {
-      "timestamp": "Dec 26, 04:04 AM",
-      "summary": "Scan (craigslist, offerup, reverb, estatesales, ebay-cards, facebook) \u00b7 2326 listings \u00b7 +0 deals, +0 watchlist",
       "detail": "Deterministic multi-source ingest -> parallel Gemini Helium triage -> Gemini 4 Neon analyst."
     }
   ]
