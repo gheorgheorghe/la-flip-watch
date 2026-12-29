@@ -1,12 +1,31 @@
 {
   "meta": {
     "title": "LA Flip Watch",
-    "subtitle": "Resell Endgame \u00b7 Updated Dec 28, 08:04 AM \u00b7 Gheorghe & Erick",
+    "subtitle": "Resell Endgame \u00b7 Updated Dec 28, 04:10 PM \u00b7 Gheorghe & Erick",
     "updated_at": "2026-12-22T19:47:00-08:00",
     "budget_max": 1000,
-    "listings_scanned": 44695
+    "listings_scanned": 47011
   },
   "actionable_deals": [
+    {
+      "id": "fb-6861086315ac",
+      "title": "Sequential Fourm 37-Key Analog Polysynth",
+      "badge": "50% Off Retail \u00b7 Test First",
+      "badge_style": "gold",
+      "ask": 500,
+      "est_net": 516,
+      "margin_pct": 103,
+      "risk_label": "No Description / Verify Power",
+      "source": "Facebook Marketplace LA",
+      "location": "Long Beach, CA",
+      "category": "Gear Furniture",
+      "sold_comps": "Stage-1 overstated resale at $1,200 (it is the Sequential Fourm, not a Prophet/Pro 3). New retail MSRP is $999. Realistic used comps run ~$700\u2013$850 ($725\u2013$800 local cash = ~$225\u2013$300 profit; ~$120\u2013$200 net after Reverb/eBay fees + shipping at $500 ask).",
+      "net_breakdown": "~$516 net after ~13.25% fees and ~$25 shipping",
+      "condition": "Photo appears to be a genuine casual floor shot rather than a stock image. All 37 slim keys look straight, uniform, and white with no lifted or broken keys visible. Faceplate graphics and all rotary knobs/buttons across Mod, Osc A/B, Mixer, Filter, Envelopes, LFO, and Arp sections look intact. However, the image is low-res, slightly crops both left/right edges (note 'URM' logo next to pitch/mod wheels), shows the screen unpowered, and omits the rear I/O, power adapter, and box. No description provided.",
+      "safety": "Medium risk due to blank description, ~50% discount off retail, and no powered-on photo. Do not send any deposit or shipping payment. Meet in person in a safe public spot or bring headphones and a battery power bank/AC inverter to verify it powers on, all 37 keys + polyphonic aftertouch respond, every knob/encoder works, and audio out is clean. Confirm original power supply is included and check serial/condition for signs of damage.",
+      "url": "https://www.facebook.com/marketplace/item/1496973935746318/",
+      "draft_message": "Hi, is the Sequential Fourm still available? Does it come with the power adapter and work without any issues (keys, knobs, audio out)? I'm local and can pick up with cash in Long Beach today or tomorrow if I can test it briefly."
+    },
     {
       "id": "fb-1d656e3bb88c",
       "title": "Vitra Eames Molded Plastic Armchair with 2 Bases",
@@ -237,6 +256,22 @@
     }
   ],
   "watchlist": [
+    {
+      "title": "Herman Miller Aeron Classic Chair (Graphite, Loaded Tilt)",
+      "meta": "$300 \u00b7 Est. $125 net (42%)",
+      "source": "OfferUp LA \u00b7 Whittier, CA",
+      "badge": "Offer $220\u2013$250",
+      "badge_style": "gold",
+      "draft_message": "Hi, is the Aeron still available? If it's a Size B or C and the gas cylinder and tilt controls work smoothly, I can do $225 cash and pick it up in Whittier today. Could you check how many raised dots are under the top back rim behind the logo?"
+    },
+    {
+      "title": "Herman Miller Aeron Classic Office Chair",
+      "meta": "$300 \u00b7 Est. $150 net (50%)",
+      "source": "Facebook Marketplace LA \u00b7 Santa Clarita, CA",
+      "badge": "Negotiate ~$200\u2013$220",
+      "badge_style": "gold",
+      "draft_message": "Hi! Interested in the Aeron. Quick questions before I make the drive to Santa Clarita: what size is it (1, 2, or 3 raised dots under the top back edge), does the gas cylinder hold height without sinking, and does it come with the lumbar pad? If it's a Size B or C and works smoothly, I could do $220 cash for a quick pickup."
+    },
     {
       "title": "Mid-Century Solid Maple Spindle Dining Chairs (Set of 4)",
       "meta": "$350 \u00b7 Est. $300 net (86%)",
@@ -764,6 +799,11 @@
   ],
   "run_log": [
     {
+      "timestamp": "Dec 28, 04:10 PM",
+      "summary": "Scan (craigslist, offerup, reverb, estatesales, ebay-cards, facebook) \u00b7 2316 listings \u00b7 +1 deals, +2 watchlist",
+      "detail": "Deterministic multi-source ingest -> parallel Gemini Helium triage -> Gemini 4 Neon analyst."
+    },
+    {
       "timestamp": "Dec 28, 08:04 AM",
       "summary": "Scan (craigslist, offerup, reverb, estatesales, ebay-cards, facebook) \u00b7 2327 listings \u00b7 +0 deals, +0 watchlist",
       "detail": "Deterministic multi-source ingest -> parallel Gemini Helium triage -> Gemini 4 Neon analyst."
@@ -830,11 +870,6 @@
     },
     {
       "timestamp": "Dec 22, 09:41 PM",
-      "summary": "Scan (craigslist, offerup) \u00b7 106 listings \u00b7 +0 deals, +0 watchlist",
-      "detail": "Deterministic multi-source ingest -> parallel Gemini Helium triage -> Gemini 4 Neon analyst."
-    },
-    {
-      "timestamp": "Dec 22, 09:40 PM",
       "summary": "Scan (craigslist, offerup) \u00b7 106 listings \u00b7 +0 deals, +0 watchlist",
       "detail": "Deterministic multi-source ingest -> parallel Gemini Helium triage -> Gemini 4 Neon analyst."
     }
