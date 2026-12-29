@@ -1,12 +1,31 @@
 {
   "meta": {
     "title": "LA Flip Watch",
-    "subtitle": "Resell Endgame \u00b7 Updated Dec 29, 12:05 AM \u00b7 Gheorghe & Erick",
+    "subtitle": "Resell Endgame \u00b7 Updated Dec 29, 04:05 AM \u00b7 Gheorghe & Erick",
     "updated_at": "2026-12-22T19:47:00-08:00",
     "budget_max": 1000,
-    "listings_scanned": 49361
+    "listings_scanned": 51712
   },
   "actionable_deals": [
+    {
+      "id": "ou-1ffa159b-e2f8-3298-b6df-29167f74460e",
+      "title": "Herman Miller Aeron Classic w/ Headrest",
+      "badge": "HOT PICK \u00b7 $180-$250+ EST NET",
+      "badge_style": "pick",
+      "ask": 200,
+      "est_net": 180,
+      "margin_pct": 90,
+      "risk_label": "Unverified Size & Function",
+      "source": "OfferUp LA",
+      "location": "Los Angeles, CA",
+      "category": "Gear Furniture",
+      "sold_comps": "LA local resale for a Classic Aeron (Size B) runs ~$320\u2013$420; with the attached mesh headrest (adds ~$50\u2013$100 if Atlas/Engineered Now), realistic flip value is ~$380\u2013$475 (Size C higher, Size A ~$280\u2013$350).",
+      "net_breakdown": "~$180 net after ~13.25% fees and ~$25 shipping",
+      "condition": "Photo appears to be a genuine Classic Aeron in Graphite with an aftermarket mesh headrest and standard horizontal lumbar pad. Pellicle mesh on both seat and back looks intact against the bright backdrop with no obvious large tears or severe sagging. Armrest pads appear glossy/leather-like or worn vinyl (hard to confirm texture or whether arms use pre-2005 thumbwheels vs newer flip levers from this angle). 5-star base and casters look intact. Low photo resolution hides fine mesh snags, front seat foam wear, under-seat frame cracks, and rear tilt/arm controls; small dark mark near mid-upper back looks like an object/shadow behind the chair.",
+      "safety": "Looks like a real lived-in apartment photo (not a stock scam), despite the blank description and generic title. Cash on pickup only\u2014no deposits or Zelle holds. In person, check size dots under the top back lip (1=A, 2=B, 3=C), test pneumatic cylinder sink/lift, tilt tension/locks, forward tilt, arm locks, armrest foam/vinyl tears, mesh tension, front under-thigh foam pad, and cracks where the seat pan mounts to the bolts.",
+      "url": "https://offerup.com/item/detail/1ffa159b-e2f8-3298-b6df-29167f74460e",
+      "draft_message": "Hi! Is the Herman Miller chair still available? Do you know what size it is (number of raised dots under the top center of the backrest) and whether the height cylinder and tilt adjustments all work smoothly? I can bring cash and pick it up today if everything checks out\u2014would you take $175?"
+    },
     {
       "id": "fb-6861086315ac",
       "title": "Sequential Fourm 37-Key Analog Polysynth",
@@ -807,6 +826,11 @@
   ],
   "run_log": [
     {
+      "timestamp": "Dec 29, 04:05 AM",
+      "summary": "Scan (craigslist, offerup, reverb, estatesales, ebay-cards, facebook) \u00b7 2351 listings \u00b7 +1 deals, +0 watchlist",
+      "detail": "Deterministic multi-source ingest -> parallel Gemini Helium triage -> Gemini 4 Neon analyst."
+    },
+    {
       "timestamp": "Dec 29, 12:05 AM",
       "summary": "Scan (craigslist, offerup, reverb, estatesales, ebay-cards, facebook) \u00b7 2350 listings \u00b7 +0 deals, +1 watchlist",
       "detail": "Deterministic multi-source ingest -> parallel Gemini Helium triage -> Gemini 4 Neon analyst."
@@ -874,11 +898,6 @@
     {
       "timestamp": "Dec 26, 12:10 AM",
       "summary": "Scan (craigslist, offerup, reverb, estatesales, ebay-cards, facebook) \u00b7 2332 listings \u00b7 +1 deals, +5 watchlist",
-      "detail": "Deterministic multi-source ingest -> parallel Gemini Helium triage -> Gemini 4 Neon analyst."
-    },
-    {
-      "timestamp": "Dec 25, 08:05 AM",
-      "summary": "Scan (craigslist, offerup, reverb, estatesales, ebay-cards, facebook) \u00b7 2280 listings \u00b7 +0 deals, +4 watchlist",
       "detail": "Deterministic multi-source ingest -> parallel Gemini Helium triage -> Gemini 4 Neon analyst."
     }
   ]
