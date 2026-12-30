@@ -1,10 +1,10 @@
 {
   "meta": {
     "title": "LA Flip Watch",
-    "subtitle": "Resell Endgame \u00b7 Updated Dec 30, 08:06 AM \u00b7 Gheorghe & Erick",
+    "subtitle": "Resell Endgame \u00b7 Updated Dec 30, 12:08 PM \u00b7 Gheorghe & Erick",
     "updated_at": "2026-12-22T19:47:00-08:00",
     "budget_max": 1000,
-    "listings_scanned": 64803
+    "listings_scanned": 67113
   },
   "actionable_deals": [
     {
@@ -313,6 +313,38 @@
     }
   ],
   "watchlist": [
+    {
+      "title": "Herman Miller Eames 48\" Round Conference Table (Natural Veneer, 08/24)",
+      "meta": "$295 \u00b7 Est. $155 net (52%)",
+      "source": "Craigslist LA \u00b7 OC & Southern Ca.",
+      "badge": "Watch / Negotiate",
+      "badge_style": "gold",
+      "draft_message": "Hey! Interested in the 48\" Eames table (assuming it's the table only). Before I make the drive down to San Clemente, could you send a close-up photo of the discoloration in even lighting plus a pic of the underside Herman Miller 08/24 tag? Also, does the center grommet have a power module or just a pass-through cap? If it checks out, would you take $220 cash pickup?"
+    },
+    {
+      "title": "Herman Miller Eames 30\" Round Table (White Laminate / Dark Gray Base)",
+      "meta": "$345 \u00b7 Est. $155 net (45%)",
+      "source": "Craigslist LA \u00b7 OC & Southern Ca.",
+      "badge": "Thin Margin \u00b7 Negotiate",
+      "badge_style": "gold",
+      "draft_message": "Hey! Interested in the 30\" Herman Miller Eames round tables\u2014could you share a quick photo of the HM sticker underneath? I can pick up with cash in OC if you have room on price; I'd be at $225 for one or around $200 each if grabbing a few together. Let me know!"
+    },
+    {
+      "title": "Leica 28mm f/2.8 Elmarit-M v3 (11804, Canada)",
+      "meta": "$675 \u00b7 Est. $124 net (18%)",
+      "source": "Craigslist LA \u00b7 Downtown LA",
+      "badge": "Glass Unverified / Lowball Only",
+      "badge_style": "gold",
+      "draft_message": "Hey, interested in the Leica 28mm Elmarit-M v3. Your ad cut off right where it describes the glass\u2014are the front/rear elements clean, and is there any haze, fungus, scratches, or oil on the aperture blades? Also how do the focus and aperture rings feel? Given the missing original tab/hood and heavy wear, would you consider $525 cash for a quick pickup in DTLA? I can inspect in person and bring cash today or tomorrow."
+    },
+    {
+      "title": "Herman Miller Embody Chair \u2014 Black (Armless)",
+      "meta": "$475 \u00b7 Est. $281 net (59%)",
+      "source": "Facebook Marketplace LA \u00b7 Herman Miller Embody Chair - Black, Armless",
+      "badge": "WATCHLIST \u00b7 ARMLESS",
+      "badge_style": "gold",
+      "draft_message": "Hi! Interested in the Embody chair\u2014quick questions: do you happen to have the original armrests, and what's the manufacture date on the sticker underneath? Also any issues with the tilt, height cylinder, or stains on the seat? Since it's armless, I could do $350 cash and pick it up today or tomorrow whenever works best for you."
+    },
     {
       "title": "Late-1970s Fender Silverface Twin Reverb (135W)",
       "meta": "$980 \u00b7 Est. $79 net (8%)",
@@ -920,6 +952,11 @@
   ],
   "run_log": [
     {
+      "timestamp": "Dec 30, 12:08 PM",
+      "summary": "Scan (craigslist, offerup, reverb, estatesales, ebay-cards, facebook) \u00b7 2310 listings \u00b7 +0 deals, +4 watchlist",
+      "detail": "Deterministic multi-source ingest -> parallel Gemini Helium triage -> Gemini 4 Neon analyst."
+    },
+    {
       "timestamp": "Dec 30, 08:06 AM",
       "summary": "Scan (craigslist, offerup, reverb, estatesales, ebay-cards, facebook) \u00b7 2358 listings \u00b7 +0 deals, +0 watchlist",
       "detail": "Deterministic multi-source ingest -> parallel Gemini Helium triage -> Gemini 4 Neon analyst."
@@ -987,11 +1024,6 @@
     {
       "timestamp": "Dec 27, 12:08 PM",
       "summary": "Scan (craigslist, offerup, reverb, estatesales, ebay-cards, facebook) \u00b7 2300 listings \u00b7 +3 deals, +1 watchlist",
-      "detail": "Deterministic multi-source ingest -> parallel Gemini Helium triage -> Gemini 4 Neon analyst."
-    },
-    {
-      "timestamp": "Dec 27, 08:04 AM",
-      "summary": "Scan (craigslist, offerup, reverb, estatesales, ebay-cards, facebook) \u00b7 2328 listings \u00b7 +0 deals, +0 watchlist",
       "detail": "Deterministic multi-source ingest -> parallel Gemini Helium triage -> Gemini 4 Neon analyst."
     }
   ]
