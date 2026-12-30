@@ -1,12 +1,31 @@
 {
   "meta": {
     "title": "LA Flip Watch",
-    "subtitle": "Resell Endgame \u00b7 Updated Dec 29, 12:07 PM \u00b7 Gheorghe & Erick",
+    "subtitle": "Resell Endgame \u00b7 Updated Dec 29, 08:11 PM \u00b7 Gheorghe & Erick",
     "updated_at": "2026-12-22T19:47:00-08:00",
     "budget_max": 1000,
-    "listings_scanned": 55373
+    "listings_scanned": 57727
   },
   "actionable_deals": [
+    {
+      "id": "fb-6ce09516fde4",
+      "title": "Herman Miller Aeron Classic (Size B)",
+      "badge": "LA Flip \u00b7 $200 Ask",
+      "badge_style": "green",
+      "ask": 200,
+      "est_net": 139,
+      "margin_pct": 70,
+      "risk_label": "",
+      "source": "Facebook Marketplace LA",
+      "location": "Herman Miller Aeron size B",
+      "category": "Gear Furniture",
+      "sold_comps": "LA local comps (FB/OfferUp): Classic Aeron Size B sells for $300\u2013$360 barebones (older thumbwheel arms / no lumbar) and $380\u2013$450 fully loaded with lumbar/PostureFit and flip-lock arms. At a $200 buy, expect ~$120\u2013$200 gross (less ~$20\u2013$25 if adding an aftermarket lumbar pad). Confirm ask is $200, not the $250 shown in the listing header.",
+      "net_breakdown": "~$139 net after ~13.25% fees and ~$25 shipping",
+      "condition": "Single cropped front photo with no description. Graphite Classic Aeron frame with visibly glossy/worn vinyl armrest pads (no obvious rips from this angle). No lumbar pad or PostureFit is visible behind the backrest mesh\u2014adds ~$20\u2013$30 cost if missing. Seat pan Pellicle mesh appears intact (dark shapes in the middle look like the under-seat mechanism and floor showing through the translucent mesh), though check in person for sagging or hidden tears. Small white speck on upper-left backrest mesh (likely lint/glare; verify not a snag). Top lip is cropped (can't verify Size B 2-dot braille mark), and rear/underside/casters aren't shown (can't confirm thumbwheel vs. post-2005 flip-lock arms, gas cylinder, or tilt paddles).",
+      "safety": "Low scam risk for local LA pickup, pay cash only after hands-on inspection. Test gas cylinder height hold, tilt lock/limiter, forward tilt, tension knob, and arm locks. Feel under the top back lip for 2 dots (Size B), check mesh edges and front seat foam under good light, and check for smoke/pet odors.",
+      "url": "https://www.facebook.com/marketplace/item/1181823658111430/",
+      "draft_message": "Hi! Is the Aeron still available at $200? Can you confirm it's a Size B and whether it has the lumbar pad, flip-lock or wheel armrests, and no tears in the mesh or cylinder issues? I can pick up with cash today or tomorrow if it checks out."
+    },
     {
       "id": "ou-1ffa159b-e2f8-3298-b6df-29167f74460e",
       "title": "Herman Miller Aeron Classic w/ Headrest",
@@ -275,6 +294,22 @@
     }
   ],
   "watchlist": [
+    {
+      "title": "Herman Miller Aeron Classic Size C",
+      "meta": "$300 \u00b7 Est. $150 net (50%)",
+      "source": "OfferUp LA \u00b7 Hawthorne, CA",
+      "badge": "Offer $220 \u00b7 Verify",
+      "badge_style": "gold",
+      "draft_message": "Hey, is the Aeron still available? Can you confirm it has 3 dots under the top back edge for Size C, plus whether the gas lift and tilt locks work and if it comes with a lumbar pad? I'm local and can pick up in Hawthorne today for $220 cash if everything checks out."
+    },
+    {
+      "title": "Herman Miller Eames EC-127 Upholstered DCM (Red)",
+      "meta": "$225 \u00b7 Est. $175 net (78%)",
+      "source": "Facebook Marketplace LA \u00b7 Los Angeles, CA",
+      "badge": "HOLD \u2022 VERIFY TAG & MOUNTS",
+      "badge_style": "gold",
+      "draft_message": "Hi! Interested in the red Eames DCM chair\u2014could you send a quick photo of the underside showing the Herman Miller tag and the shock mounts? Also, is that light mark on the front-left edge of the seat a surface scuff or a snag? If everything's solid, I can come grab it for $175 cash today."
+    },
     {
       "title": "LEGO Star Wars 75382 UCS TIE Interceptor (Unverified)",
       "meta": "$150 \u00b7 Est. $16 net (11%)",
@@ -850,6 +885,11 @@
   ],
   "run_log": [
     {
+      "timestamp": "Dec 29, 08:11 PM",
+      "summary": "Scan (craigslist, offerup, reverb, estatesales, ebay-cards, facebook) \u00b7 2354 listings \u00b7 +1 deals, +2 watchlist",
+      "detail": "Deterministic multi-source ingest -> parallel Gemini Helium triage -> Gemini 4 Neon analyst."
+    },
+    {
       "timestamp": "Dec 29, 12:07 PM",
       "summary": "Scan (craigslist, offerup, reverb, estatesales, ebay-cards, facebook) \u00b7 1310 listings \u00b7 +0 deals, +3 watchlist",
       "detail": "Deterministic multi-source ingest -> parallel Gemini Helium triage -> Gemini 4 Neon analyst."
@@ -917,11 +957,6 @@
     {
       "timestamp": "Dec 26, 12:04 PM",
       "summary": "Scan (craigslist, offerup, reverb, estatesales, ebay-cards, facebook) \u00b7 2298 listings \u00b7 +0 deals, +0 watchlist",
-      "detail": "Deterministic multi-source ingest -> parallel Gemini Helium triage -> Gemini 4 Neon analyst."
-    },
-    {
-      "timestamp": "Dec 26, 08:05 AM",
-      "summary": "Scan (craigslist, offerup, reverb, estatesales, ebay-cards, facebook) \u00b7 2291 listings \u00b7 +0 deals, +0 watchlist",
       "detail": "Deterministic multi-source ingest -> parallel Gemini Helium triage -> Gemini 4 Neon analyst."
     }
   ]
