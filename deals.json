@@ -1,12 +1,31 @@
 {
   "meta": {
     "title": "LA Flip Watch",
-    "subtitle": "Resell Endgame \u00b7 Updated Dec 30, 12:15 AM \u00b7 Gheorghe & Erick",
+    "subtitle": "Resell Endgame \u00b7 Updated Dec 30, 04:07 AM \u00b7 Gheorghe & Erick",
     "updated_at": "2026-12-22T19:47:00-08:00",
     "budget_max": 1000,
-    "listings_scanned": 60088
+    "listings_scanned": 62445
   },
   "actionable_deals": [
+    {
+      "id": "cl-e09f01210a9e",
+      "title": "Knoll Generation Ergonomic Chair (Black, 4D Arms + Lumbar)",
+      "badge": "Solid Local Flip \u00b7 Verify Arm",
+      "badge_style": "green",
+      "ask": 125,
+      "est_net": 225,
+      "margin_pct": 180,
+      "risk_label": "",
+      "source": "Craigslist LA",
+      "location": "Woodland Hills",
+      "category": "Gear Furniture",
+      "sold_comps": "Stage-1 estimates $350, though realistic LA cash comps (FB Marketplace/OfferUp/SoCal liquidators) for a black nylon-base Knoll Generation with 4D arms & lumbar are typically $225\u2013$300 ($325\u2013$350 only if spotless). Note: Knoll ReGeneration sells lower (~$150\u2013$225). Target buy: $90\u2013$100 ($125 max) for ~$125\u2013$200 realistic net.",
+      "net_breakdown": "~$225 net after ~13.25% fees and ~$25 shipping",
+      "condition": "Photo looks legitimate and structurally intact overall: elastomer Flex Back Net grid shows no snapped ribs, tears, or sagging, with the lumbar support band visible across the lower mid-back. Black fabric seat cushion appears clean and well-shaped with no obvious rips or stains (leaf and marks are on the pavement, not the seat). Visual flags to check in person: (1) the left armrest is angled sharply outward\u2014likely just swiveled on the 4D pivot, but test that the mount/ratchet isn't stripped or loose; (2) both arm pads show heavy sheen/gloss (sun glare and/or worn urethane); (3) only 3 of the 5 base legs/casters are visible (2 hidden behind the seat)\u2014inspect all 5 for cracks/flat spots. High-angle wide lens slightly distorts proportions; verify the underside Knoll tag says 'Generation' (not ReGeneration) and test the gas cylinder and upright tilt lock.",
+      "safety": "Low scam risk\u2014real outdoor daylight photo and plausible local Woodland Hills CL post. Main risks are mechanical/model rather than fraud: confirm it's an authentic Knoll Generation (not ReGeneration), check that the pneumatic cylinder doesn't slowly sink under weight, and test the left arm's pivot/height/depth locks before handing over cash. Standard daylight pickup applies.",
+      "url": "https://www.craigslist.org/view/d/woodland-hills-knoll-generation-office/6ETD2TbFYJWW3cB1uqHKUG",
+      "draft_message": "Hi! Is the Knoll Generation chair still available? If the height cylinder holds up, the tilt lock works, and both armrests adjust and lock solidly, I can swing by Woodland Hills with $100 cash today or tomorrow. Also, does it still have the Knoll sticker underneath? Thanks!"
+    },
     {
       "id": "fb-6ce09516fde4",
       "title": "Herman Miller Aeron Classic (Size B)",
@@ -294,6 +313,14 @@
     }
   ],
   "watchlist": [
+    {
+      "title": "Late-1970s Fender Silverface Twin Reverb (135W)",
+      "meta": "$980 \u00b7 Est. $79 net (8%)",
+      "source": "Craigslist LA \u00b7 Los Angeles",
+      "badge": "OFFER ~$750",
+      "badge_style": "gold",
+      "draft_message": "Hey, is the 135W Twin Reverb still available? Looks super clean. Could you send a quick pic of the back panel/speakers and let me know if it's been recapped recently or includes the footswitch? If everything checks out I'd be interested in coming by with cash around $750\u2013$800 for an easy local pickup."
+    },
     {
       "title": "Zenza Bronica ETR 645 Kit w/ AE Prism, 75mm f/2.8 & 120 Back",
       "meta": "$500 \u00b7 Est. $126 net (25%)",
@@ -893,6 +920,11 @@
   ],
   "run_log": [
     {
+      "timestamp": "Dec 30, 04:07 AM",
+      "summary": "Scan (craigslist, offerup, reverb, estatesales, ebay-cards, facebook) \u00b7 2357 listings \u00b7 +1 deals, +1 watchlist",
+      "detail": "Deterministic multi-source ingest -> parallel Gemini Helium triage -> Gemini 4 Neon analyst."
+    },
+    {
       "timestamp": "Dec 30, 12:15 AM",
       "summary": "Scan (craigslist, offerup, reverb, estatesales, ebay-cards, facebook) \u00b7 2361 listings \u00b7 +0 deals, +1 watchlist",
       "detail": "Deterministic multi-source ingest -> parallel Gemini Helium triage -> Gemini 4 Neon analyst."
@@ -960,11 +992,6 @@
     {
       "timestamp": "Dec 27, 04:05 AM",
       "summary": "Scan (craigslist, offerup, reverb, estatesales, ebay-cards, facebook) \u00b7 2332 listings \u00b7 +1 deals, +0 watchlist",
-      "detail": "Deterministic multi-source ingest -> parallel Gemini Helium triage -> Gemini 4 Neon analyst."
-    },
-    {
-      "timestamp": "Dec 26, 04:08 PM",
-      "summary": "Scan (craigslist, offerup, reverb, estatesales, ebay-cards, facebook) \u00b7 2314 listings \u00b7 +1 deals, +3 watchlist",
       "detail": "Deterministic multi-source ingest -> parallel Gemini Helium triage -> Gemini 4 Neon analyst."
     }
   ]
