@@ -1,12 +1,31 @@
 {
   "meta": {
     "title": "LA Flip Watch",
-    "subtitle": "Resell Endgame \u00b7 Updated Dec 31, 08:05 AM \u00b7 Gheorghe & Erick",
+    "subtitle": "Resell Endgame \u00b7 Updated Dec 31, 12:06 PM \u00b7 Gheorghe & Erick",
     "updated_at": "2026-12-22T19:47:00-08:00",
     "budget_max": 1000,
-    "listings_scanned": 78897
+    "listings_scanned": 81207
   },
   "actionable_deals": [
+    {
+      "id": "fb-31d1e19c7679",
+      "title": "Herman Miller Aeron Classic (Graphite, w/ Lumbar)",
+      "badge": "Actionable Flip",
+      "badge_style": "green",
+      "ask": 200,
+      "est_net": 225,
+      "margin_pct": 112,
+      "risk_label": "",
+      "source": "Facebook Marketplace LA",
+      "location": "Yorba Linda, CA",
+      "category": "Gear Furniture",
+      "sold_comps": "LA/OC local comps: $300\u2013$425 for clean Classic Aeron Size B/C with lumbar ($250\u2013$325 if Size A or basic/thumbwheel). At $200 ask, est. net $125\u2013$225 (~62\u2013112% ROI) after a quick wipe-down.",
+      "net_breakdown": "~$225 net after ~13.25% fees and ~$25 shipping",
+      "condition": "Photo confirms an authentic Aeron Classic (standard pellicle weave and horizontal lumbar pad visible through the lower backrest). Backrest and seat mesh look intact with no obvious tears or heavy sagging, and both armpads appear smooth with no visible cracking. Caveat: single top-down shot crops out the base, casters, gas cylinder, tilt levers/cables, and arm-adjust mechanisms; listing has no description, so size (A/B/C dots under top rim) and full functionality are unverified.",
+      "safety": "Low scam risk \u2014 authentic residential tile-floor photo with no stock-image flags. Inspect in person before paying: check the front/rear underside of the seat pan frame for cracks, feel under the top lip for size dots (1=A, 2=B, 3=C), verify the gas cylinder holds weight without sinking, test tilt/height levers, and inspect casters/base.",
+      "url": "https://www.facebook.com/marketplace/item/1231672306095892/",
+      "draft_message": "Hi! Is the Aeron still available? If it's a Size B or C and the height cylinder/tilt work smoothly, I can come grab it with $200 cash (or $180 if pickup today works). Also, could you check under the top edge of the backrest for how many raised dots it has? Thanks!"
+    },
     {
       "id": "cl-ef9e51a245b7",
       "title": "Gibson SG Standard HP Ebony (2016) w/ Aluminum Case",
@@ -1022,6 +1041,11 @@
   ],
   "run_log": [
     {
+      "timestamp": "Dec 31, 12:06 PM",
+      "summary": "Scan (craigslist, offerup, reverb, estatesales, ebay-cards, facebook) \u00b7 2310 listings \u00b7 +1 deals, +0 watchlist",
+      "detail": "Deterministic multi-source ingest -> parallel Gemini Helium triage -> Gemini 4 Neon analyst."
+    },
+    {
       "timestamp": "Dec 31, 08:05 AM",
       "summary": "Scan (craigslist, offerup, reverb, estatesales, ebay-cards, facebook) \u00b7 2356 listings \u00b7 +0 deals, +0 watchlist",
       "detail": "Deterministic multi-source ingest -> parallel Gemini Helium triage -> Gemini 4 Neon analyst."
@@ -1089,11 +1113,6 @@
     {
       "timestamp": "Dec 29, 12:05 AM",
       "summary": "Scan (craigslist, offerup, reverb, estatesales, ebay-cards, facebook) \u00b7 2350 listings \u00b7 +0 deals, +1 watchlist",
-      "detail": "Deterministic multi-source ingest -> parallel Gemini Helium triage -> Gemini 4 Neon analyst."
-    },
-    {
-      "timestamp": "Dec 28, 04:10 PM",
-      "summary": "Scan (craigslist, offerup, reverb, estatesales, ebay-cards, facebook) \u00b7 2316 listings \u00b7 +1 deals, +2 watchlist",
       "detail": "Deterministic multi-source ingest -> parallel Gemini Helium triage -> Gemini 4 Neon analyst."
     }
   ]
