@@ -1,12 +1,31 @@
 {
   "meta": {
     "title": "LA Flip Watch",
-    "subtitle": "Resell Endgame \u00b7 Updated Dec 30, 04:06 PM \u00b7 Gheorghe & Erick",
+    "subtitle": "Resell Endgame \u00b7 Updated Dec 30, 08:15 PM \u00b7 Gheorghe & Erick",
     "updated_at": "2026-12-22T19:47:00-08:00",
     "budget_max": 1000,
-    "listings_scanned": 69450
+    "listings_scanned": 71808
   },
   "actionable_deals": [
+    {
+      "id": "cl-ef9e51a245b7",
+      "title": "Gibson SG Standard HP Ebony (2016) w/ Aluminum Case",
+      "badge": "Strong Margin \u2014 Verify",
+      "badge_style": "gold",
+      "ask": 880,
+      "est_net": 136,
+      "margin_pct": 16,
+      "risk_label": "Verify legit & serial (single photo / underpriced)",
+      "source": "Craigslist LA",
+      "location": "central LA 213/323",
+      "category": "Gear Furniture",
+      "sold_comps": "Sold comps typically run $1,200\u2013$1,450 on Reverb/eBay (the original HP aluminum flight case alone is worth ~$200\u2013$250). Local LA cash flip realistically hits $1,150\u2013$1,300 (+$270\u2013$420 profit at $880 ask with no fees or headstock shipping risk). Selling online at $1,200\u2013$1,350 nets ~$140\u2013$260 after ~8.5% fees and ~$80 insured shipping.",
+      "net_breakdown": "~$136 net after ~13.25% fees and ~$25 shipping",
+      "condition": "Single front-only photo inside the case. Visually, the gloss ebony finish, batwing pickguard, covered chrome humbuckers, bridge/tailpiece, chrome knobs, neck binding, and trapezoid inlays look very clean with no obvious front dings or cracking. Case is the correct 2016 Gibson HP aluminum flight case with burgundy plush lining, brown handle, booklet, and black strap tucked inside. Headstock shows chrome 3x3 tuning keys consistent with the seller's Grover swap (replacing the stock 2016 HP G-Force robotic unit; unclear if the original unit is included). Overhead blue reflection obscures the headstock face/nut detail. Critical blind spots not pictured: back of headstock (serial #, Made in USA stamp, SG neck-break/repair check), leftover G-Force screw holes, back of body/buckle rash, zero-fret titanium nut condition, fret wear, and electronics.",
+      "safety": "Medium scam/bait risk: $880 is well under typical market on Craigslist LA with only 1 photo and generic wording ('metal nut' rather than zero-fret titanium nut). Never send a deposit, Zelle, or prepay. Ask for a quick photo of the back of the headstock/serial number (plus a timestamp if hesitant) before driving, run the serial, inspect neck angle/truss rod/headstock carefully in person, and pay cash only in a safe public LA spot (bring a mini headphone amp to test pickups and pots).",
+      "url": "https://www.craigslist.org/view/d/los-angeles-gibson-sg-standard-hp-ebony/2Zuic1vUbhRqJiZLf67UuY",
+      "draft_message": "Hey! Interested in the 2016 Gibson SG HP with the aluminum case. Before I make the drive, could you send a quick photo of the back of the headstock/serial number and let me know if the original G-Force tuners are in the case? I'm local in LA and can meet with cash today or tomorrow if it checks out."
+    },
     {
       "id": "fb-49625fdbfbbc",
       "title": "Herman Miller Aeron Classic (Graphite)",
@@ -332,6 +351,22 @@
     }
   ],
   "watchlist": [
+    {
+      "title": "Pokemon PSA 10 Slabs: Mega Charizard X ex #109 (PFL EN) & Charmander #168 (151 JP)",
+      "meta": "$100 \u00b7 Est. $31 net (31%)",
+      "source": "Facebook Marketplace LA \u00b7 Pico Rivera, CA",
+      "badge": "Verify Certs & Price",
+      "badge_style": "gold",
+      "draft_message": "Hi! Are both PSA 10 slabs (Charizard #109 and Charmander #168) $100 total together? If so, could you send clear front and back photos showing the cert numbers? I'm local and can do a quick cash pickup in Pico Rivera today or tomorrow once confirmed."
+    },
+    {
+      "title": "Arc'teryx Vtg 00s Theta AR Gore-Tex Jacket (M, Red)",
+      "meta": "$220 \u00b7 Est. $85 net (38%)",
+      "source": "Facebook Marketplace LA \u00b7 Arc'teryx Vtg 00s Theta AR Gore-Tex Jacket - Size Medium",
+      "badge": "CHECK SEAMS & TAGS",
+      "badge_style": "gold",
+      "draft_message": "Hey! Interested in the red Arc'teryx jacket for local cash pickup. Just checking\u2014is the price $220? Also could you send quick photos of the inside size/care tags and the interior seam tape (collar, hem, and chest pocket)? If there's no peeling or delamination I can come scoop it up."
+    },
     {
       "title": "Herman Miller Eames 48\" Round Conference Table (Natural Veneer, 08/24)",
       "meta": "$295 \u00b7 Est. $155 net (52%)",
@@ -971,6 +1006,11 @@
   ],
   "run_log": [
     {
+      "timestamp": "Dec 30, 08:15 PM",
+      "summary": "Scan (craigslist, offerup, reverb, estatesales, ebay-cards, facebook) \u00b7 2358 listings \u00b7 +1 deals, +2 watchlist",
+      "detail": "Deterministic multi-source ingest -> parallel Gemini Helium triage -> Gemini 4 Neon analyst."
+    },
+    {
       "timestamp": "Dec 30, 04:06 PM",
       "summary": "Scan (craigslist, offerup, reverb, estatesales, ebay-cards, facebook) \u00b7 2337 listings \u00b7 +1 deals, +0 watchlist",
       "detail": "Deterministic multi-source ingest -> parallel Gemini Helium triage -> Gemini 4 Neon analyst."
@@ -1038,11 +1078,6 @@
     {
       "timestamp": "Dec 28, 12:17 AM",
       "summary": "Scan (craigslist, offerup, reverb, estatesales, ebay-cards, facebook) \u00b7 2345 listings \u00b7 +1 deals, +1 watchlist",
-      "detail": "Deterministic multi-source ingest -> parallel Gemini Helium triage -> Gemini 4 Neon analyst."
-    },
-    {
-      "timestamp": "Dec 27, 04:12 PM",
-      "summary": "Scan (craigslist, offerup, reverb, estatesales, ebay-cards, facebook) \u00b7 2319 listings \u00b7 +2 deals, +2 watchlist",
       "detail": "Deterministic multi-source ingest -> parallel Gemini Helium triage -> Gemini 4 Neon analyst."
     }
   ]
