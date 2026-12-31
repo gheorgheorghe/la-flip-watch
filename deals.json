@@ -1,12 +1,31 @@
 {
   "meta": {
     "title": "LA Flip Watch",
-    "subtitle": "Resell Endgame \u00b7 Updated Dec 30, 12:08 PM \u00b7 Gheorghe & Erick",
+    "subtitle": "Resell Endgame \u00b7 Updated Dec 30, 04:06 PM \u00b7 Gheorghe & Erick",
     "updated_at": "2026-12-22T19:47:00-08:00",
     "budget_max": 1000,
-    "listings_scanned": 67113
+    "listings_scanned": 69450
   },
   "actionable_deals": [
+    {
+      "id": "fb-49625fdbfbbc",
+      "title": "Herman Miller Aeron Classic (Graphite)",
+      "badge": "CASH FLIP",
+      "badge_style": "green",
+      "ask": 250,
+      "est_net": 200,
+      "margin_pct": 80,
+      "risk_label": "",
+      "source": "Facebook Marketplace LA",
+      "location": "Los Angeles, CA",
+      "category": "Gear Furniture",
+      "sold_comps": "LA local FB/OfferUp comps: Classic Size B fully loaded $350-$450 (thumbwheel/pre-2005 leans $350-$400; flip-lock/post-2005 $400-$450), Size C $425-$500, Size A $275-$350. At $250 ask, expected net is ~$125-$200 (stronger if negotiated to $200-$225 cash).",
+      "net_breakdown": "~$200 net after ~13.25% fees and ~$25 shipping",
+      "condition": "Photo looks authentic (residential wall/LVP floor). Graphite Pellicle mesh appears intact with no visible rips (slight glare/sheen at seat center). Standard horizontal lumbar pad and rounded vinyl armpads are present with no obvious tears. Tilt tension knob (viewer's left) and rear tilt limiter paddle (viewer's right) are visible; 5-star base and cylinder look straight/clean. Caveats: top frame is cropped (can't verify logo or feel dots for Size A/B/C), front angle obscures whether arms are thumbwheel or flip-lock, right-most caster is cropped, and blank description means seat-front foam, cylinder drift, and lumbar cracks must be checked in person.",
+      "safety": "Low scam risk; real in-home photo with likely FB auto-crop. Empty description is typical for quick sellers\u2014keep it cash-only in person, no deposits or holds, and test all mechanics before handing over cash.",
+      "url": "https://www.facebook.com/marketplace/item/1671748387952137/",
+      "draft_message": "Hey! Is the Aeron still available? If it's a Size B or C (2 or 3 dots inside the top backrest) and the cylinder/arms/tilt all hold fine with no rips in the mesh, I can pick it up today with $220 cash. Let me know what part of LA you're in!"
+    },
     {
       "id": "cl-e09f01210a9e",
       "title": "Knoll Generation Ergonomic Chair (Black, 4D Arms + Lumbar)",
@@ -952,6 +971,11 @@
   ],
   "run_log": [
     {
+      "timestamp": "Dec 30, 04:06 PM",
+      "summary": "Scan (craigslist, offerup, reverb, estatesales, ebay-cards, facebook) \u00b7 2337 listings \u00b7 +1 deals, +0 watchlist",
+      "detail": "Deterministic multi-source ingest -> parallel Gemini Helium triage -> Gemini 4 Neon analyst."
+    },
+    {
       "timestamp": "Dec 30, 12:08 PM",
       "summary": "Scan (craigslist, offerup, reverb, estatesales, ebay-cards, facebook) \u00b7 2310 listings \u00b7 +0 deals, +4 watchlist",
       "detail": "Deterministic multi-source ingest -> parallel Gemini Helium triage -> Gemini 4 Neon analyst."
@@ -1019,11 +1043,6 @@
     {
       "timestamp": "Dec 27, 04:12 PM",
       "summary": "Scan (craigslist, offerup, reverb, estatesales, ebay-cards, facebook) \u00b7 2319 listings \u00b7 +2 deals, +2 watchlist",
-      "detail": "Deterministic multi-source ingest -> parallel Gemini Helium triage -> Gemini 4 Neon analyst."
-    },
-    {
-      "timestamp": "Dec 27, 12:08 PM",
-      "summary": "Scan (craigslist, offerup, reverb, estatesales, ebay-cards, facebook) \u00b7 2300 listings \u00b7 +3 deals, +1 watchlist",
       "detail": "Deterministic multi-source ingest -> parallel Gemini Helium triage -> Gemini 4 Neon analyst."
     }
   ]
