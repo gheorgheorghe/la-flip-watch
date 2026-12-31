@@ -1,10 +1,10 @@
 {
   "meta": {
     "title": "LA Flip Watch",
-    "subtitle": "Resell Endgame \u00b7 Updated Dec 31, 12:06 AM \u00b7 Gheorghe & Erick",
+    "subtitle": "Resell Endgame \u00b7 Updated Dec 31, 04:08 AM \u00b7 Gheorghe & Erick",
     "updated_at": "2026-12-22T19:47:00-08:00",
     "budget_max": 1000,
-    "listings_scanned": 74176
+    "listings_scanned": 76541
   },
   "actionable_deals": [
     {
@@ -351,6 +351,14 @@
     }
   ],
   "watchlist": [
+    {
+      "title": "Herman Miller Aeron Classic (Graphite)",
+      "meta": "$360 \u00b7 Est. $90 net (25%)",
+      "source": "Facebook Marketplace LA \u00b7 Long Beach, CA",
+      "badge": "OFFER $260-$280",
+      "badge_style": "gold",
+      "draft_message": "Hey! Interested in the Aeron\u2014is it still available? Quick questions: do you know the size (1, 2, or 3 dots under the top back lip), whether the arms lock with flip levers or knobs, and if it has forward tilt? Also does the cylinder hold height well? If it's a clean Size B or C and you'd consider $260 cash for quick local pickup in Long Beach, I can swing by today or tomorrow."
+    },
     {
       "title": "Herman Miller Aeron Classic Size B",
       "meta": "$299 \u00b7 Est. $151 net (50%)",
@@ -1014,6 +1022,11 @@
   ],
   "run_log": [
     {
+      "timestamp": "Dec 31, 04:08 AM",
+      "summary": "Scan (craigslist, offerup, reverb, estatesales, ebay-cards, facebook) \u00b7 2365 listings \u00b7 +0 deals, +1 watchlist",
+      "detail": "Deterministic multi-source ingest -> parallel Gemini Helium triage -> Gemini 4 Neon analyst."
+    },
+    {
       "timestamp": "Dec 31, 12:06 AM",
       "summary": "Scan (craigslist, offerup, reverb, estatesales, ebay-cards, facebook) \u00b7 2368 listings \u00b7 +0 deals, +1 watchlist",
       "detail": "Deterministic multi-source ingest -> parallel Gemini Helium triage -> Gemini 4 Neon analyst."
@@ -1081,11 +1094,6 @@
     {
       "timestamp": "Dec 28, 08:04 AM",
       "summary": "Scan (craigslist, offerup, reverb, estatesales, ebay-cards, facebook) \u00b7 2327 listings \u00b7 +0 deals, +0 watchlist",
-      "detail": "Deterministic multi-source ingest -> parallel Gemini Helium triage -> Gemini 4 Neon analyst."
-    },
-    {
-      "timestamp": "Dec 28, 04:04 AM",
-      "summary": "Scan (craigslist, offerup, reverb, estatesales, ebay-cards, facebook) \u00b7 2342 listings \u00b7 +0 deals, +0 watchlist",
       "detail": "Deterministic multi-source ingest -> parallel Gemini Helium triage -> Gemini 4 Neon analyst."
     }
   ]
