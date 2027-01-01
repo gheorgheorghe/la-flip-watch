@@ -1,10 +1,10 @@
 {
   "meta": {
     "title": "LA Flip Watch",
-    "subtitle": "Resell Endgame \u00b7 Updated Jan 01, 08:04 AM \u00b7 Gheorghe & Erick",
+    "subtitle": "Resell Endgame \u00b7 Updated Jan 01, 12:08 PM \u00b7 Gheorghe & Erick",
     "updated_at": "2026-12-22T19:47:00-08:00",
     "budget_max": 1000,
-    "listings_scanned": 92942
+    "listings_scanned": 95250
   },
   "actionable_deals": [
     {
@@ -427,6 +427,30 @@
     }
   ],
   "watchlist": [
+    {
+      "title": "Fender Stratocaster MIM (Black, Tinted Maple Neck)",
+      "meta": "$375 \u00b7 Est. $34 net (9%)",
+      "source": "Craigslist LA \u00b7 Camarillo",
+      "badge": "Verify Model & Serial",
+      "badge_style": "gold",
+      "draft_message": "Hi, I'm interested in the Strat and can bring cash for a local pickup. Before I drive out to Camarillo, could you text clear close-up photos of the front and back of the headstock, the serial number, and the back of the body? Also confirming it's all-original Fender and plays without buzz. If everything checks out I'd be happy to come take a look\u2014would you consider $325 cash?"
+    },
+    {
+      "title": "Sony a7 III (ILCE-7M3) Body Only",
+      "meta": "$650 \u00b7 Est. $106 net (16%)",
+      "source": "OfferUp LA \u00b7 Los Angeles, CA",
+      "badge": "Verify First",
+      "badge_style": "warn",
+      "draft_message": "Hi, is the Sony a7 III still available? Does it come with the battery, charger, or body cap, and is everything working properly (sensor clean, no error codes)? Do you happen to know the shutter count? I'm local with cash and could meet soon once confirmed."
+    },
+    {
+      "title": "Moog Taurus II Pedalboard Only (Unverified)",
+      "meta": "$400 \u00b7 Est. $182 net (46%)",
+      "source": "OfferUp LA \u00b7 El Monte, CA",
+      "badge": "Verify & Lowball",
+      "badge_style": "warn",
+      "draft_message": "Hey, interested in the Moog Taurus II pedalboard! Could you send a quick uncropped photo showing all 18 pedals and the back/connector area? Does it include the connecting cable or stand pole, and is it tested/working? If it's the bare pedalboard as-is, I could do $225 cash pickup in El Monte."
+    },
     {
       "title": "Work&Co Mesh Headrest (Herman Miller Aeron)",
       "meta": "$35 \u00b7 Est. $55 net (157%)",
@@ -1162,6 +1186,11 @@
   ],
   "run_log": [
     {
+      "timestamp": "Jan 01, 12:08 PM",
+      "summary": "Scan (craigslist, offerup, reverb, estatesales, ebay-cards, facebook) \u00b7 2308 listings \u00b7 +0 deals, +3 watchlist",
+      "detail": "Deterministic multi-source ingest -> parallel Gemini Helium triage -> Gemini 4 Neon analyst."
+    },
+    {
       "timestamp": "Jan 01, 08:04 AM",
       "summary": "Scan (craigslist, offerup, reverb, estatesales, ebay-cards, facebook) \u00b7 2354 listings \u00b7 +0 deals, +0 watchlist",
       "detail": "Deterministic multi-source ingest -> parallel Gemini Helium triage -> Gemini 4 Neon analyst."
@@ -1229,11 +1258,6 @@
     {
       "timestamp": "Dec 30, 04:07 AM",
       "summary": "Scan (craigslist, offerup, reverb, estatesales, ebay-cards, facebook) \u00b7 2357 listings \u00b7 +1 deals, +1 watchlist",
-      "detail": "Deterministic multi-source ingest -> parallel Gemini Helium triage -> Gemini 4 Neon analyst."
-    },
-    {
-      "timestamp": "Dec 30, 12:15 AM",
-      "summary": "Scan (craigslist, offerup, reverb, estatesales, ebay-cards, facebook) \u00b7 2361 listings \u00b7 +0 deals, +1 watchlist",
       "detail": "Deterministic multi-source ingest -> parallel Gemini Helium triage -> Gemini 4 Neon analyst."
     }
   ]
