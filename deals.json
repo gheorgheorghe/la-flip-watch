@@ -1,10 +1,10 @@
 {
   "meta": {
     "title": "LA Flip Watch",
-    "subtitle": "Resell Endgame \u00b7 Updated Dec 31, 04:13 PM \u00b7 Gheorghe & Erick",
+    "subtitle": "Resell Endgame \u00b7 Updated Dec 31, 08:06 PM \u00b7 Gheorghe & Erick",
     "updated_at": "2026-12-22T19:47:00-08:00",
     "budget_max": 1000,
-    "listings_scanned": 83539
+    "listings_scanned": 85890
   },
   "actionable_deals": [
     {
@@ -427,6 +427,30 @@
     }
   ],
   "watchlist": [
+    {
+      "title": "Arc'teryx Lightweight Dark Gray Pants \u2013 Size L",
+      "meta": "$30 \u00b7 Est. $14 net (48%)",
+      "source": "Facebook Marketplace LA \u00b7 Arc'teryx Men's Pants Dark Gray Size L \u2013 Hiking / Lightweight Base Layer",
+      "badge": "Price Drop \u2013 Verify Tag",
+      "badge_style": "gold",
+      "draft_message": "Hey! Interested in the Arc'teryx pants\u2014could you send a quick pic of the inside white care/model tag and the logo up close? If everything checks out I can swing by for a quick $20 cash pickup today (or let me know your neighborhood)."
+    },
+    {
+      "title": "Carhartt Double Knee Pants (Tan, Unverified Size/Tag)",
+      "meta": "$25 \u00b7 Est. $19 net (78%)",
+      "source": "Facebook Marketplace LA \u00b7 Cerritos, CA",
+      "badge": "VERIFY TAG & SIZE",
+      "badge_style": "gold",
+      "draft_message": "Hey! Interested in the Carhartt double knees and can do cash pickup in Cerritos. Before I head over, what's the size (waist x inseam), and could you send a quick pic of the inside tag, back patch, and bottom cuffs?"
+    },
+    {
+      "title": "Herman Miller Sayl Gaming Chair (Aqua/Black)",
+      "meta": "$300 \u00b7 Est. $100 net (33%)",
+      "source": "Facebook Marketplace LA \u00b7 Oceanside, CA",
+      "badge": "Watchlist \u00b7 Offer $220",
+      "badge_style": "gold",
+      "draft_message": "Hi! Is the Herman Miller Sayl still available? Could you send a quick photo of the seat cushion, right armrest, and under-seat label/controls? Also, do the height cylinder and tilt lock work smoothly with no issues? If everything checks out, I can grab it with cash\u2014would you take $220?"
+    },
     {
       "title": "Herman Miller Aeron Classic Size B (PostureFit, Flip-Tab Arms)",
       "meta": "$330 \u00b7 Est. $120 net (36%)",
@@ -1122,6 +1146,11 @@
   ],
   "run_log": [
     {
+      "timestamp": "Dec 31, 08:06 PM",
+      "summary": "Scan (craigslist, offerup, reverb, estatesales, ebay-cards, facebook) \u00b7 2351 listings \u00b7 +0 deals, +3 watchlist",
+      "detail": "Deterministic multi-source ingest -> parallel Gemini Helium triage -> Gemini 4 Neon analyst."
+    },
+    {
       "timestamp": "Dec 31, 04:13 PM",
       "summary": "Scan (craigslist, offerup, reverb, estatesales, ebay-cards, facebook) \u00b7 2332 listings \u00b7 +3 deals, +3 watchlist",
       "detail": "Deterministic multi-source ingest -> parallel Gemini Helium triage -> Gemini 4 Neon analyst."
@@ -1189,11 +1218,6 @@
     {
       "timestamp": "Dec 29, 08:04 AM",
       "summary": "Scan (craigslist, offerup, reverb, estatesales, ebay-cards, facebook) \u00b7 2351 listings \u00b7 +0 deals, +0 watchlist",
-      "detail": "Deterministic multi-source ingest -> parallel Gemini Helium triage -> Gemini 4 Neon analyst."
-    },
-    {
-      "timestamp": "Dec 29, 04:05 AM",
-      "summary": "Scan (craigslist, offerup, reverb, estatesales, ebay-cards, facebook) \u00b7 2351 listings \u00b7 +1 deals, +0 watchlist",
       "detail": "Deterministic multi-source ingest -> parallel Gemini Helium triage -> Gemini 4 Neon analyst."
     }
   ]
