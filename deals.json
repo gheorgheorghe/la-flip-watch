@@ -1,10 +1,10 @@
 {
   "meta": {
     "title": "LA Flip Watch",
-    "subtitle": "Resell Endgame \u00b7 Updated Dec 31, 08:06 PM \u00b7 Gheorghe & Erick",
+    "subtitle": "Resell Endgame \u00b7 Updated Jan 01, 12:13 AM \u00b7 Gheorghe & Erick",
     "updated_at": "2026-12-22T19:47:00-08:00",
     "budget_max": 1000,
-    "listings_scanned": 85890
+    "listings_scanned": 88241
   },
   "actionable_deals": [
     {
@@ -427,6 +427,22 @@
     }
   ],
   "watchlist": [
+    {
+      "title": "Work&Co Mesh Headrest (Herman Miller Aeron)",
+      "meta": "$35 \u00b7 Est. $55 net (157%)",
+      "source": "Facebook Marketplace LA \u00b7 Irvine, CA",
+      "badge": "Verify Brand & Fit",
+      "badge_style": "gold",
+      "draft_message": "Hi! Is this still available? Could you share a quick photo of the front mesh and confirm if it fits the Aeron Classic or Remastered (and if all mounting screws/hardware are included)? Also do you know the exact brand? If it matches mine I can pick up with cash in Irvine."
+    },
+    {
+      "title": "Modernica Fiberglass Shell Chairs (Set of 4, 2 Blue / 2 Grey)",
+      "meta": "$900 \u00b7 Est. $300 net (33%)",
+      "source": "Facebook Marketplace LA \u00b7 Ventura, CA",
+      "badge": "WATCHLIST \u2022 OFFER $650\u2013$700",
+      "badge_style": "gold",
+      "draft_message": "Hey! Interested in the 4 Modernica chairs\u2014could you send a quick pic of the undersides/stamps and confirm the shock mounts are solid with no cracks? I'd be driving up from LA, so I'd be closer to $675 cash and can pick up easily on your schedule. Let me know if that works!"
+    },
     {
       "title": "Arc'teryx Lightweight Dark Gray Pants \u2013 Size L",
       "meta": "$30 \u00b7 Est. $14 net (48%)",
@@ -1146,6 +1162,11 @@
   ],
   "run_log": [
     {
+      "timestamp": "Jan 01, 12:13 AM",
+      "summary": "Scan (craigslist, offerup, reverb, estatesales, ebay-cards, facebook) \u00b7 2351 listings \u00b7 +0 deals, +2 watchlist",
+      "detail": "Deterministic multi-source ingest -> parallel Gemini Helium triage -> Gemini 4 Neon analyst."
+    },
+    {
       "timestamp": "Dec 31, 08:06 PM",
       "summary": "Scan (craigslist, offerup, reverb, estatesales, ebay-cards, facebook) \u00b7 2351 listings \u00b7 +0 deals, +3 watchlist",
       "detail": "Deterministic multi-source ingest -> parallel Gemini Helium triage -> Gemini 4 Neon analyst."
@@ -1213,11 +1234,6 @@
     {
       "timestamp": "Dec 29, 12:07 PM",
       "summary": "Scan (craigslist, offerup, reverb, estatesales, ebay-cards, facebook) \u00b7 1310 listings \u00b7 +0 deals, +3 watchlist",
-      "detail": "Deterministic multi-source ingest -> parallel Gemini Helium triage -> Gemini 4 Neon analyst."
-    },
-    {
-      "timestamp": "Dec 29, 08:04 AM",
-      "summary": "Scan (craigslist, offerup, reverb, estatesales, ebay-cards, facebook) \u00b7 2351 listings \u00b7 +0 deals, +0 watchlist",
       "detail": "Deterministic multi-source ingest -> parallel Gemini Helium triage -> Gemini 4 Neon analyst."
     }
   ]
