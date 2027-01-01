@@ -1,12 +1,69 @@
 {
   "meta": {
     "title": "LA Flip Watch",
-    "subtitle": "Resell Endgame \u00b7 Updated Dec 31, 12:06 PM \u00b7 Gheorghe & Erick",
+    "subtitle": "Resell Endgame \u00b7 Updated Dec 31, 04:13 PM \u00b7 Gheorghe & Erick",
     "updated_at": "2026-12-22T19:47:00-08:00",
     "budget_max": 1000,
-    "listings_scanned": 81207
+    "listings_scanned": 83539
   },
   "actionable_deals": [
+    {
+      "id": "fb-c1e0e78bc74b",
+      "title": "Herman Miller Aeron Classic \u2014 Size C (PostureFit)",
+      "badge": "OFFER $260\u2013$280 CASH",
+      "badge_style": "gold",
+      "ask": 325,
+      "est_net": 125,
+      "margin_pct": 38,
+      "risk_label": "Verify Size C & Mesh Match",
+      "source": "Facebook Marketplace LA",
+      "location": "La Habra, CA",
+      "category": "Gear Furniture",
+      "sold_comps": "LA/OC comps for Classic Aeron Size C w/ PostureFit: $400\u2013$500 clean post-2005 lever-arm ($350\u2013$425 pre-2005 thumbwheel). At $325 ask, spread is ~$75\u2013$175 before gas/prep; negotiating down to $260\u2013$280 puts you safely at ~$140\u2013$220 net profit.",
+      "net_breakdown": "~$125 net after ~13.25% fees and ~$25 shipping",
+      "condition": "Photo review: Classic Aeron (not Remastered) equipped with the single-piece butterfly PostureFit lumbar pad. Backrest shows the distinctive patterned 'Waves' Pellicle mesh with no visible tears or sagging, whereas the seat pan appears to have plain/standard graphite mesh (likely a replaced seat pan or lighting/angle\u2014check closely in person, as mismatched mesh can trim $50\u2013$75 off resale). Arm pads look intact without obvious rips, though front angle hides whether height adjusters are pre-2005 thumbwheels or post-2005 flip levers. Photo is cropped at the top lip (cannot confirm 3-dot Size C mark or top frame condition) and base (only partial casters visible), with no rear/side shots of tilt cables, gas cylinder, or PostureFit knob. Listing has no description.",
+      "safety": "Low scam risk (normal outdoor driveway photo in La Habra, realistic asking price). Inspect thoroughly before paying: confirm 3 raised dots under the top backrest edge (Size C), sit to test gas cylinder drift, cycle forward/rear tilt and PostureFit tension cable, check underneath seat frame for hairline cracks, and confirm all 5 casters roll cleanly.",
+      "url": "https://www.facebook.com/marketplace/item/1125681983829688/",
+      "draft_message": "Hey! Is the Aeron still available? Could you confirm it has 3 dots under the top edge of the backrest (Size C) and whether the armrests use flip levers or thumbwheels? Any tears in the mesh or sinking on the cylinder? If everything checks out, I can come grab it with $260 cash in La Habra."
+    },
+    {
+      "id": "fb-72f3bdd3c325",
+      "title": "Herman Miller Aeron Classic (Size B) \u2014 Office Lot",
+      "badge": "OFFICE LOT \u2022 OFFER $200",
+      "badge_style": "green",
+      "ask": 250,
+      "est_net": 175,
+      "margin_pct": 70,
+      "risk_label": "",
+      "source": "Facebook Marketplace LA",
+      "location": "Los Angeles, CA",
+      "category": "Gear Furniture",
+      "sold_comps": "LA local FB/OfferUp resale: $325\u2013$425 for Classic Aeron Size B w/ lumbar pad. Pre-2005 thumbwheel models typically clear at $300\u2013$360; 2005+ lever-arm fully loaded units bring $375\u2013$450. Net est. $100\u2013$175 at $250 ask ($150\u2013$225 if negotiated to $200).",
+      "net_breakdown": "~$175 net after ~13.25% fees and ~$25 shipping",
+      "condition": "Photo shows a titanium/gray-frame Classic Aeron with matching gray pellicle mesh and a basic horizontal foam lumbar pad (no PostureFit). Arm pads appear intact with typical sheen/scuffing; 5-star base and carpet casters look complete. The seat mesh shows faint curved lines/marks across the center (could be dust, creases, or light wear/sagging\u2014inspect closely for loose weave or tears) and the front lip edge looks lightly worn/bright. Note: the neighboring chair clearly has the older pre-2005 round thumbwheel arm adjustment knob, so confirm era/arm style on each unit. No description, no size-dot photo, and left-side tilt levers are obscured from view.",
+      "safety": "Low scam risk\u2014multiple chairs photographed inside a commercial office points to a legitimate liquidation. Pay cash only on pickup after testing in person: feel under the top rear lip for 2 dots (Size B), confirm gas cylinder holds height, check forward/rear tilt levers, verify arm locks don't slip, and check the front under-seat foam pad isn't crumbling. Cherry-pick the cleanest unit from the lot.",
+      "url": "https://www.facebook.com/marketplace/item/1202014449444476/",
+      "draft_message": "Hi! Are any of the Size B Aerons still available? Do they have the flip-lever arms or the round adjustment wheels, and does the height cylinder/tilt work smoothly on them? I can bring cash and pick up quickly today\u2014would you take $200 for your cleanest one (or do a bundle price if you want to clear a couple out)?"
+    },
+    {
+      "id": "fb-56cdca831355",
+      "title": "Herman Miller Aeron Classic Drafting Stool",
+      "badge": "Top Pick \u2022 +$250 Est",
+      "badge_style": "pick",
+      "ask": 200,
+      "est_net": 250,
+      "margin_pct": 125,
+      "risk_label": "",
+      "source": "Facebook Marketplace LA",
+      "location": "Los Angeles, CA",
+      "category": "Gear Furniture",
+      "sold_comps": "LA local comps: $425\u2013$550 for Classic Aeron drafting stools with adjustable arms, tilt controls, and lumbar pad ($350\u2013$400 floor if worn or Size A).",
+      "net_breakdown": "~$250 net after ~13.25% fees and ~$25 shipping",
+      "condition": "Authentic Classic Aeron silhouette with graphite mesh, adjustable arms, classic foam lumbar pad, left-side tilt paddles (rear/forward tilt), and intact chrome drafting footring. Seat and backrest mesh show no obvious tears or major sagging, and frame/base look clean. Photo is low-res with empty description\u2014cannot verify exact size (A/B/C), minor arm pad wear, lumbar pad cracking, or cylinder hold.",
+      "safety": "Low scam risk (authentic natural home photo). Verify at pickup: feel under top back rim for dot count (2 = Size B), sit to confirm tall cylinder holds height without sinking, check seat/back mesh and hip-bolt frame for cracks, and test both arm locks and tilt paddles.",
+      "url": "https://www.facebook.com/marketplace/item/1504076214476365/",
+      "draft_message": "Hi! Is the Aeron drafting stool still available? I can pick up today or tomorrow with $200 cash. Do you happen to know what size it is (A/B/C) and if the cylinder and tilt levers work properly? Thanks!"
+    },
     {
       "id": "fb-31d1e19c7679",
       "title": "Herman Miller Aeron Classic (Graphite, w/ Lumbar)",
@@ -370,6 +427,30 @@
     }
   ],
   "watchlist": [
+    {
+      "title": "Herman Miller Aeron Classic Size B (PostureFit, Flip-Tab Arms)",
+      "meta": "$330 \u00b7 Est. $120 net (36%)",
+      "source": "Facebook Marketplace LA \u00b7 Aliso Viejo, CA",
+      "badge": "Offer $260\u2013$280",
+      "badge_style": "gold",
+      "draft_message": "Hi! Interested in the Aeron. Does the gas cylinder hold height well, any tears in the mesh, and can you confirm it's Size B (2 dots under the top back edge)? I can do $270 cash pickup today/tomorrow if everything works smoothly."
+    },
+    {
+      "title": "Herman Miller Aeron Classic \u2014 Size B (PostureFit)",
+      "meta": "$300 \u00b7 Est. $125 net (42%)",
+      "source": "Facebook Marketplace LA \u00b7 Chino, CA",
+      "badge": "Offer $225\u2013$250",
+      "badge_style": "gold",
+      "draft_message": "Hey! Is the Aeron still available? Any tears in the seat mesh or issues with the height cylinder or tilt? I see a bit of wear on the left armrest\u2014if everything works smoothly I could pick it up with $230 cash."
+    },
+    {
+      "title": "Arc'teryx Beta AR Jacket (Light Grey)",
+      "meta": "$200 \u00b7 Est. $79 net (39%)",
+      "source": "Facebook Marketplace LA \u00b7 Valley Village, CA",
+      "badge": "Rep Risk \u2014 Check Tags",
+      "badge_style": "warn",
+      "draft_message": "Hey! Interested in the Beta AR for local cash pickup in Valley Village. What size is it, and could you send clear close-up photos of the chest logo, the inside collar/Gore-Tex label, and the white care/date tag inside the pocket? If everything checks out, I can come grab it today."
+    },
     {
       "title": "Herman Miller Aeron Classic (Graphite)",
       "meta": "$360 \u00b7 Est. $90 net (25%)",
@@ -1041,6 +1122,11 @@
   ],
   "run_log": [
     {
+      "timestamp": "Dec 31, 04:13 PM",
+      "summary": "Scan (craigslist, offerup, reverb, estatesales, ebay-cards, facebook) \u00b7 2332 listings \u00b7 +3 deals, +3 watchlist",
+      "detail": "Deterministic multi-source ingest -> parallel Gemini Helium triage -> Gemini 4 Neon analyst."
+    },
+    {
       "timestamp": "Dec 31, 12:06 PM",
       "summary": "Scan (craigslist, offerup, reverb, estatesales, ebay-cards, facebook) \u00b7 2310 listings \u00b7 +1 deals, +0 watchlist",
       "detail": "Deterministic multi-source ingest -> parallel Gemini Helium triage -> Gemini 4 Neon analyst."
@@ -1108,11 +1194,6 @@
     {
       "timestamp": "Dec 29, 04:05 AM",
       "summary": "Scan (craigslist, offerup, reverb, estatesales, ebay-cards, facebook) \u00b7 2351 listings \u00b7 +1 deals, +0 watchlist",
-      "detail": "Deterministic multi-source ingest -> parallel Gemini Helium triage -> Gemini 4 Neon analyst."
-    },
-    {
-      "timestamp": "Dec 29, 12:05 AM",
-      "summary": "Scan (craigslist, offerup, reverb, estatesales, ebay-cards, facebook) \u00b7 2350 listings \u00b7 +0 deals, +1 watchlist",
       "detail": "Deterministic multi-source ingest -> parallel Gemini Helium triage -> Gemini 4 Neon analyst."
     }
   ]
