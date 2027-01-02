@@ -1,12 +1,50 @@
 {
   "meta": {
     "title": "LA Flip Watch",
-    "subtitle": "Resell Endgame \u00b7 Updated Jan 01, 04:06 PM \u00b7 Gheorghe & Erick",
+    "subtitle": "Resell Endgame \u00b7 Updated Jan 01, 08:07 PM \u00b7 Gheorghe & Erick",
     "updated_at": "2026-12-22T19:47:00-08:00",
     "budget_max": 1000,
-    "listings_scanned": 97583
+    "listings_scanned": 99929
   },
   "actionable_deals": [
+    {
+      "id": "ou-4f6b2fc2-fbe4-33a9-ae38-c63da13a1bdd",
+      "title": "Akai MPC Live II Standalone",
+      "badge": "SOLID FLIP",
+      "badge_style": "green",
+      "ask": 500,
+      "est_net": 126,
+      "margin_pct": 25,
+      "risk_label": "",
+      "source": "OfferUp LA",
+      "location": "Los Angeles, CA",
+      "category": "Gear Furniture",
+      "sold_comps": "Reverb/eBay sold comps for used black MPC Live II units run ~$700\u2013$825 shipped (avg ~$750). At the $500 ask, online resale yields ~$110\u2013$130 net after fees/shipping (22\u201326% ROI); local cash flip or negotiating to $420\u2013$450 pushes profit to $175\u2013$250+.",
+      "net_breakdown": "~$126 net after ~13.25% fees and ~$25 shipping",
+      "condition": "Photo confirms genuine MPC Live II in a home studio setup, powered OFF (screen dark, no LEDs lit). All 16 pads, 4 Q-Link knobs, main data dial, top-left volume knob, transport buttons, and bottom speaker grille appear present and intact. Expect typical Akai rubberized-chassis dust/lint and possible minor surface wear (visible dust across pads/body). Screen glass shows no obvious cracks, though fine scratches are unclear from low-res glare. No OEM power brick, box, or Decksaver shown (only a blue USB cable plugged in); 'SOO100 Expansions' may be loaded files or a typo\u2014do not value the listing on third-party expansions.",
+      "safety": "Legit home studio background, low scam risk. Price just dropped $530 -> $500 (-6%), signaling motivation. At pickup: power it on (test on battery AND plugged into OEM 19V PSU), check screen touch response, all 16 pads/velocity, Q-Link encoders, speaker output, Wi-Fi/USB/SD/audio ports, and confirm the matte coating isn't sticky. Ask seller to unregister the serial from their inMusic account so the next buyer can register cleanly.",
+      "url": "https://offerup.com/item/detail/4f6b2fc2-fbe4-33a9-ae38-c63da13a1bdd",
+      "draft_message": "Hey, is the MPC Live II still available? Does it include the original power adapter and hold a good battery charge? I can come test it out and pick it up with $440 cash today if everything works properly."
+    },
+    {
+      "id": "cl-aacd5641da0c",
+      "title": "1996 Fender American Standard 50th Anniv. Stratocaster (Black)",
+      "badge": "STRONG FLIP \u00b7 +$280\u2013450",
+      "badge_style": "pick",
+      "ask": 650,
+      "est_net": 279,
+      "margin_pct": 43,
+      "risk_label": "Verify Serial / 1 Photo",
+      "source": "Craigslist LA",
+      "location": "central LA 213/323",
+      "category": "Gear Furniture",
+      "sold_comps": "1996 USA American Standard Strats (black/maple w/ OHSC) typically sell for $1,050\u2013$1,350 stock; modded examples ~$950\u2013$1,150. The 920D Custom gold foil loaded pickguard carries strong standalone resale ($180\u2013$300 used). At $650 ask, expected net is ~$280+ after Reverb/eBay fees & shipping, or $350\u2013$450 on a local cash flip.",
+      "net_breakdown": "~$279 net after ~13.25% fees and ~$25 shipping",
+      "condition": "Only one low-res front photo provided. Key visible features match a '96 American Standard: black body, 22-fret amber-tinted maple neck, walnut truss rod plug at the nut, and 2-point tremolo (trem arm not shown). Visible darkening/finish wear on the maple fretboard matches seller's description. Equipped with a black 3-ply pickguard, three cream/gold-foil-style pickups, and chrome/silver knobs (looks non-original as described). Low photo res hides fine scratches/dings; locking tuners, neck plate, back of headstock, and Fender hard case are not shown.",
+      "safety": "Sharply below market with only one photo\u2014verify authenticity before paying cash. Meet in a safe public spot in Central LA and bring a small battery/headphone amp to test electronics and check for fret buzz. Confirm N5/N6 serial number + small 50th Anniversary badge on the back of the headstock, micro-tilt hole on the 4-bolt neck plate, Fender locking tuners, and matching Fender hard case (rule out a partscaster/MIM neck swap). Ask if the original loaded pickguard and trem arm are included.",
+      "url": "https://www.craigslist.org/view/d/los-angeles-1996-fender-american/55jojeRuuyoHLGn75Asv1S",
+      "draft_message": "Hey! Interested in the 1996 American Standard Strat\u2014still available? I'm local with cash and can meet up today or tomorrow. Could you send a quick pic of the back of the headstock (serial/50th badge) and the Fender hard case? Also, do you happen to have the original pickguard or trem arm?"
+    },
     {
       "id": "fb-08a7b1b38281",
       "title": "Herman Miller Aeron Classic Size B (w/ PostureFit)",
@@ -1205,6 +1243,11 @@
   ],
   "run_log": [
     {
+      "timestamp": "Jan 01, 08:07 PM",
+      "summary": "Scan (craigslist, offerup, reverb, estatesales, ebay-cards, facebook) \u00b7 2346 listings \u00b7 +2 deals, +0 watchlist",
+      "detail": "Deterministic multi-source ingest -> parallel Gemini Helium triage -> Gemini 4 Neon analyst."
+    },
+    {
       "timestamp": "Jan 01, 04:06 PM",
       "summary": "Scan (craigslist, offerup, reverb, estatesales, ebay-cards, facebook) \u00b7 2333 listings \u00b7 +1 deals, +0 watchlist",
       "detail": "Deterministic multi-source ingest -> parallel Gemini Helium triage -> Gemini 4 Neon analyst."
@@ -1272,11 +1315,6 @@
     {
       "timestamp": "Dec 30, 12:08 PM",
       "summary": "Scan (craigslist, offerup, reverb, estatesales, ebay-cards, facebook) \u00b7 2310 listings \u00b7 +0 deals, +4 watchlist",
-      "detail": "Deterministic multi-source ingest -> parallel Gemini Helium triage -> Gemini 4 Neon analyst."
-    },
-    {
-      "timestamp": "Dec 30, 08:06 AM",
-      "summary": "Scan (craigslist, offerup, reverb, estatesales, ebay-cards, facebook) \u00b7 2358 listings \u00b7 +0 deals, +0 watchlist",
       "detail": "Deterministic multi-source ingest -> parallel Gemini Helium triage -> Gemini 4 Neon analyst."
     }
   ]
