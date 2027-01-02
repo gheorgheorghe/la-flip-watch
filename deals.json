@@ -1,10 +1,10 @@
 {
   "meta": {
     "title": "LA Flip Watch",
-    "subtitle": "Resell Endgame \u00b7 Updated Jan 01, 08:07 PM \u00b7 Gheorghe & Erick",
+    "subtitle": "Resell Endgame \u00b7 Updated Jan 02, 12:18 AM \u00b7 Gheorghe & Erick",
     "updated_at": "2026-12-22T19:47:00-08:00",
     "budget_max": 1000,
-    "listings_scanned": 99929
+    "listings_scanned": 102271
   },
   "actionable_deals": [
     {
@@ -484,6 +484,14 @@
     }
   ],
   "watchlist": [
+    {
+      "title": "PSA 10 Pokemon Slab Lot (8+ Cards, Unverified)",
+      "meta": "$680 \u00b7 Est. $76 net (11%)",
+      "source": "Facebook Marketplace LA \u00b7 San Dimas, CA",
+      "badge": "VERIFY CERTS",
+      "badge_style": "warn",
+      "draft_message": "Hi! Interested in picking up the Pokemon slab lot for cash in San Dimas. Since the photo is sideways and blurry, could you send clear upright front/back photos showing all cards, PSA grades, and cert numbers so I can look them up? Also confirming $680 is for the entire lot pictured and if you're free to meet at a public spot/bank?"
+    },
     {
       "title": "Fender Stratocaster MIM (Black, Tinted Maple Neck)",
       "meta": "$375 \u00b7 Est. $34 net (9%)",
@@ -1243,6 +1251,11 @@
   ],
   "run_log": [
     {
+      "timestamp": "Jan 02, 12:18 AM",
+      "summary": "Scan (craigslist, offerup, reverb, estatesales, ebay-cards, facebook) \u00b7 2342 listings \u00b7 +0 deals, +1 watchlist",
+      "detail": "Deterministic multi-source ingest -> parallel Gemini Helium triage -> Gemini 4 Neon analyst."
+    },
+    {
       "timestamp": "Jan 01, 08:07 PM",
       "summary": "Scan (craigslist, offerup, reverb, estatesales, ebay-cards, facebook) \u00b7 2346 listings \u00b7 +2 deals, +0 watchlist",
       "detail": "Deterministic multi-source ingest -> parallel Gemini Helium triage -> Gemini 4 Neon analyst."
@@ -1310,11 +1323,6 @@
     {
       "timestamp": "Dec 30, 04:06 PM",
       "summary": "Scan (craigslist, offerup, reverb, estatesales, ebay-cards, facebook) \u00b7 2337 listings \u00b7 +1 deals, +0 watchlist",
-      "detail": "Deterministic multi-source ingest -> parallel Gemini Helium triage -> Gemini 4 Neon analyst."
-    },
-    {
-      "timestamp": "Dec 30, 12:08 PM",
-      "summary": "Scan (craigslist, offerup, reverb, estatesales, ebay-cards, facebook) \u00b7 2310 listings \u00b7 +0 deals, +4 watchlist",
       "detail": "Deterministic multi-source ingest -> parallel Gemini Helium triage -> Gemini 4 Neon analyst."
     }
   ]
