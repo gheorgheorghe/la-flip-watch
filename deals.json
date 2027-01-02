@@ -1,12 +1,31 @@
 {
   "meta": {
     "title": "LA Flip Watch",
-    "subtitle": "Resell Endgame \u00b7 Updated Jan 01, 12:08 PM \u00b7 Gheorghe & Erick",
+    "subtitle": "Resell Endgame \u00b7 Updated Jan 01, 04:06 PM \u00b7 Gheorghe & Erick",
     "updated_at": "2026-12-22T19:47:00-08:00",
     "budget_max": 1000,
-    "listings_scanned": 95250
+    "listings_scanned": 97583
   },
   "actionable_deals": [
+    {
+      "id": "fb-08a7b1b38281",
+      "title": "Herman Miller Aeron Classic Size B (w/ PostureFit)",
+      "badge": "Solid Flip \u00b7 PostureFit",
+      "badge_style": "green",
+      "ask": 300,
+      "est_net": 125,
+      "margin_pct": 42,
+      "risk_label": "",
+      "source": "Facebook Marketplace LA",
+      "location": "Laguna Hills, CA",
+      "category": "Gear Furniture",
+      "sold_comps": "Classic Aeron Size B w/ PostureFit moves for $425\u2013$500 locally in LA/OC ($400\u2013$425 quick cash). At $300 ask, gross spread is ~$125\u2013$175 ($0 platform fees); negotiating to $240\u2013$260 pushes net profit to ~$165\u2013$220+ after gas.",
+      "net_breakdown": "~$125 net after ~13.25% fees and ~$25 shipping",
+      "condition": "Classic graphite Pellicle mesh on both seat and backrest looks clean, taut, and free of visible tears, snags, or sagging. Bonus upgrade spotted: Y-shaped PostureFit sacral support is clearly visible behind the lower back mesh. Arm pads appear intact without cracks or splits (minor normal sheen on the right pad). Photo is cropped with no description\u2014cannot verify base/casters, gas cylinder height hold, tilt limiter/forward tilt levers, arm locks (thumbwheel vs. flip-lock), PostureFit adjustment knob/cable, under-seat front foam pad, or the 2-dot Size B braille mark.",
+      "safety": "Low scam risk \u2014 natural home photo (standard blinds, water bottle on sill, unpolished lighting). Meet carefully in Laguna Hills and factor in drive time/gas (~$15\u2013$20 round trip from LA). In person, verify 2 raised dots under top lip (Size B), test gas cylinder for sinking, check seat pan bolts/frame for hairline cracks, and test PostureFit tension, armrests, and tilt levers.",
+      "url": "https://www.facebook.com/marketplace/item/4172949509506596/",
+      "draft_message": "Hey! Is the Aeron still available? If the gas cylinder holds height well with no tears or cracks, could you send a quick photo of the back and side levers? I can do $250 cash for a quick pickup\u2014let me know what works!"
+    },
     {
       "id": "fb-c1e0e78bc74b",
       "title": "Herman Miller Aeron Classic \u2014 Size C (PostureFit)",
@@ -1186,6 +1205,11 @@
   ],
   "run_log": [
     {
+      "timestamp": "Jan 01, 04:06 PM",
+      "summary": "Scan (craigslist, offerup, reverb, estatesales, ebay-cards, facebook) \u00b7 2333 listings \u00b7 +1 deals, +0 watchlist",
+      "detail": "Deterministic multi-source ingest -> parallel Gemini Helium triage -> Gemini 4 Neon analyst."
+    },
+    {
       "timestamp": "Jan 01, 12:08 PM",
       "summary": "Scan (craigslist, offerup, reverb, estatesales, ebay-cards, facebook) \u00b7 2308 listings \u00b7 +0 deals, +3 watchlist",
       "detail": "Deterministic multi-source ingest -> parallel Gemini Helium triage -> Gemini 4 Neon analyst."
@@ -1253,11 +1277,6 @@
     {
       "timestamp": "Dec 30, 08:06 AM",
       "summary": "Scan (craigslist, offerup, reverb, estatesales, ebay-cards, facebook) \u00b7 2358 listings \u00b7 +0 deals, +0 watchlist",
-      "detail": "Deterministic multi-source ingest -> parallel Gemini Helium triage -> Gemini 4 Neon analyst."
-    },
-    {
-      "timestamp": "Dec 30, 04:07 AM",
-      "summary": "Scan (craigslist, offerup, reverb, estatesales, ebay-cards, facebook) \u00b7 2357 listings \u00b7 +1 deals, +1 watchlist",
       "detail": "Deterministic multi-source ingest -> parallel Gemini Helium triage -> Gemini 4 Neon analyst."
     }
   ]
